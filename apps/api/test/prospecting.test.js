@@ -168,6 +168,7 @@ test('réponse reçue : l’entreprise devient un prospect de l’admin', { skip
   const after = await prisma.company.findUnique({ where: { id: c.id } });
   assert.equal(after.leadId, r.id);
   assert.equal(after.status, 'REPLIED');
+  assert.ok(await prisma.companyEvent.findFirst({ where: { companyId: c.id, kind: 'STATUS', body: { endsWith: '>REPLIED' } } }), 'passage à « Réponse reçue » dans l’historique');
   assert.equal((await call('POST', `/admin/companies/${c.id}/lead`, { locale: 'fr' }))[1].id, r.id, 'pas de second prospect');
 });
 

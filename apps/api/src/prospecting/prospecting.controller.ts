@@ -240,7 +240,9 @@ export class CompaniesAdminController {
     const lead = await this.prisma.$transaction(async (tx) => {
       const l = await tx.lead.create({ data: { name: c.contactName || c.name, email: c.email!, company: c.name, sector: c.activity?.slice(0, 80) ?? null, source: 'PROSPECTION', locale: dto.locale, status: 'CONTACTED' } });
       await tx.leadEvent.create({ data: { leadId: l.id, kind: 'NOTE', body: `Issu de la prospection : ${c.name}${c.city ? `, ${c.city}` : ''} (${COUNTRIES[c.country as Country] ?? c.country}).`, authorName: by } });
-      await tx.company.update({ where: { id }, data: { leadId: l.id, ...(['IDENTIFIED', 'VERIFIED', 'PREPARED', 'SENT', 'FOLLOW_UP'].includes(c.status) ? { status: 'REPLIED' } : {}) } });
+      const replied = ['IDENTIFIED', 'VERIFIED', 'PREPARED', 'SENT', 'FOLLOW_UP'].includes(c.status);
+      await tx.company.update({ where: { id }, data: { leadId: l.id, ...(replied ? { status: 'REPLIED' } : {}) } });
+      if (replied) await tx.companyEvent.create({ data: { companyId: id, kind: 'STATUS', body: `${c.status}>REPLIED`, authorName: by } });
       await tx.companyEvent.create({ data: { companyId: id, kind: 'NOTE', body: 'Fiche prospect créée dans l’admin.', authorName: by } });
       return l;
     });

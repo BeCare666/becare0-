@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Gauge,
   MailPlus,
   Award, Ban, Banknote, BarChart3, Bell, Briefcase, Scale, BookOpen, Building2, CalendarClock, CalendarDays, CircleHelp, ClipboardCheck, ExternalLink, FileText, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Megaphone, Menu, Phone, Presentation, ScrollText, Search, SearchCheck, Settings, Type, UserCog, UserRound, Users, UsersRound, X, type LucideIcon,
 } from 'lucide-react';
@@ -51,6 +52,7 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
   {
     title: 'Prospection',
     links: [
+      { href: '/admin/prospection/tableau-de-bord', label: 'Tableau de bord', icon: Gauge },
       { href: '/admin/prospection', label: 'Entreprises', icon: Briefcase },
       { href: '/admin/modeles-emails', label: 'Modèles d’emails', icon: MailPlus },
       { href: '/admin/desinscrits', label: 'Désinscrits', icon: Ban },
@@ -77,7 +79,11 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
 ];
 const allowed = (role?: string) => GROUPS.map((g) => ({ ...g, links: g.links.filter((l) => !l.admin || role === 'ADMIN') }));
 
+const matches = (href: string, path: string) => (href === '/admin' ? path === href : path === href || path.startsWith(`${href}/`));
+
 function Nav({ path, role }: { path: string; role: string }) {
+  // Le lien le plus précis l'emporte : « Tableau de bord » plutôt que « Entreprises » sur /admin/prospection/tableau-de-bord.
+  const best = GROUPS.flatMap((g) => g.links.map((l) => l.href)).filter((h) => matches(h, path)).sort((a, b) => b.length - a.length)[0];
   return (
     <nav aria-label="Administration" className="space-y-7 px-3 py-5">
       {allowed(role).map((g) => (
@@ -85,7 +91,7 @@ function Nav({ path, role }: { path: string; role: string }) {
           <p className="px-3 pb-1.5 text-[13px] text-haze">{g.title}</p>
           <ul>
             {g.links.map((l) => {
-              const on = l.href === '/admin' ? path === l.href : path === l.href || path.startsWith(`${l.href}/`);
+              const on = l.href === best;
               return <li key={l.href}><Link href={l.href} aria-current={on ? 'page' : undefined} className={cn('flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium', on ? 'bg-mist text-night' : 'text-mist hover:bg-night-2')}><l.icon size={18} strokeWidth={1.9} className={on ? 'text-ember' : 'text-haze'} />{l.label}</Link></li>;
             })}
           </ul>
