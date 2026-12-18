@@ -4,6 +4,7 @@ import { PrismaService } from '../../common/prisma.service';
 import { checkEmail } from '../email-check';
 import { legalBases } from '../prospecting.controller';
 import { domainOf } from '../rules';
+import { Anymail } from './anymail';
 import { Apollo } from './apollo';
 import { Hunter, ProviderResult, ProviderUnavailable } from './hunter';
 import { companyPage, Exclusion, REGISTRY_SOURCE, searchFrance } from './registry-fr';
@@ -19,18 +20,19 @@ const MAX_PAGES_PER_RUN = 200;
 const RETRY_DAYS = 30;
 const MAX_TRIES = 6;
 
-export type ProviderKey = 'site' | 'hunter' | 'snov' | 'apollo';
+export type ProviderKey = 'site' | 'hunter' | 'snov' | 'apollo' | 'anymail';
 /** Services d'adresses, dans l'ordre choisi le 2026-12-18. Un service sans clé est sauté. */
 export const PROVIDERS: Record<ProviderKey, { label: string; env: string[]; ready: boolean; note: string }> = {
   site: { label: 'Site de l’entreprise', env: [], ready: true, note: 'Gratuit. Pages de contact et mentions légales, robots.txt respecté, adresses génériques du domaine seulement. Il faut connaître le site.' },
   hunter: { label: 'Hunter', env: ['HUNTER_API_KEY'], ready: true, note: '50 crédits par mois sur le plan gratuit. Trouve aussi le site à partir du nom.' },
   snov: { label: 'Snov.io', env: ['SNOV_CLIENT_ID', 'SNOV_CLIENT_SECRET'], ready: true, note: 'Trouve le site à partir du nom, puis les adresses génériques seulement. Crédits selon votre plan.' },
   apollo: { label: 'Apollo', env: ['APOLLO_API_KEY'], ready: true, note: 'Plan gratuit avec une adresse professionnelle. Adresses nominatives de personnes dont la fonction est connue.' },
+  anymail: { label: 'Anymail Finder', env: ['ANYMAIL_FINDER_API_KEY'], ready: true, note: 'Essai de 7 jours avec 100 crédits. Adresses génériques d\'abord, puis le dirigeant ; crédits dépensés seulement si une adresse valide est trouvée.' },
 };
 
 export interface AutoSettings { enabled: boolean; hour: number; dailyTarget: number; enrichPerRun: number; providers: ProviderKey[] }
 /** Objectif de 500 entreprises par jour : celui de la présentation. Désactivé tant qu'un administrateur ne l'active pas. */
-export const DEFAULT_SETTINGS: AutoSettings = { enabled: false, hour: 6, dailyTarget: 500, enrichPerRun: 100, providers: ['site', 'hunter', 'snov', 'apollo'] };
+export const DEFAULT_SETTINGS: AutoSettings = { enabled: false, hour: 6, dailyTarget: 500, enrichPerRun: 100, providers: ['site', 'hunter', 'snov', 'apollo', 'anymail'] };
 type State = Partial<Record<ProviderKey, { until: string; reason: string }>>;
 
 /** Jour et heure au Bénin (UTC+1). */
@@ -55,7 +57,9 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
 
   async settings(): Promise<AutoSettings> {
     const v = (await this.prisma.setting.findUnique({ where: { key: SETTINGS_KEY } }))?.value as Partial<AutoSettings> | undefined;
-    return { ...DEFAULT_SETTINGS, ...(v ?? {}) };
+    const s = { ...DEFAULT_SETTINGS, ...(v ?? {}) };
+    // Un service ajouté après l'enregistrement des réglages se place en dernier.
+    return { ...s, providers: [...s.providers, ...DEFAULT_SETTINGS.providers.filter((k) => !s.providers.includes(k))] };
   }
   async state(): Promise<State> {
     return ((await this.prisma.setting.findUnique({ where: { key: STATE_KEY } }))?.value ?? {}) as State;
@@ -68,7 +72,8 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
   private client(key: Exclude<ProviderKey, 'site'>): { find(t: { domain?: string | null; company: string }): Promise<ProviderResult> } {
     if (key === 'hunter') return new Hunter(process.env.HUNTER_API_KEY!);
     if (key === 'snov') return new Snov(process.env.SNOV_CLIENT_ID!, process.env.SNOV_CLIENT_SECRET!);
-    return new Apollo(process.env.APOLLO_API_KEY!);
+    if (key === 'apollo') return new Apollo(process.env.APOLLO_API_KEY!);
+    return new Anymail(process.env.ANYMAIL_FINDER_API_KEY!);
   }
 
   /** Configuré : clé présente et intégration faite. Disponible : configuré et pas en pause (crédits épuisés…). */

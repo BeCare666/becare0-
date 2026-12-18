@@ -48,6 +48,7 @@ Reprenez les trois valeurs du compte : `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_
 - **Hunter** : créez un compte sur hunter.io (le plan gratuit donne 50 crédits par mois), puis copiez la clé API dans `HUNTER_API_KEY`, dans les variables de l'API sur Render.
 - **Snov.io** : créez un compte sur snov.io, puis copiez l'identifiant (client ID) et le secret (client secret) de l'API, depuis les réglages du compte, dans `SNOV_CLIENT_ID` et `SNOV_CLIENT_SECRET`.
 - **Apollo** : créez un compte sur apollo.io avec une adresse professionnelle (le plan gratuit l'exige pour l'API), créez une clé API depuis les réglages du compte, puis copiez-la dans `APOLLO_API_KEY`.
+- **Anymail Finder** : créez un compte sur anymailfinder.com (essai de 7 jours avec 100 crédits ; la carte est vérifiée sans être débitée), activez l'API sur app.anymailfinder.com/settings/api (bouton « Enable API » si la clé est masquée), puis copiez la clé dans `ANYMAIL_FINDER_API_KEY`.
 - Un service sans clé est simplement sauté. Sans aucune clé, la recherche automatique ajoute quand même les sociétés du registre, mais ne cherche leurs adresses que sur leur site, quand il est connu.
 - Après avoir ajouté une clé, ouvrez Admin › Recherche automatique : le service doit afficher « Prêt ». Le premier passage confirme que l'accès fonctionne ; une erreur s'affiche dans le journal des passages.
 

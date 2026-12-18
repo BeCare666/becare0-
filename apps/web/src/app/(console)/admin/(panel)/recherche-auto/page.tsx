@@ -9,7 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/cn';
 import { useApi } from '@/lib/use-api';
 
-type Key = 'site' | 'hunter' | 'snov' | 'apollo';
+type Key = 'site' | 'hunter' | 'snov' | 'apollo' | 'anymail';
 interface Settings { enabled: boolean; hour: number; dailyTarget: number; enrichPerRun: number; providers: Key[] }
 interface Provider { key: Key; label: string; note: string; ready: boolean; env: string[]; configured: boolean; pause: { until: string; reason: string } | null }
 interface Search { id: string; name: string; naf: string; departments: string; sizes: string; category: string | null; service: string | null; active: boolean; nextPage: number; exhausted: boolean; totalFound: number | null; lastRunAt: string | null; _count: { companies: number } }
