@@ -17,7 +17,8 @@ interface Company {
   id: string; name: string; country: Country; city: string | null; website: string | null; activity: string | null;
   email: string | null; emailKind: 'GENERIC' | 'NAMED' | null; emailCheck: EmailCheck; emailCheckedAt: string | null;
   contactName: string | null; contactRole: string | null; source: string; sourceUrl: string | null;
-  legalBasis: string | null; legalNote: string | null; status: CompanyStatus; locale: 'fr' | 'en'; category: string | null; service: string | null; notes: string | null; createdBy: string; createdAt: string;
+  legalBasis: string | null; legalNote: string | null; status: CompanyStatus; locale: 'fr' | 'en'; category: string | null; service: string | null;
+  siren: string | null; naf: string | null; toComplete: boolean; emailSource: string | null; enrichTries: number; nextEnrichAt: string | null; notes: string | null; createdBy: string; createdAt: string;
   unsubscribed: boolean; blockers: string[];
   lead: { id: string; name: string; status: Status } | null;
   events: { id: string; kind: string; body: string; authorName: string; createdAt: string }[];
@@ -87,17 +88,23 @@ export default function CompanyPage() {
               {c.email ? (
                 <>
                   <p className="flex items-start gap-2.5 break-all font-medium"><Mail size={17} className="mt-0.5 shrink-0 text-steel" />{c.email}</p>
-                  <p className="flex flex-wrap items-center gap-2"><Pill status={c.emailCheck} label={EMAIL_CHECKS[c.emailCheck]} />{c.emailKind && <span className="text-steel">{EMAIL_KINDS[c.emailKind]}</span>}</p>
+                  <p className="flex flex-wrap items-center gap-2"><Pill status={c.emailCheck} label={EMAIL_CHECKS[c.emailCheck]} />{c.emailKind && <span className="text-steel">{EMAIL_KINDS[c.emailKind]}</span>}{c.emailSource && <span className="text-steel">· trouvée par {({ site: 'le site de l’entreprise', hunter: 'Hunter', snov: 'Snov.io', apollo: 'Apollo' } as Record<string, string>)[c.emailSource] ?? c.emailSource}</span>}</p>
                   {c.unsubscribed && <p className="font-semibold text-ember">Désinscrite : ne plus solliciter cette adresse.</p>}
                   <button type="button" disabled={busy} onClick={() => void run(async () => { const r = await call<{ detail: string }>(`/admin/companies/${id}/check`, { body: {} }); await reload(); return r; }, 'Vérification terminée')} className={buttonClass('outline', cn(small, 'w-full'))}>{c.emailCheckedAt ? 'Vérifier à nouveau' : 'Vérifier l’adresse'}</button>
                   {c.emailCheckedAt && <p className="text-[13.5px] text-steel">Dernière vérification : {dayTime(c.emailCheckedAt)}. Elle contrôle l’écriture de l’adresse et le serveur de messagerie du domaine, pas l’existence de la boîte.</p>}
                 </>
-              ) : <p className="text-steel">Aucune adresse email.</p>}
+              ) : (
+                <>
+                  <p className="text-steel">Aucune adresse email.{c.toComplete && c.nextEnrichAt && ` Recherche automatique : ${c.enrichTries} essai${c.enrichTries > 1 ? 's' : ''}, prochain le ${dayTime(c.nextEnrichAt)}.`}</p>
+                  <button type="button" disabled={busy} onClick={() => void run(async () => { const r = await call<{ found: boolean; log: string[] }>(`/admin/prospect-finder/companies/${id}/enrich`, { body: {} }); await reload(); if (!r.found) throw new Error(r.log[0] ?? 'Aucune adresse trouvée pour l’instant'); }, 'Adresse trouvée : vérifiez-la et confirmez la base légale')} className={buttonClass('outline', cn(small, 'w-full'))}>Chercher l’adresse</button>
+                </>
+              )}
             </div>
             <dl className="space-y-2.5 border-t border-line px-5 py-4 text-[15px]">
               {c.contactName && <div className="flex justify-between gap-4"><dt className="text-steel">Responsable</dt><dd className="text-right">{c.contactName}{c.contactRole && <span className="block text-steel">{c.contactRole}</span>}</dd></div>}
               {c.website && <div className="flex justify-between gap-4"><dt className="text-steel">Site</dt><dd className="min-w-0 text-right"><a href={/^https?:\/\//.test(c.website) ? c.website : `https://${c.website}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 break-all font-medium text-ember">{c.website.replace(/^https?:\/\//, '')} <ExternalLink size={13} /></a></dd></div>}
               <div className="flex justify-between gap-4"><dt className="text-steel">Emails</dt><dd className="text-right">{c.locale === 'en' ? 'En anglais' : 'En français'}{(c.category || c.service) && <span className="block text-steel">{[rules.data.categories.find((x) => x.key === c.category)?.label ?? c.category, rules.data.services.find((x) => x.key === c.service)?.label ?? c.service].filter(Boolean).join(' · ')}</span>}</dd></div>
+              {c.siren && <div className="flex justify-between gap-4"><dt className="text-steel">Registre</dt><dd className="text-right"><a href={`https://annuaire-entreprises.data.gouv.fr/entreprise/${c.siren}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-ember">SIREN {c.siren} <ExternalLink size={13} /></a>{c.naf && <span className="block text-steel">NAF {c.naf}</span>}</dd></div>}
               <div className="flex justify-between gap-4"><dt className="text-steel">Origine</dt><dd className="text-right">{c.source}<span className="block text-steel">{c.createdBy}, {dayTime(c.createdAt)}</span></dd></div>
             </dl>
             <dl className="space-y-2 border-t border-line px-5 py-4 text-[15px]">

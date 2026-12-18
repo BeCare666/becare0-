@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Radar,
   Gauge,
   MailPlus,
   Award, Ban, Banknote, BarChart3, Bell, Briefcase, Scale, BookOpen, Building2, CalendarClock, CalendarDays, CircleHelp, ClipboardCheck, ExternalLink, FileText, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Megaphone, Menu, Phone, Presentation, ScrollText, Search, SearchCheck, Settings, Type, UserCog, UserRound, Users, UsersRound, X, type LucideIcon,
@@ -54,6 +55,7 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
     links: [
       { href: '/admin/prospection/tableau-de-bord', label: 'Tableau de bord', icon: Gauge },
       { href: '/admin/prospection', label: 'Entreprises', icon: Briefcase },
+      { href: '/admin/recherche-auto', label: 'Recherche automatique', icon: Radar },
       { href: '/admin/modeles-emails', label: 'Modèles d’emails', icon: MailPlus },
       { href: '/admin/desinscrits', label: 'Désinscrits', icon: Ban },
       { href: '/admin/regles-prospection', label: 'Règles par pays', icon: Scale },

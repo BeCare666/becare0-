@@ -43,6 +43,12 @@ Reprenez les trois valeurs du compte : `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_
 - **Pour le site** : la clé publique et l'identifiant de boutique, `NEXT_PUBLIC_FEEXPAY_PUBLIC_KEY` et `NEXT_PUBLIC_FEEXPAY_SHOP_ID`.
 - Le mode est **LIVE** : tout paiement en ligne débite réellement.
 
+### Facultatif : services d'adresses de la recherche automatique
+
+- **Hunter** : créez un compte sur hunter.io (le plan gratuit donne 50 crédits par mois), puis copiez la clé API dans `HUNTER_API_KEY`, dans les variables de l'API sur Render.
+- Sans cette clé, la recherche automatique ajoute quand même les sociétés du registre, mais ne cherche leurs adresses que sur leur site, quand il est connu.
+- Snov.io et Apollo seront branchés plus tard, avec leurs propres clés.
+
 ## Étape E. Dépôt GitHub, puis API sur Render
 
 1. Créez sur GitHub un dépôt **privé**, vide, sans README. Depuis `E:\ARCHIVE\becare` :
