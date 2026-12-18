@@ -2,7 +2,7 @@ import { applyDecorators, CallHandler, ExecutionContext, Injectable, Logger, Nes
 import { Reflector } from '@nestjs/core';
 import { Prisma } from '@prisma/client';
 import type { Request } from 'express';
-import { Observable, tap } from 'rxjs';
+import { concatMap, Observable } from 'rxjs';
 import type { JwtUser } from '../common/auth';
 import { PrismaService } from '../common/prisma.service';
 
@@ -36,7 +36,11 @@ export class AuditInterceptor implements NestInterceptor {
     const table = rule.model ? (this.prisma as unknown as Record<string, { findUnique(a: object): Promise<unknown> }>)[rule.model] : null;
     // Suppression : on garde qui et quand, pas les données effacées (droit à l'effacement).
     const before = table && id && action === 'UPDATE' ? await table.findUnique({ where: { id } }).catch(() => null) : null;
-    return next.handle().pipe(tap((result) => void this.write(req, action, rule.entity, id ?? (result as { id?: string } | null)?.id, before, action === 'DELETE' ? null : req.body)));
+    // Écrit avant la réponse : un effacement demandé juste après ne peut pas être suivi d'une ligne contenant les données effacées.
+    return next.handle().pipe(concatMap(async (result) => {
+      await this.write(req, action, rule.entity, id ?? (result as { id?: string } | null)?.id, before, action === 'DELETE' ? null : req.body);
+      return result;
+    }));
   }
 
   private async write(req: Request & { user: JwtUser }, action: string, entity: string, entityId: string | undefined, before: unknown, after: unknown) {

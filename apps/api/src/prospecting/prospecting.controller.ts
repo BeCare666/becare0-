@@ -103,24 +103,26 @@ export class CompaniesAdminController {
   constructor(private prisma: PrismaService) {}
 
   @Get()
-  async list(@Query('status') status?: string, @Query('country') country?: string, @Query('q') q?: string, @Query('due') due?: string, @Query('page') page?: string) {
+  async list(@Query('status') status?: string, @Query('country') country?: string, @Query('q') q?: string, @Query('due') due?: string, @Query('page') page?: string, @Query('incomplete') incomplete?: string) {
     const text = q?.trim().slice(0, 100);
     const where: Prisma.CompanyWhereInput = {
       ...(status && status in CompanyStatus ? { status: status as CompanyStatus } : {}),
       ...(country && COUNTRY_KEYS.includes(country) ? { country } : {}),
       ...(text ? { OR: [{ name: { contains: text } }, { email: { contains: text } }, { domain: { contains: text } }, { city: { contains: text } }, { contactName: { contains: text } }] } : {}),
       ...(due === '1' ? { tasks: { some: { doneAt: null, dueAt: { lte: new Date() } } } } : {}),
+      ...(incomplete === '1' ? { toComplete: true, email: null } : {}),
     };
-    const [items, total, counts, dueCount] = await Promise.all([
+    const [items, total, counts, dueCount, incompleteCount] = await Promise.all([
       this.prisma.company.findMany({
         where, orderBy: { updatedAt: 'desc' }, ...paging(page),
-        select: { id: true, name: true, country: true, city: true, email: true, emailCheck: true, status: true, legalBasis: true, updatedAt: true, tasks: { where: { doneAt: null }, orderBy: { dueAt: 'asc' }, take: 1, select: { dueAt: true, title: true } } },
+        select: { id: true, name: true, country: true, city: true, email: true, emailCheck: true, status: true, legalBasis: true, updatedAt: true, toComplete: true, tasks: { where: { doneAt: null }, orderBy: { dueAt: 'asc' }, take: 1, select: { dueAt: true, title: true } } },
       }),
       this.prisma.company.count({ where }),
       this.prisma.company.groupBy({ by: ['status'], _count: true }),
       this.prisma.company.count({ where: { tasks: { some: { doneAt: null, dueAt: { lte: new Date() } } } } }),
+      this.prisma.company.count({ where: { toComplete: true, email: null } }),
     ]);
-    return { items, total, counts: Object.fromEntries(counts.map((c) => [c.status, c._count])), due: dueCount };
+    return { items, total, counts: Object.fromEntries(counts.map((c) => [c.status, c._count])), due: dueCount, incomplete: incompleteCount };
   }
 
   @Get(':id')
@@ -180,7 +182,7 @@ export class CompaniesAdminController {
       locale: dto.locale, category: empty(dto.category), service: empty(dto.service),
       emailKind: dto.emailKind === undefined ? undefined : empty(dto.emailKind) ?? (email ? guessKind(email) : null),
       // Nouvelle adresse : la vérification précédente ne vaut plus.
-      ...(email !== c.email ? { email, emailCheck: 'UNCHECKED', emailCheckedAt: null, emailKind: empty(dto.emailKind) ?? (email ? guessKind(email) : null) } : {}),
+      ...(email !== c.email ? { email, ...(email ? { toComplete: false, nextEnrichAt: null } : {}), emailCheck: 'UNCHECKED', emailCheckedAt: null, emailKind: empty(dto.emailKind) ?? (email ? guessKind(email) : null) } : {}),
     };
     const next = { ...c, ...Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined)) } as typeof c;
     if (dto.legalBasis && !(await legalBases(this.prisma)).some((b) => b.key === dto.legalBasis)) throw new BadRequestException('Base légale inconnue');

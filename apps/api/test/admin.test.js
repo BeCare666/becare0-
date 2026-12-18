@@ -121,7 +121,7 @@ test('effacement : réservé aux administrateurs, ne laisse aucune donnée perso
   const [, inbox] = await call('GET', '/admin/messages?unread=1');
   const message = inbox.items.find((m) => m.email === email);
   assert.equal((await call('PATCH', `/admin/messages/${message.id}`, { read: true }))[0], 200);
-  await new Promise((r) => setTimeout(r, 500)); // le journal s'écrit après la réponse
+  // Le journal est écrit avant la réponse : aucune attente nécessaire.
   assert.ok(await prisma.auditLog.count({ where: { entityId: leadId } }) >= 3);
   assert.equal((await call('DELETE', `/admin/leads/${leadId}`, undefined, editor))[0], 403);
   assert.equal((await call('DELETE', `/admin/leads/${leadId}`))[0], 200);

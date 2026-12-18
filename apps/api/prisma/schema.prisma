@@ -594,15 +594,15 @@ model ConsentLog {
 
 /// Les 10 étapes du suivi commercial.
 enum CompanyStatus {
-  IDENTIFIED     // Prospect identifié
-  VERIFIED       // Contact vérifié
-  PREPARED       // Email préparé
-  SENT           // Email envoyé
-  REPLIED        // Réponse reçue
-  FOLLOW_UP      // Relance à effectuer
-  MEETING        // Rendez-vous obtenu
-  PROPOSAL       // Proposition commerciale envoyée
-  SIGNED         // Client signé
+  IDENTIFIED // Prospect identifié
+  VERIFIED // Contact vérifié
+  PREPARED // Email préparé
+  SENT // Email envoyé
+  REPLIED // Réponse reçue
+  FOLLOW_UP // Relance à effectuer
+  MEETING // Rendez-vous obtenu
+  PROPOSAL // Proposition commerciale envoyée
+  SIGNED // Client signé
   NOT_INTERESTED // Prospect non intéressé
 }
 
@@ -616,50 +616,62 @@ enum EmailCheck {
 }
 
 model Company {
-  id            String        @id @default(cuid())
-  name          String        @db.VarChar(160)
+  id             String          @id @default(cuid())
+  name           String          @db.VarChar(160)
   /// FR, BE ou CA : détermine les bases légales possibles.
-  country       String        @db.VarChar(2)
-  city          String?       @db.VarChar(120)
-  website       String?       @db.VarChar(300)
+  country        String          @db.VarChar(2)
+  city           String?         @db.VarChar(120)
+  website        String?         @db.VarChar(300)
   /// Domaine du site, sans www : sert à repérer les doublons.
-  domain        String?       @unique @db.VarChar(190)
-  activity      String?       @db.VarChar(160)
-  email         String?       @unique @db.VarChar(190)
+  domain         String?         @unique @db.VarChar(190)
+  activity       String?         @db.VarChar(160)
+  email          String?         @unique @db.VarChar(190)
   /// GENERIC (contact@, info@…) ou NAMED (adresse d'une personne).
-  emailKind     String?       @db.VarChar(10)
-  emailCheck    EmailCheck    @default(UNCHECKED)
+  emailKind      String?         @db.VarChar(10)
+  emailCheck     EmailCheck      @default(UNCHECKED)
   emailCheckedAt DateTime?
-  contactName   String?       @db.VarChar(120)
-  contactRole   String?       @db.VarChar(120)
+  contactName    String?         @db.VarChar(120)
+  contactRole    String?         @db.VarChar(120)
   /// D'où vient l'entreprise : saisie, import, service de recherche.
-  source        String        @db.VarChar(60)
+  source         String          @db.VarChar(60)
   /// Page où l'adresse a été trouvée (obligatoire pour certaines bases légales).
-  sourceUrl     String?       @db.VarChar(500)
+  sourceUrl      String?         @db.VarChar(500)
   /// Clé d'une base légale définie dans Admin › Prospection › Règles.
-  legalBasis    String?       @db.VarChar(40)
-  legalNote     String?       @db.VarChar(500)
-  status        CompanyStatus @default(IDENTIFIED)
+  legalBasis     String?         @db.VarChar(40)
+  legalNote      String?         @db.VarChar(500)
+  status         CompanyStatus   @default(IDENTIFIED)
   /// Langue des emails et de la page de désinscription : fr ou en.
-  locale        String        @default("fr") @db.VarChar(5)
+  locale         String          @default("fr") @db.VarChar(5)
   /// Clés des listes « catégories » et « services » (Admin › Modèles d'emails) : choisissent le modèle.
-  category      String?       @db.VarChar(40)
-  service       String?       @db.VarChar(40)
+  category       String?         @db.VarChar(40)
+  service        String?         @db.VarChar(40)
   /// Jeton du lien de désinscription, créé à la première préparation.
-  unsubToken    String?       @unique @db.VarChar(64)
-  sentCount     Int           @default(0)
-  lastSentAt    DateTime?
-  notes         String?       @db.Text
-  createdBy     String        @db.VarChar(170)
+  unsubToken     String?         @unique @db.VarChar(64)
+  sentCount      Int             @default(0)
+  lastSentAt     DateTime?
+  /// Numéro SIREN (France), quand l'entreprise vient du registre : sert à repérer les doublons.
+  siren          String?         @unique @db.VarChar(9)
+  /// Code d'activité du registre (NAF en France).
+  naf            String?         @db.VarChar(10)
+  /// Recherche automatique : adresse encore à trouver, prochain essai, nombre d'essais, service qui a trouvé l'adresse.
+  toComplete     Boolean         @default(false)
+  nextEnrichAt   DateTime?
+  enrichTries    Int             @default(0)
+  emailSource    String?         @db.VarChar(20)
+  searchId       String?
+  search         ProspectSearch? @relation(fields: [searchId], references: [id], onDelete: SetNull)
+  notes          String?         @db.Text
+  createdBy      String          @db.VarChar(170)
   /// Fiche prospect créée quand l'entreprise répond.
-  leadId        String?       @unique
-  lead          Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  events        CompanyEvent[]
-  tasks         CompanyTask[]
-  emails        CompanyEmail[]
+  leadId         String?         @unique
+  lead           Lead?           @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  events         CompanyEvent[]
+  tasks          CompanyTask[]
+  emails         CompanyEmail[]
 
+  @@index([toComplete, nextEnrichAt])
   @@index([status, updatedAt])
   @@index([country, status])
   @@index([name])
@@ -703,25 +715,25 @@ model Unsubscribe {
 }
 
 enum TemplateKind {
-  FIRST     // Premier contact
+  FIRST // Premier contact
   FOLLOW_UP // Relance
 }
 
 /// Modèle d'email de prospection, écrit dans l'admin. Variables entre accolades, remplacées à la préparation.
 model EmailTemplate {
-  id        String       @id @default(cuid())
-  name      String       @db.VarChar(120)
+  id        String         @id @default(cuid())
+  name      String         @db.VarChar(120)
   kind      TemplateKind
   /// null : toutes les catégories / tous les services.
-  category  String?      @db.VarChar(40)
-  service   String?      @db.VarChar(40)
-  subjectFr String       @db.VarChar(200)
-  bodyFr    String       @db.Text
-  subjectEn String       @db.VarChar(200)
-  bodyEn    String       @db.Text
-  active    Boolean      @default(true)
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
+  category  String?        @db.VarChar(40)
+  service   String?        @db.VarChar(40)
+  subjectFr String         @db.VarChar(200)
+  bodyFr    String         @db.Text
+  subjectEn String         @db.VarChar(200)
+  bodyEn    String         @db.Text
+  active    Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
   emails    CompanyEmail[]
 
   @@index([kind, active])
@@ -753,4 +765,45 @@ model CompanyEmail {
 
   @@index([companyId, createdAt])
   @@index([status, sentAt])
+}
+
+/// Recherche enregistrée dans le registre public (France : API Recherche d'entreprises). Critères écrits par un administrateur.
+model ProspectSearch {
+  id          String    @id @default(cuid())
+  name        String    @db.VarChar(120)
+  country     String    @default("FR") @db.VarChar(2)
+  /// Codes NAF, départements et tranches d'effectif, séparés par des virgules (vide : pas de filtre).
+  naf         String    @db.VarChar(400)
+  departments String    @default("") @db.VarChar(400)
+  sizes       String    @default("") @db.VarChar(200)
+  /// Catégorie et service attribués aux entreprises trouvées (listes des modèles d'emails).
+  category    String?   @db.VarChar(40)
+  service     String?   @db.VarChar(40)
+  active      Boolean   @default(true)
+  /// Prochaine page du registre à lire ; « exhausted » quand tout a été parcouru.
+  nextPage    Int       @default(1)
+  exhausted   Boolean   @default(false)
+  totalFound  Int?
+  lastRunAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  companies   Company[]
+}
+
+/// Passage de la recherche automatique (quotidien ou lancé à la main).
+model ProspectRun {
+  id          String    @id @default(cuid())
+  trigger     String    @db.VarChar(10)
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+  examined    Int       @default(0)
+  created     Int       @default(0)
+  excluded    Int       @default(0)
+  duplicates  Int       @default(0)
+  enriched    Int       @default(0)
+  emailsFound Int       @default(0)
+  /// Messages utiles : service épuisé, erreur du registre…
+  log         String?   @db.Text
+
+  @@index([startedAt])
 }
