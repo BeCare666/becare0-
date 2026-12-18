@@ -69,7 +69,7 @@ model Lead {
   phone           String?          @db.VarChar(40)
   company         String?          @db.VarChar(160)
   sector          String?          @db.VarChar(80)
-  source          String           @db.VarChar(30) // DIAGNOSTIC | RENDEZ_VOUS | CONTACT | MANUEL
+  source          String           @db.VarChar(30) // DIAGNOSTIC | DIAGNOSTIC_APPROFONDI | RENDEZ_VOUS | CONTACT | MANUEL | PROSPECTION
   locale          String           @default("fr") @db.VarChar(5)
   status          LeadStatus       @default(NEW)
   notes           String?          @db.Text
@@ -87,6 +87,8 @@ model Lead {
   quotes          Quote[]
   deepDiagnostics DeepDiagnostic[]
   payments        Payment[]
+  /// Entreprise prospectée dont est issu ce prospect (source PROSPECTION).
+  prospectCompany Company?
 
   @@index([email])
   @@index([status, createdAt])
@@ -586,4 +588,106 @@ model ConsentLog {
 
   @@index([kind])
   @@index([refId])
+}
+
+// ---------- Prospection (étape 7) : entreprises contactées par BeCare, distinctes des prospects venus du site
+
+/// Les 10 étapes du suivi commercial.
+enum CompanyStatus {
+  IDENTIFIED     // Prospect identifié
+  VERIFIED       // Contact vérifié
+  PREPARED       // Email préparé
+  SENT           // Email envoyé
+  REPLIED        // Réponse reçue
+  FOLLOW_UP      // Relance à effectuer
+  MEETING        // Rendez-vous obtenu
+  PROPOSAL       // Proposition commerciale envoyée
+  SIGNED         // Client signé
+  NOT_INTERESTED // Prospect non intéressé
+}
+
+/// Vérification technique de l'adresse : syntaxe, puis serveur de messagerie du domaine (MX).
+enum EmailCheck {
+  UNCHECKED
+  VALID
+  INVALID
+  NO_MX
+  UNKNOWN
+}
+
+model Company {
+  id            String        @id @default(cuid())
+  name          String        @db.VarChar(160)
+  /// FR, BE ou CA : détermine les bases légales possibles.
+  country       String        @db.VarChar(2)
+  city          String?       @db.VarChar(120)
+  website       String?       @db.VarChar(300)
+  /// Domaine du site, sans www : sert à repérer les doublons.
+  domain        String?       @unique @db.VarChar(190)
+  activity      String?       @db.VarChar(160)
+  email         String?       @unique @db.VarChar(190)
+  /// GENERIC (contact@, info@…) ou NAMED (adresse d'une personne).
+  emailKind     String?       @db.VarChar(10)
+  emailCheck    EmailCheck    @default(UNCHECKED)
+  emailCheckedAt DateTime?
+  contactName   String?       @db.VarChar(120)
+  contactRole   String?       @db.VarChar(120)
+  /// D'où vient l'entreprise : saisie, import, service de recherche.
+  source        String        @db.VarChar(60)
+  /// Page où l'adresse a été trouvée (obligatoire pour certaines bases légales).
+  sourceUrl     String?       @db.VarChar(500)
+  /// Clé d'une base légale définie dans Admin › Prospection › Règles.
+  legalBasis    String?       @db.VarChar(40)
+  legalNote     String?       @db.VarChar(500)
+  status        CompanyStatus @default(IDENTIFIED)
+  notes         String?       @db.Text
+  createdBy     String        @db.VarChar(170)
+  /// Fiche prospect créée quand l'entreprise répond.
+  leadId        String?       @unique
+  lead          Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  events        CompanyEvent[]
+  tasks         CompanyTask[]
+
+  @@index([status, updatedAt])
+  @@index([country, status])
+  @@index([name])
+}
+
+model CompanyEvent {
+  id         String   @id @default(cuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  kind       String   @db.VarChar(20) // NOTE | STATUS | CHECK | EMAIL
+  body       String   @db.Text
+  authorName String   @db.VarChar(170)
+  createdAt  DateTime @default(now())
+
+  @@index([companyId, createdAt])
+}
+
+/// Rappel de suivi commercial.
+model CompanyTask {
+  id        String    @id @default(cuid())
+  companyId String
+  company   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title     String    @db.VarChar(200)
+  dueAt     DateTime
+  doneAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([doneAt, dueAt])
+}
+
+/// Adresses qui ne veulent plus être sollicitées : jamais supprimées, elles bloquent toute préparation d'email.
+model Unsubscribe {
+  id        String   @id @default(cuid())
+  email     String   @unique @db.VarChar(190)
+  /// LINK (lien de désinscription), REPLY (demande par réponse), MANUAL (ajout par l'équipe).
+  origin    String   @db.VarChar(10)
+  note      String?  @db.VarChar(300)
+  createdBy String?  @db.VarChar(170)
+  createdAt DateTime @default(now())
 }

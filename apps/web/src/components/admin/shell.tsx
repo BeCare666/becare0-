@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  Award, Banknote, BarChart3, Bell, BookOpen, Building2, CalendarClock, CalendarDays, CircleHelp, ClipboardCheck, ExternalLink, FileText, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Megaphone, Menu, Phone, Presentation, ScrollText, Search, SearchCheck, Settings, Type, UserCog, UserRound, Users, UsersRound, X, type LucideIcon,
+  Award, Ban, Banknote, BarChart3, Bell, Briefcase, Scale, BookOpen, Building2, CalendarClock, CalendarDays, CircleHelp, ClipboardCheck, ExternalLink, FileText, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Megaphone, Menu, Phone, Presentation, ScrollText, Search, SearchCheck, Settings, Type, UserCog, UserRound, Users, UsersRound, X, type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -45,6 +45,14 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
       { href: '/admin/contenus/articles', label: 'Articles', icon: BookOpen },
       { href: '/admin/contenus/questions', label: 'Questions fréquentes', icon: CircleHelp },
       { href: '/admin/contenus/equipe', label: 'Équipe', icon: UsersRound },
+    ],
+  },
+  {
+    title: 'Prospection',
+    links: [
+      { href: '/admin/prospection', label: 'Entreprises', icon: Briefcase },
+      { href: '/admin/desinscrits', label: 'Désinscrits', icon: Ban },
+      { href: '/admin/regles-prospection', label: 'Règles par pays', icon: Scale },
     ],
   },
   { title: 'Publicité', links: [{ href: '/admin/contenus/campagnes', label: 'Pages de campagne', icon: Megaphone }] },

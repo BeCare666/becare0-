@@ -1,7 +1,7 @@
 /** Vocabulaire et formats de l'administration. */
 export const STATUSES = { NEW: 'Nouveau', CONTACTED: 'Contacté', QUALIFIED: 'Qualifié', PROPOSAL: 'Devis envoyé', WON: 'Gagné', LOST: 'Perdu' } as const;
 export type Status = keyof typeof STATUSES;
-export const SOURCES: Record<string, string> = { DIAGNOSTIC: 'Diagnostic', DIAGNOSTIC_APPROFONDI: 'Diagnostic approfondi', RENDEZ_VOUS: 'Rendez-vous', CONTACT: 'Contact', MANUEL: 'Ajout manuel' };
+export const SOURCES: Record<string, string> = { DIAGNOSTIC: 'Diagnostic', DIAGNOSTIC_APPROFONDI: 'Diagnostic approfondi', RENDEZ_VOUS: 'Rendez-vous', CONTACT: 'Contact', MANUEL: 'Ajout manuel', PROSPECTION: 'Prospection' };
 export const APPOINTMENTS = { REQUESTED: 'À confirmer', CONFIRMED: 'Confirmé', DONE: 'Terminé', CANCELLED: 'Annulé' } as const;
 export type AppointmentStatus = keyof typeof APPOINTMENTS;
 
@@ -37,3 +37,17 @@ export type DeepStatus = keyof typeof DEEP_STATUSES;
 export const money = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)}\u00a0FCFA`;
 /** Lien public dans la langue du client (le site anglais est sous /en). */
 export const publicLink = (path: string, locale = 'fr') => `${locale === 'en' ? '/en' : ''}${path}`;
+
+// ---------- Prospection (étape 7)
+/** Les 10 étapes du suivi commercial, dans l'ordre de la présentation BeCare. */
+export const COMPANY_STATUSES = {
+  IDENTIFIED: 'Prospect identifié', VERIFIED: 'Contact vérifié', PREPARED: 'Email préparé', SENT: 'Email envoyé', REPLIED: 'Réponse reçue',
+  FOLLOW_UP: 'Relance à effectuer', MEETING: 'Rendez-vous obtenu', PROPOSAL: 'Proposition commerciale envoyée', SIGNED: 'Client signé', NOT_INTERESTED: 'Prospect non intéressé',
+} as const;
+export type CompanyStatus = keyof typeof COMPANY_STATUSES;
+export const COUNTRIES = { FR: 'France', BE: 'Belgique', CA: 'Canada' } as const;
+export type Country = keyof typeof COUNTRIES;
+export const EMAIL_CHECKS = { UNCHECKED: 'Non vérifiée', VALID: 'Valide', INVALID: 'Invalide', NO_MX: 'Ne reçoit pas d’emails', UNKNOWN: 'À revérifier' } as const;
+export type EmailCheck = keyof typeof EMAIL_CHECKS;
+export const EMAIL_KINDS = { GENERIC: 'Générique (contact@, info@…)', NAMED: 'Nominative (une personne)' } as const;
+export interface LegalBasis { key: string; country: Country; label: string; kinds: ('GENERIC' | 'NAMED')[]; needsSourceUrl: boolean; needsNote: boolean }

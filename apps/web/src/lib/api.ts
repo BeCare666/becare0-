@@ -1,7 +1,8 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  /** data : réponse complète du serveur (par exemple l'identifiant d'un doublon). */
+  constructor(public status: number, message: string, public data?: Record<string, unknown>) { super(message); }
 }
 
 /** Appel depuis le navigateur. Le cookie de renouvellement voyage avec « credentials ». */
@@ -21,7 +22,7 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
   if (!res.ok) {
     if (res.status === 429) throw new ApiError(429, 'Trop de tentatives. Patientez une minute puis réessayez.');
     const m = Array.isArray(data?.message) ? data.message[0] : data?.message;
-    throw new ApiError(res.status, m || 'Une erreur est survenue. Réessayez.');
+    throw new ApiError(res.status, m || 'Une erreur est survenue. Réessayez.', data);
   }
   return data as T;
 }
