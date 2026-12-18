@@ -24,7 +24,7 @@ export type ProviderKey = 'site' | 'hunter' | 'snov' | 'apollo';
 export const PROVIDERS: Record<ProviderKey, { label: string; env: string[]; ready: boolean; note: string }> = {
   site: { label: 'Site de l’entreprise', env: [], ready: true, note: 'Gratuit. Pages de contact et mentions légales, robots.txt respecté, adresses génériques du domaine seulement. Il faut connaître le site.' },
   hunter: { label: 'Hunter', env: ['HUNTER_API_KEY'], ready: true, note: '50 crédits par mois sur le plan gratuit. Trouve aussi le site à partir du nom.' },
-  snov: { label: 'Snov.io', env: ['SNOV_CLIENT_ID', 'SNOV_CLIENT_SECRET'], ready: true, note: '50 crédits par mois sur le plan gratuit. Trouve le site à partir du nom, puis les adresses génériques seulement.' },
+  snov: { label: 'Snov.io', env: ['SNOV_CLIENT_ID', 'SNOV_CLIENT_SECRET'], ready: true, note: 'Trouve le site à partir du nom, puis les adresses génériques seulement. Crédits selon votre plan.' },
   apollo: { label: 'Apollo', env: ['APOLLO_API_KEY'], ready: true, note: 'Plan gratuit avec une adresse professionnelle. Adresses nominatives de personnes dont la fonction est connue.' },
 };
 
