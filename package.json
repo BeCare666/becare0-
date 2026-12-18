@@ -1,0 +1,23 @@
+{
+  "name": "becare",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @becare/api && npm run build -w @becare/web",
+    "dev:api": "npm run start:dev -w @becare/api",
+    "dev:web": "npm run dev -w @becare/web",
+    "db:migrate": "npm run db:migrate -w @becare/api",
+    "db:seed": "npm run db:seed -w @becare/api",
+    "db:seed-content": "npm run db:seed-content -w @becare/api",
+    "test": "npm test -w @becare/api"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
+  }
+}

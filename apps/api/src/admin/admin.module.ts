@@ -1,0 +1,15 @@
+import { Module } from '@nestjs/common';
+import { AuthModule } from '../auth/auth.module';
+import { PaymentsModule } from '../payments/payments.module';
+import { AppointmentsAdminController, SlotsAdminController } from './agenda.controller';
+import { BILLING_CONTROLLERS } from './billing.controller';
+import { CONTENT_CONTROLLERS } from './content.controllers';
+import { DiagnosticsController, MessagesController } from './inbox.controller';
+import { LeadsAdminController, TasksController } from './leads.controller';
+import { OverviewController } from './overview.controller';
+import { SiteAdminController } from './site.controller';
+import { SYSTEM_CONTROLLERS } from './system.controller';
+
+/** Administration. Chaque contrôleur exige une session (@Auth) et inscrit ses écritures au journal (@Audited). */
+@Module({ imports: [PaymentsModule, AuthModule], controllers: [OverviewController, LeadsAdminController, TasksController, AppointmentsAdminController, SlotsAdminController, MessagesController, DiagnosticsController, SiteAdminController, ...CONTENT_CONTROLLERS, ...BILLING_CONTROLLERS, ...SYSTEM_CONTROLLERS] })
+export class AdminModule {}

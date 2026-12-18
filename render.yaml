@@ -1,0 +1,50 @@
+# Déploiement de l'API BeCare sur Render (étape 6). Les secrets se saisissent dans le tableau de bord Render, jamais ici.
+# Guide pas à pas : MISE_EN_LIGNE.md
+services:
+  - type: web
+    name: becare-api
+    runtime: node
+    region: frankfurt # proche de TiDB Cloud eu-central-1
+    plan: starter
+    buildCommand: >-
+      npm ci --include=dev &&
+      npm run build -w @becare/api &&
+      npm run db:migrate
+    startCommand: npm run start -w @becare/api
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_EXPIRES
+        value: 15m
+      # lax si l'API est sur api.<votre domaine> (recommandé) ; none si elle reste sur onrender.com
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: FEEXPAY_API_BASE
+        value: https://api-v2.feexpay.me
+      - key: MAIL_FROM_NAME
+        value: BeCare
+      # Secrets : à renseigner dans Render
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEB_URL
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_EMAIL
+        sync: false
+      - key: MAIL_ADMIN_EMAIL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: FEEXPAY_API_KEY
+        sync: false

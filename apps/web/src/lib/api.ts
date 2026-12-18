@@ -1,0 +1,27 @@
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+/** Appel depuis le navigateur. Le cookie de renouvellement voyage avec « credentials ». */
+export async function api<T>(path: string, opts: { method?: string; body?: unknown; token?: string | null } = {}): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: opts.method ?? (opts.body === undefined ? 'GET' : 'POST'),
+      credentials: 'include',
+      headers: { 'content-type': 'application/json', ...(opts.token ? { authorization: `Bearer ${opts.token}` } : {}) },
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+    });
+  } catch {
+    throw new ApiError(0, 'Connexion au serveur impossible. Vérifiez votre connexion internet puis réessayez.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 429) throw new ApiError(429, 'Trop de tentatives. Patientez une minute puis réessayez.');
+    const m = Array.isArray(data?.message) ? data.message[0] : data?.message;
+    throw new ApiError(res.status, m || 'Une erreur est survenue. Réessayez.');
+  }
+  return data as T;
+}

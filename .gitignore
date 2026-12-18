@@ -1,0 +1,17 @@
+node_modules
+dist
+.next
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+coverage
+# Ancien site, gardé en local pour référence (il a son propre dépôt)
+legacy
+# Cache npm, fichiers temporaires et base de test locale
+.local
+# Clés fournies en local
+cle.txt

@@ -1,0 +1,133 @@
+/** Textes propres aux pages intérieures. Même règle que fr.ts pour les espaces insécables. */
+export const pagesFr = {
+  back: 'Retour', otherSolutions: 'Les autres solutions', otherSectors: 'Les autres secteurs', unavailable: 'Ce contenu est momentanément indisponible. Réessayez dans un instant.',
+  aside: { title: 'En parler avec nous', text: 'Décrivez votre situation en quelques lignes. C’est suffisant pour un premier échange.' },
+  solutions: { title: 'Des solutions qui partent de votre quotidien', text: 'Plusieurs façons d’intervenir, selon l’endroit où vous en êtes. Vous pouvez commencer par n’importe laquelle.' },
+  sectors: { title: 'Chaque métier a ses gestes répétitifs', text: 'Voici ce que nous regardons en premier, selon votre activité.' },
+  method: {
+    title: 'Cinq étapes, du terrain à l’autonomie', text: 'La même méthode pour une équipe de trois personnes ou pour une institution. Seule la taille des étapes change.',
+    you: 'Votre part', result: 'Ce que vous avez à la fin',
+    steps: [
+      ['Écouter', 'Nous passons du temps avec les personnes qui font le travail. Nous regardons leurs gestes, leurs fichiers et leurs contournements, sans juger.', 'Nous ouvrir la porte et prévenir vos équipes.', 'Une description fidèle de la situation.'],
+      ['Cartographier', 'Chaque étape est mise à plat : qui fait quoi, avec quel outil, et où l’information se perd ou se répète.', 'Relire et corriger ce que nous avons compris.', 'Un schéma que tout le monde peut lire.'],
+      ['Prioriser', 'Nous classons les chantiers par gain et par effort. Certains ne valent pas la peine, et nous le disons.', 'Choisir par quoi commencer.', 'Une feuille de route et un devis.'],
+      ['Mettre en place', 'Nous avançons par petites étapes. Chaque version est essayée par vos équipes avant de passer à la suivante.', 'Tester et dire ce qui ne va pas.', 'Un outil utilisé, pas seulement livré.'],
+      ['Transmettre', 'Nous formons les équipes, laissons des guides courts et faisons le point après quelques semaines d’usage.', 'Désigner une personne référente.', 'Une équipe capable de continuer sans nous.'],
+    ],
+  },
+  about: {
+    title: 'Nous aidons les entreprises à mieux travailler avec le numérique',
+    text: 'L’intelligence artificielle a changé la donne. Créer un site ou une application est devenu plus rapide. Savoir quoi créer, pourquoi et comment le faire adopter reste le vrai travail.',
+    beliefsTitle: 'Ce qui guide notre travail',
+    beliefs: [
+      ['Le besoin avant l’outil', 'Nous ne vendons pas un logiciel. Nous cherchons ce qui vous fait gagner du temps, même si la réponse est de ne rien acheter.'],
+      ['L’humain garde la main', 'Une automatisation prépare, trie et rappelle. Les décisions qui engagent votre entreprise restent les vôtres.'],
+      ['Des mots simples', 'Si nous ne pouvons pas expliquer une solution sans jargon, c’est qu’elle n’est pas encore prête.'],
+      ['L’autonomie comme but', 'Un projet réussi est un projet que vos équipes font vivre elles-mêmes.'],
+    ],
+    team: 'L’équipe',
+  },
+  trainings: { title: 'Formations', text: 'Des formations courtes et pratiques, pour avancer par vous-même.', empty: 'Aucune formation n’est ouverte pour le moment.', others: 'Les autres formations', join: 'Demander une place', joinText: 'Laissez vos coordonnées. Nous vous répondons avec les dates et les modalités.' },
+  price: { label: 'Prix', from: 'À partir de', quote: 'Sur devis', duration: 'Durée' },
+  landing: { diagnostic: 'Faire le diagnostic gratuit', booking: 'Prendre rendez-vous', contact: 'Nous écrire' },
+  work: { title: 'Réalisations', text: 'Des projets menés avec nos clients, et présentés avec leur accord.', empty: 'Aucune réalisation n’est encore publiée. Écrivez-nous : nous parlerons de votre projet plutôt que des nôtres.', visit: 'Voir le projet', client: 'Client' },
+  resources: { title: 'Ressources', text: 'Des guides courts, à utiliser avec ou sans nous.', empty: 'Aucun article n’est encore publié.', read: 'Lire le guide', published: 'Publié le', others: 'À lire aussi' },
+  faq: { title: 'Questions fréquentes', text: 'Il manque la vôtre ? Posez-la-nous directement.' },
+  testimonials: 'Ils en parlent',
+  figures: 'BeCare en chiffres',
+  form: {
+    name: 'Nom', email: 'Email', phone: 'Téléphone', company: 'Entreprise', optional: 'facultatif', subject: 'Sujet', choose: 'Choisir un sujet', other: 'Autre demande',
+    consent: 'J’accepte que BeCare utilise ces informations pour me répondre.', privacy: 'Lire la politique de confidentialité', sending: 'Envoi en cours…',
+    errors: { network: 'L’envoi n’a pas abouti : connexion impossible. Vos informations sont conservées, réessayez.', many: 'Trop d’envois en peu de temps. Patientez une minute, puis réessayez.', invalid: 'Vérifiez les champs : une information est incomplète ou incorrecte.', other: 'L’envoi n’a pas abouti. Vos informations sont conservées, réessayez.' },
+  },
+  contact: {
+    title: 'Écrivez-nous', text: 'Décrivez ce qui vous ralentit. Inutile de connaître la solution, ni les termes techniques.',
+    direct: 'Nous joindre directement', message: 'Message', hint: 'Par exemple : la tâche concernée, qui s’en occupe et à quelle fréquence.',
+    send: 'Envoyer le message', sentTitle: 'Message envoyé', sentText: 'Merci. Votre message est bien arrivé, nous vous répondrons à l’adresse indiquée.', again: 'Envoyer un autre message',
+  },
+  diagnostic: {
+    title: 'Où en est votre entreprise ?', meta: 'Diagnostic digital gratuit', text: 'Dix questions sur votre quotidien. À la fin, un score, vos priorités et une première piste d’action.',
+    how: [
+      ['Dix questions, une réponse par question', 'Choisissez ce qui ressemble le plus à votre situation. Il n’y a pas de mauvaise réponse.'],
+      ['Vos coordonnées avant le résultat', 'Votre nom et votre email nous permettent de vous envoyer le résultat et d’en reparler avec vous.'],
+      ['Un calcul transparent', 'Chaque réponse vaut de 0 à 3 points, selon des règles fixes et sans IA. C’est un point de départ, pas un audit.'],
+    ],
+    start: 'Commencer', progress: 'Question {n} sur {total}', last: 'Dernière étape', previous: 'Question précédente',
+    contactTitle: 'Où envoyer votre résultat ?', contactText: 'Il s’affiche aussi ici, tout de suite après.', sector: 'Secteur', chooseSector: 'Choisir un secteur', otherSector: 'Autre secteur', submit: 'Voir mon résultat',
+    score: 'Votre score', priorities: 'Par où commencer', solution: 'Voir la solution', none: 'Vous avez choisi la réponse la plus avancée partout. Un échange permettra de voir s’il reste des gestes à automatiser.',
+    nextTitle: 'En parler de vive voix', nextText: 'Nous repartons de vos réponses pour choisir le premier chantier ensemble.', restart: 'Refaire le diagnostic',
+  },
+  booking: {
+    title: 'Prenons le temps d’en parler', meta: 'Prendre rendez-vous', text: 'Un premier échange pour comprendre ce qui vous ralentit et voir si nous pouvons vous aider.',
+    loading: 'Recherche des créneaux libres…', when: 'Quand ?', zoneNote: 'Les heures affichées sont celles du Bénin.', zone: 'heure du Bénin', local: 'Chez vous, il sera', day: 'Choisir un jour', time: 'Choisir une heure', moreDays: 'Voir plus de dates',
+    noSlots: 'Aucun créneau n’est ouvert à la réservation pour le moment. Indiquez vos disponibilités : nous vous proposerons une date.',
+    you: 'Vous', message: 'Ce dont vous aimeriez parler', messageHint: 'Quelques mots suffisent pour préparer l’échange.', availability: 'Vos disponibilités', availabilityHint: 'Par exemple : le mardi matin ou le jeudi après 15 h. Ajoutez ce dont vous aimeriez parler.',
+    submit: 'Demander ce rendez-vous', pick: 'Choisissez un jour, puis une heure.', taken: 'Ce créneau vient d’être pris. Choisissez-en un autre, vos informations sont conservées.',
+    sentTitle: 'Demande envoyée', sentText: 'Ce n’est pas encore une confirmation : nous vous écrivons à l’adresse indiquée pour confirmer.', home: 'Retour à l’accueil',
+  },
+  quote: {
+    meta: 'Votre devis', title: 'Devis', for: 'Pour', sent: 'Envoyé le', valid: 'Valable jusqu’au',
+    expired: 'Ce devis n’est plus valable. Contactez-nous pour le mettre à jour.', cancelled: 'Ce devis a été annulé. Contactez-nous si vous avez une question.',
+    item: 'Désignation', amount: 'Montant', deduction: 'Diagnostic approfondi déjà réglé', total: 'Total', notes: 'Conditions',
+    plan: 'Échéancier', onAccept: 'À l’acceptation', due: 'Avant le', paid: 'Réglé', left: 'Reste à régler',
+    acceptTitle: 'Votre accord', accept: 'J’ai lu ce devis et j’en accepte le contenu et les conditions.', acceptButton: 'Accepter le devis', accepted: 'Devis accepté le',
+    payTitle: 'Régler', online: 'Payer {amount} en ligne', onlineNote: 'Mobile Money ou carte bancaire, avec FeexPay. Le paiement est vérifié auprès de FeexPay avant d’être enregistré.',
+    transfer: 'Par virement', cash: 'En espèces', cashText: 'Écrivez-nous pour convenir d’un rendez-vous. Un reçu vous est envoyé dès l’enregistrement.',
+    done: 'Tout est réglé. Merci pour votre confiance.', receipts: 'Vos reçus', receipt: 'Voir le reçu', print: 'Imprimer',
+    loading: 'Chargement…', notFound: 'Ce lien ne correspond à aucun devis. Vérifiez qu’il est complet.',
+    paying: 'Paiement en cours…', failed: 'Le paiement n’a pas été confirmé. Si votre compte a été débité, ne payez pas une seconde fois : écrivez-nous avec la référence FeexPay, nous vérifierons.',
+    unavailable: 'Le paiement en ligne n’est pas encore disponible. Vous pouvez régler par virement ou en espèces.', error: 'L’opération n’a pas abouti. Réessayez dans un instant.',
+    private: 'Ce lien vous est personnel : ne le partagez pas.',
+    retry: 'Réessayer',
+  },
+  deep: {
+    meta: 'Diagnostic approfondi', title: 'Diagnostic approfondi', text: 'Pour aller plus loin que le questionnaire gratuit : nous étudions votre situation avec vous.',
+    price: 'Prix', deduction: 'Si vous poursuivez avec nous, {amount} sont déduits de votre premier devis.',
+    formTitle: 'Commander', formText: 'Laissez vos coordonnées, puis réglez en ligne. Nous vous contactons pour fixer la suite.',
+    message: 'Votre situation', hint: 'Quelques lignes sur votre activité et ce que vous aimeriez améliorer.', submit: 'Commander et payer',
+    unavailable: 'Le diagnostic approfondi n’est pas proposé pour le moment. Vous pouvez faire le diagnostic gratuit ou nous écrire.',
+    free: 'Faire le diagnostic gratuit',
+    orderTitle: 'Votre commande', pending: 'Paiement en attente', pay: 'Payer {amount}', paidTitle: 'Commande réglée', paidText: 'Merci. Nous vous contactons à l’adresse indiquée pour fixer la suite.',
+    doneTitle: 'Diagnostic réalisé', cancelledTitle: 'Commande annulée', notFound: 'Ce lien ne correspond à aucune commande. Vérifiez qu’il est complet.',
+    teaserTitle: 'Aller plus loin', teaserText: 'Un diagnostic approfondi, mené avec vous.', teaserCta: 'Découvrir le diagnostic approfondi',
+  },
+  receipt: {
+    meta: 'Reçu', title: 'Reçu', number: 'N°', date: 'Date du paiement', from: 'Émis par', to: 'Reçu de', object: 'Objet', amount: 'Montant reçu',
+    method: 'Moyen de paiement', methods: { FEEXPAY: 'Paiement en ligne (FeexPay)', TRANSFER: 'Virement', CASH: 'Espèces' }, quote: 'Devis', deep: 'Diagnostic approfondi',
+    print: 'Imprimer ou enregistrer en PDF', notFound: 'Ce lien ne correspond à aucun reçu. Vérifiez qu’il est complet.',
+  },
+  legal: {
+    title: 'Mentions légales', publisher: 'Éditeur du site', hosting: 'Hébergement', rights: 'Propriété intellectuelle',
+    fields: { name: 'Nom', form: 'Forme juridique', rccm: 'RCCM', ifu: 'IFU', address: 'Adresse', director: 'Responsable de la publication' },
+    hostingText: 'Le site est hébergé par Vercel Inc. (vercel.com). Son interface de programmation est hébergée par Render (render.com) et sa base de données par TiDB Cloud (pingcap.com).',
+    rightsText: 'Les textes, le logo et les éléments graphiques de ce site appartiennent à BeCare, sauf mention contraire. Toute reproduction demande un accord écrit.',
+  },
+  privacy: {
+    title: 'Confidentialité', updated: 'Version de décembre 2026',
+    body: `
+Cette page explique quelles informations nous recevons par ce site, pourquoi, et ce que vous pouvez demander.
+
+## Ce que nous recevons
+Quand vous nous écrivez, demandez un rendez-vous ou faites le diagnostic : votre nom, votre email, votre message et, si vous les donnez, votre téléphone et votre entreprise. Nous gardons aussi la preuve de votre accord : date, adresse IP et navigateur utilisé.
+
+Selon le formulaire, nous recevons aussi le créneau choisi, ou vos réponses au diagnostic, votre secteur et le résultat calculé. Si vous arrivez depuis une de nos publicités, nous notons laquelle.
+
+Quand vous acceptez un devis, nous gardons la date, l’adresse IP et le navigateur utilisé, comme preuve de votre accord. Quand vous payez, nous enregistrons le montant, la date, le moyen de paiement et la référence de la transaction. Les numéros de carte et de Mobile Money sont saisis chez FeexPay : nous ne les recevons pas.
+
+## Pourquoi
+Pour répondre à votre demande et suivre nos échanges. Nous n’utilisons pas ces informations pour de la publicité, et nous ne les vendons pas.
+
+## Combien de temps
+Trois ans au plus après notre dernier échange, puis elles sont supprimées. Vous pouvez demander une suppression plus tôt. Les devis acceptés, les paiements et les reçus sont des pièces comptables : ils sont gardés aussi longtemps que la loi l’exige.
+
+## Qui y a accès
+L’équipe BeCare, et les services techniques nécessaires au fonctionnement du site : Vercel et Render (hébergement), TiDB Cloud (base de données), Brevo (envoi des emails) et FeexPay (paiements en ligne). Certains de ces services peuvent traiter des données hors de votre pays.
+
+## Cookies
+Le site public ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Pendant le diagnostic, vos réponses restent dans l’onglet de votre navigateur jusqu’à l’envoi. Un cookie de connexion existe uniquement pour l’administration.
+
+## Vos droits
+Vous pouvez demander à consulter, corriger ou supprimer vos informations, ou retirer votre accord, depuis la [page contact](/contact). Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays. Au Bénin, il s’agit de l’APDP (Autorité de Protection des Données à caractère Personnel).
+`,
+  },
+};

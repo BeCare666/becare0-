@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Identité BeCare : bleu nuit et orange du site d'origine, gris bleutés tirés du bleu nuit.
+   Texte sur orange : toujours « night » (le blanc n'y est pas assez lisible).
+   Orange en texte sur fond clair : toujours « ember ». */
+@theme {
+  --color-night: #15222B;
+  --color-night-2: #1E303C;
+  --color-night-line: #34495A;
+  --color-flame: #FF4A17;
+  --color-flame-2: #FF6A3F;
+  --color-ember: #BF3208;
+  --color-mist: #F3F6F7;
+  --color-fog: #E3EAED;
+  --color-line: #D0DADF;
+  --color-steel: #4A5C67;
+  --color-haze: #A9BCC8;
+
+  --font-sans: var(--font-text), Arial, sans-serif;
+  --font-display: var(--font-title), Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-font-smoothing: antialiased; }
+  body { background: var(--color-mist); color: var(--color-night); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), summary { cursor: pointer; }
+  ::selection { background: var(--color-flame); color: var(--color-night); }
+  :focus-visible { outline: 3px solid var(--color-flame); outline-offset: 3px; border-radius: 6px; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility title-hero {
+  font-size: clamp(2.5rem, 1.7rem + 3.2vw, 3.9rem);
+  line-height: 1.05;
+  white-space: pre-line;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+@utility title-section {
+  font-size: clamp(2rem, 1.4rem + 2.3vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+@utility wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 40rem) { padding-inline: 2rem; } }
+
+/* Le circuit du héros : une impulsion descend d'une étape à l'autre, puis l'étape s'allume. */
+@keyframes step-on { from { background: var(--color-night-2); border-color: var(--color-night-line); } }
+@keyframes wire { from { transform: scaleY(0); } }
+.flow-step { animation: step-on .45s ease-out backwards; animation-delay: calc(var(--i) * .55s + .15s); }
+.flow-wire { transform-origin: top; animation: wire .3s ease-in backwards; animation-delay: calc(var(--i) * .55s - .1s); }
+
+/* Apparition liée au défilement, uniquement là où le navigateur sait le faire sans JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
+/* Menu mobile : <dialog> natif (focus et Échap gérés par le navigateur). */
+@keyframes slide-in { from { transform: translateX(100%); } }
+dialog[open].drawer { animation: slide-in .28s cubic-bezier(.22, 1, .36, 1); }
+dialog.drawer::backdrop { background: rgb(21 34 43 / .6); }
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
+
+@utility title-page {
+  font-size: clamp(2.3rem, 1.6rem + 2.7vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.033em;
+  font-weight: 700;
+}
+
+/* Module FeexPay (SDK v2) : plein écran, au-dessus du site, comme sur IFA. */
+.feexpay-overlay { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--color-mist); }
+
+/* Reçu et devis imprimés : seulement le document. */
+@media print {
+  header, footer, nav, .no-print, a[href^="https://wa.me"] { display: none !important; }
+  body { background: #fff; }
+}
