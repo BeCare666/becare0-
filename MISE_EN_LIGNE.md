@@ -46,8 +46,10 @@ Reprenez les trois valeurs du compte : `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_
 ### Facultatif : services d'adresses de la recherche automatique
 
 - **Hunter** : créez un compte sur hunter.io (le plan gratuit donne 50 crédits par mois), puis copiez la clé API dans `HUNTER_API_KEY`, dans les variables de l'API sur Render.
-- Sans cette clé, la recherche automatique ajoute quand même les sociétés du registre, mais ne cherche leurs adresses que sur leur site, quand il est connu.
-- Snov.io et Apollo seront branchés plus tard, avec leurs propres clés.
+- **Snov.io** : créez un compte sur snov.io (plan gratuit : 50 crédits par mois), puis copiez l'identifiant et le secret de la page API du compte (app.snov.io/account/api) dans `SNOV_CLIENT_ID` et `SNOV_CLIENT_SECRET`.
+- **Apollo** : créez un compte sur apollo.io avec une adresse professionnelle (le plan gratuit l'exige pour l'API), créez une clé dans Settings › Integrations › API Keys, puis copiez-la dans `APOLLO_API_KEY`.
+- Un service sans clé est simplement sauté. Sans aucune clé, la recherche automatique ajoute quand même les sociétés du registre, mais ne cherche leurs adresses que sur leur site, quand il est connu.
+- Après avoir ajouté une clé, ouvrez Admin › Recherche automatique : le service doit afficher « Prêt ». Le premier passage confirme que l'accès fonctionne ; une erreur s'affiche dans le journal des passages.
 
 ## Étape E. Dépôt GitHub, puis API sur Render
 

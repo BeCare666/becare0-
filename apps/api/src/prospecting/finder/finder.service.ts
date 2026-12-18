@@ -4,9 +4,11 @@ import { PrismaService } from '../../common/prisma.service';
 import { checkEmail } from '../email-check';
 import { legalBases } from '../prospecting.controller';
 import { domainOf } from '../rules';
+import { Apollo } from './apollo';
 import { Hunter, ProviderResult, ProviderUnavailable } from './hunter';
 import { companyPage, Exclusion, REGISTRY_SOURCE, searchFrance } from './registry-fr';
 import { findOnSite } from './site';
+import { Snov } from './snov';
 
 export const AUTHOR = 'Recherche automatique';
 export const SETTINGS_KEY = 'prospect.autoSearch';
@@ -18,12 +20,12 @@ const RETRY_DAYS = 30;
 const MAX_TRIES = 6;
 
 export type ProviderKey = 'site' | 'hunter' | 'snov' | 'apollo';
-/** Services d'adresses, dans l'ordre choisi le 2026-12-18. Snov.io et Apollo restent à brancher avec leurs clés. */
+/** Services d'adresses, dans l'ordre choisi le 2026-12-18. Un service sans clé est sauté. */
 export const PROVIDERS: Record<ProviderKey, { label: string; env: string[]; ready: boolean; note: string }> = {
   site: { label: 'Site de l’entreprise', env: [], ready: true, note: 'Gratuit. Pages de contact et mentions légales, robots.txt respecté, adresses génériques du domaine seulement. Il faut connaître le site.' },
   hunter: { label: 'Hunter', env: ['HUNTER_API_KEY'], ready: true, note: '50 crédits par mois sur le plan gratuit. Trouve aussi le site à partir du nom.' },
-  snov: { label: 'Snov.io', env: ['SNOV_CLIENT_ID', 'SNOV_CLIENT_SECRET'], ready: false, note: 'À brancher et tester avec vos clés (accès API du plan gratuit à confirmer).' },
-  apollo: { label: 'Apollo', env: ['APOLLO_API_KEY'], ready: false, note: 'À brancher et tester avec votre clé (inscription avec une adresse professionnelle).' },
+  snov: { label: 'Snov.io', env: ['SNOV_CLIENT_ID', 'SNOV_CLIENT_SECRET'], ready: true, note: '50 crédits par mois sur le plan gratuit. Trouve le site à partir du nom, puis les adresses génériques seulement.' },
+  apollo: { label: 'Apollo', env: ['APOLLO_API_KEY'], ready: true, note: 'Plan gratuit avec une adresse professionnelle. Adresses nominatives de personnes dont la fonction est connue.' },
 };
 
 export interface AutoSettings { enabled: boolean; hour: number; dailyTarget: number; enrichPerRun: number; providers: ProviderKey[] }
@@ -60,6 +62,13 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
   }
   private async setState(s: State) {
     await this.prisma.setting.upsert({ where: { key: STATE_KEY }, update: { value: s as Prisma.InputJsonValue }, create: { key: STATE_KEY, value: s as Prisma.InputJsonValue } });
+  }
+
+  /** Client du service : les clés restent dans les variables d'environnement. */
+  private client(key: Exclude<ProviderKey, 'site'>): { find(t: { domain?: string | null; company: string }): Promise<ProviderResult> } {
+    if (key === 'hunter') return new Hunter(process.env.HUNTER_API_KEY!);
+    if (key === 'snov') return new Snov(process.env.SNOV_CLIENT_ID!, process.env.SNOV_CLIENT_SECRET!);
+    return new Apollo(process.env.APOLLO_API_KEY!);
   }
 
   /** Configuré : clé présente et intégration faite. Disponible : configuré et pas en pause (crédits épuisés…). */
@@ -188,7 +197,7 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
         if (pause && new Date(pause.until) > new Date()) continue;
         try {
           tried.push(key);
-          const r = key === 'hunter' ? await new Hunter(process.env.HUNTER_API_KEY!).find({ domain, company: c.name }) : {};
+          const r = await this.client(key).find({ domain, company: c.name });
           if (r.domain && !domain) { domain = r.domain.toLowerCase().replace(/^www\./, ''); learned = domain; }
           if (r.found) found = { ...r.found, by: key };
           else if (domain && !siteTried && settings.providers.includes('site')) found = await site();
@@ -229,7 +238,8 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
       return false;
     }
     const bases = await legalBases(this.prisma);
-    const proposal = c.country === 'FR' ? (f.kind === 'GENERIC' ? 'fr-generique' : 'fr-nominative') : null;
+    // France : selon le type d'adresse. Canada : « adresse publiée » seulement si la page où elle figure est connue (décision du 2026-12-18).
+    const proposal = c.country === 'FR' ? (f.kind === 'GENERIC' ? 'fr-generique' : 'fr-nominative') : c.country === 'CA' && (f.page || c.sourceUrl) ? 'ca-publication' : null;
     const basis = !c.legalBasis && proposal && bases.some((b) => b.key === proposal) ? proposal : null;
     const check = await checkEmail(f.email).catch(() => ({ result: 'UNKNOWN' as const }));
     const by = PROVIDERS[f.by].label;
@@ -238,7 +248,7 @@ export class FinderService implements OnModuleInit, OnModuleDestroy {
         email: f.email, emailKind: f.kind, emailSource: f.by, emailCheck: check.result, emailCheckedAt: new Date(), toComplete: false, nextEnrichAt: null,
         contactName: c.contactName ?? f.contactName ?? null, contactRole: c.contactRole ?? f.contactRole ?? null,
         sourceUrl: c.sourceUrl ?? f.page?.slice(0, 500) ?? null,
-        ...(basis ? { legalBasis: basis, legalNote: `Proposée par la recherche automatique (adresse ${f.kind === 'GENERIC' ? 'générique' : 'nominative'} trouvée par ${by}) : à confirmer.` } : {}),
+        ...(basis ? { legalBasis: basis, legalNote: basis === 'ca-publication' ? `Proposée par la recherche automatique (adresse publiée, trouvée par ${by}) : vérifiez sur la page qu'aucune mention ne refuse les messages et que l'offre concerne la fonction.` : `Proposée par la recherche automatique (adresse ${f.kind === 'GENERIC' ? 'générique' : 'nominative'} trouvée par ${by}) : à confirmer.` } : {}),
         ...(await this.domainData(c, learned)),
       } }),
       this.prisma.companyEvent.create({ data: { companyId: c.id, kind: 'NOTE', authorName: AUTHOR, body: `Adresse trouvée par ${by} : ${f.email}${f.page ? ` (${f.page})` : ''}.${basis ? ' Base légale proposée, à confirmer avant de passer à « Contact vérifié ».' : ''}` } }),

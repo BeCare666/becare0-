@@ -10,7 +10,7 @@ const id = randomBytes(5).toString('hex');
 const digits = () => String(100000000 + Math.floor(Math.random() * 899999999));
 let app, prisma, base, admin, editor;
 const realFetch = globalThis.fetch;
-const calls = { hunter: 0, site: [] };
+const calls = { hunter: 0, site: [], snov: [], apollo: [] };
 let hunterMode = 'ok';
 
 const result = (name, extra = {}) => ({
@@ -42,6 +42,29 @@ function stub() {
       if (company.startsWith('Alpha')) return json({ data: { domain: 'example.com', emails: [] } });
       if (company.startsWith('Beta') && u.searchParams.get('type') === 'generic') return json({ data: { domain: 'example.org', emails: [{ value: 'Info@example.org', type: 'generic', sources: [{ uri: 'https://example.org/contact' }] }] } });
       return json({ data: { domain: null, emails: [] } });
+    }
+    if (u.hostname === 'api.snov.io') {
+      calls.snov.push(u.pathname);
+      if (u.pathname === '/v1/oauth/access_token') return json({ access_token: 'jeton', token_type: 'Bearer', expires_in: 3600 });
+      if (init?.headers?.authorization !== 'Bearer jeton') return json({}, 401);
+      const body = String(init?.body ?? '');
+      if (u.pathname === '/v2/company-domain-by-name/start') return json({ data: { task_hash: body.includes('Echo') ? 'h-echo' : 'h-rien' }, meta: {} });
+      if (u.pathname === '/v2/company-domain-by-name/result') return json({ status: 'completed', data: [{ name: 'x', result: { domain: u.searchParams.get('task_hash') === 'h-echo' ? 'echo.example' : '' } }] });
+      if (u.pathname === '/v2/domain-search/generic-contacts/start') return json({ data: {}, meta: { task_hash: 'h-gen' }, links: { result: 'https://api.snov.io/v2/domain-search/generic-contacts/result/h-gen' } });
+      if (u.pathname === '/v2/domain-search/generic-contacts/result/h-gen') return json({ status: 'completed', data: [{ email: 'jean.dupont@echo.example' }, { email: 'Contact@echo.example' }] });
+      return json({}, 404);
+    }
+    if (u.hostname === 'api.apollo.io') {
+      calls.apollo.push(u.pathname);
+      if (init?.headers?.['x-api-key'] !== 'cle-apollo') return json({}, 401);
+      if (u.pathname === '/api/v1/organizations/enrich') return json({ organization: u.searchParams.get('name').startsWith('Foxtrot') ? { primary_domain: 'foxtrot.example' } : null });
+      if (u.pathname === '/api/v1/mixed_people/api_search') return json({ people: [{ id: 'p0', first_name: 'Sans', title: null }, { id: 'p1', first_name: 'Jane', title: 'Directrice commerciale' }] });
+      if (u.pathname === '/api/v1/people/match') return json({ person: { id: u.searchParams.get('id'), name: 'Jane Roy', title: 'Directrice commerciale', email: 'jane.roy@foxtrot.example', email_status: 'verified' } });
+      return json({}, 404);
+    }
+    if (u.hostname === 'example.net') {
+      if (u.pathname === '/robots.txt') return new Response('', { status: 404 });
+      return html('<p>Écrivez-nous : info@example.net</p>');
     }
     if (u.hostname === 'example.com') {
       calls.site.push(u.pathname);
@@ -79,6 +102,9 @@ before(async () => {
   process.env.BREVO_API_KEY = '';
   process.env.PROSPECT_SCHEDULER = 'off';
   process.env.HUNTER_API_KEY = 'cle-de-test';
+  process.env.SNOV_CLIENT_ID = 'id-snov';
+  process.env.SNOV_CLIENT_SECRET = 'secret-snov';
+  process.env.APOLLO_API_KEY = 'cle-apollo';
   const { createApp } = require('../dist/app');
   const { PrismaService } = require('../dist/common/prisma.service');
   const { JwtService } = require('@nestjs/jwt');
@@ -92,9 +118,11 @@ before(async () => {
   editor = await person('EDITOR');
   // Le passage traite toutes les entreprises à compléter : on part d'une file vide et de services disponibles.
   await prisma.company.updateMany({ where: { toComplete: true }, data: { nextEnrichAt: new Date('2099-01-01') } });
-  await prisma.company.updateMany({ where: { domain: { in: ['example.com', 'example.org'] } }, data: { domain: null } });
-  await prisma.company.updateMany({ where: { email: { in: ['contact@example.com', 'info@example.org'] } }, data: { email: null } });
+  await prisma.company.updateMany({ where: { domain: { in: ['example.com', 'example.org', 'example.net', 'echo.example', 'foxtrot.example'] } }, data: { domain: null } });
+  await prisma.company.updateMany({ where: { email: { in: ['contact@example.com', 'info@example.org', 'info@example.net', 'contact@echo.example', 'jane.roy@foxtrot.example'] } }, data: { email: null } });
   await prisma.setting.deleteMany({ where: { key: { in: ['prospect.providerState', 'prospect.autoSearch'] } } });
+  // Seules les recherches de ce fichier doivent tourner (restes éventuels d'un essai interrompu).
+  await prisma.prospectSearch.updateMany({ data: { active: false } });
   stub();
 });
 after(async () => {
@@ -126,7 +154,7 @@ test('réglages et recherches : lus par l’équipe, écrits par les administrat
   assert.equal(s, 200);
   assert.equal(st.settings.enabled, false, 'désactivée par défaut');
   assert.equal(st.settings.dailyTarget, 500, 'objectif de la présentation');
-  assert.deepEqual(st.providers.map((p) => [p.key, p.configured]), [['site', true], ['hunter', true], ['snov', false], ['apollo', false]]);
+  assert.deepEqual(st.providers.map((p) => [p.key, p.configured]), [['site', true], ['hunter', true], ['snov', true], ['apollo', true]]);
   assert.equal((await call('PUT', '/admin/prospect-finder/settings', settings(), editor))[0], 403);
   assert.equal((await call('PUT', '/admin/prospect-finder/settings', settings({ providers: ['site', 'site'] })))[0], 400);
   assert.equal((await call('PUT', '/admin/prospect-finder/settings', settings()))[0], 200);
@@ -203,4 +231,42 @@ test('Hunter épuisé : mis en pause jusqu’à la remise à zéro, puis sauté'
   assert.equal((await call('POST', `/admin/prospect-finder/companies/${c.id}/enrich`, {}))[0], 200);
   const alpha = await prisma.company.findFirst({ where: { name: `Alpha ${id}` } });
   assert.equal((await call('POST', `/admin/prospect-finder/companies/${alpha.id}/enrich`, {}))[0], 400, 'déjà une adresse');
+});
+
+test('Snov.io puis Apollo prennent le relais de Hunter en pause', { skip }, async () => {
+  // Hunter est en pause depuis le test précédent (crédits épuisés jusqu'en 2099).
+  const apolloBefore = calls.apollo.length;
+  const echo = await prisma.company.create({ data: { name: `Echo ${id}`, country: 'FR', source: 'test', createdBy: 'test', toComplete: true } });
+  const [, r1] = await call('POST', `/admin/prospect-finder/companies/${echo.id}/enrich`, {});
+  assert.equal(r1.found, true);
+  const e = await prisma.company.findUnique({ where: { id: echo.id } });
+  assert.equal(e.email, 'contact@echo.example', 'générique seulement : l’adresse nominative de Snov.io est ignorée');
+  assert.equal(e.emailSource, 'snov');
+  assert.equal(e.domain, 'echo.example');
+  assert.equal(e.legalBasis, 'fr-generique');
+  assert.equal(calls.apollo.length, apolloBefore, 'Apollo pas appelé : Snov.io a trouvé');
+
+  const fox = await prisma.company.create({ data: { name: `Foxtrot ${id}`, country: 'FR', source: 'test', createdBy: 'test', toComplete: true } });
+  const [, r2] = await call('POST', `/admin/prospect-finder/companies/${fox.id}/enrich`, {});
+  assert.equal(r2.found, true);
+  const f = await prisma.company.findUnique({ where: { id: fox.id } });
+  assert.equal(f.email, 'jane.roy@foxtrot.example');
+  assert.equal(f.emailKind, 'NAMED');
+  assert.equal(f.emailSource, 'apollo');
+  assert.equal(f.contactName, 'Jane Roy');
+  assert.equal(f.contactRole, 'Directrice commerciale', 'fonction connue');
+  assert.equal(f.legalBasis, 'fr-nominative');
+  assert.deepEqual(calls.apollo.slice(apolloBefore), ['/api/v1/organizations/enrich', '/api/v1/mixed_people/api_search', '/api/v1/people/match']);
+});
+
+test('Canada : base « adresse publiée » proposée quand la page est connue', { skip }, async () => {
+  const c = await prisma.company.create({ data: { name: `Golf ${id}`, country: 'CA', website: 'https://example.net', domain: 'example.net', source: 'test', createdBy: 'test' } });
+  const [, r] = await call('POST', `/admin/prospect-finder/companies/${c.id}/enrich`, {});
+  assert.equal(r.found, true);
+  const g = await prisma.company.findUnique({ where: { id: c.id } });
+  assert.equal(g.email, 'info@example.net');
+  assert.equal(g.legalBasis, 'ca-publication');
+  assert.equal(g.sourceUrl, 'https://example.net/');
+  assert.ok(g.legalNote.includes('aucune mention ne refuse'));
+  assert.equal(g.status, 'IDENTIFIED', 'à confirmer par une personne');
 });
