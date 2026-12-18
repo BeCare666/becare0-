@@ -640,6 +640,15 @@ model Company {
   legalBasis    String?       @db.VarChar(40)
   legalNote     String?       @db.VarChar(500)
   status        CompanyStatus @default(IDENTIFIED)
+  /// Langue des emails et de la page de désinscription : fr ou en.
+  locale        String        @default("fr") @db.VarChar(5)
+  /// Clés des listes « catégories » et « services » (Admin › Modèles d'emails) : choisissent le modèle.
+  category      String?       @db.VarChar(40)
+  service       String?       @db.VarChar(40)
+  /// Jeton du lien de désinscription, créé à la première préparation.
+  unsubToken    String?       @unique @db.VarChar(64)
+  sentCount     Int           @default(0)
+  lastSentAt    DateTime?
   notes         String?       @db.Text
   createdBy     String        @db.VarChar(170)
   /// Fiche prospect créée quand l'entreprise répond.
@@ -649,6 +658,7 @@ model Company {
   updatedAt     DateTime      @updatedAt
   events        CompanyEvent[]
   tasks         CompanyTask[]
+  emails        CompanyEmail[]
 
   @@index([status, updatedAt])
   @@index([country, status])
@@ -690,4 +700,57 @@ model Unsubscribe {
   note      String?  @db.VarChar(300)
   createdBy String?  @db.VarChar(170)
   createdAt DateTime @default(now())
+}
+
+enum TemplateKind {
+  FIRST     // Premier contact
+  FOLLOW_UP // Relance
+}
+
+/// Modèle d'email de prospection, écrit dans l'admin. Variables entre accolades, remplacées à la préparation.
+model EmailTemplate {
+  id        String       @id @default(cuid())
+  name      String       @db.VarChar(120)
+  kind      TemplateKind
+  /// null : toutes les catégories / tous les services.
+  category  String?      @db.VarChar(40)
+  service   String?      @db.VarChar(40)
+  subjectFr String       @db.VarChar(200)
+  bodyFr    String       @db.Text
+  subjectEn String       @db.VarChar(200)
+  bodyEn    String       @db.Text
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  emails    CompanyEmail[]
+
+  @@index([kind, active])
+}
+
+enum CompanyEmailStatus {
+  PREPARED
+  SENT
+  CANCELLED
+}
+
+/// Email préparé pour une entreprise : texte tel qu'ouvert dans Gmail, puis marqué envoyé (ou annulé) par l'équipe.
+model CompanyEmail {
+  id         String             @id @default(cuid())
+  companyId  String
+  company    Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  templateId String?
+  template   EmailTemplate?     @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  kind       TemplateKind
+  locale     String             @db.VarChar(5)
+  to         String             @db.VarChar(190)
+  subject    String             @db.VarChar(250)
+  body       String             @db.Text
+  status     CompanyEmailStatus @default(PREPARED)
+  preparedBy String             @db.VarChar(170)
+  sentBy     String?            @db.VarChar(170)
+  sentAt     DateTime?
+  createdAt  DateTime           @default(now())
+
+  @@index([companyId, createdAt])
+  @@index([status, sentAt])
 }

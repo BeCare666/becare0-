@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  MailPlus,
   Award, Ban, Banknote, BarChart3, Bell, Briefcase, Scale, BookOpen, Building2, CalendarClock, CalendarDays, CircleHelp, ClipboardCheck, ExternalLink, FileText, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Megaphone, Menu, Phone, Presentation, ScrollText, Search, SearchCheck, Settings, Type, UserCog, UserRound, Users, UsersRound, X, type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -51,6 +52,7 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
     title: 'Prospection',
     links: [
       { href: '/admin/prospection', label: 'Entreprises', icon: Briefcase },
+      { href: '/admin/modeles-emails', label: 'Modèles d’emails', icon: MailPlus },
       { href: '/admin/desinscrits', label: 'Désinscrits', icon: Ban },
       { href: '/admin/regles-prospection', label: 'Règles par pays', icon: Scale },
     ],

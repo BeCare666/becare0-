@@ -8,6 +8,7 @@ import { Auth, CurrentUser, JwtUser } from '../common/auth';
 import { Trim } from '../common/leads.service';
 import { PrismaService } from '../common/prisma.service';
 import { checkEmail } from './email-check';
+import { prospectSettings } from './compose';
 import { blockers, COUNTRIES, Country, DEFAULT_BASES, domainOf, guessKind, LegalBasis, RULES_KEY } from './rules';
 
 const COUNTRY_KEYS = Object.keys(COUNTRIES);
@@ -30,6 +31,9 @@ class CompanyDto {
   @IsOptional() @Trim() @IsString() @MaxLength(40) legalBasis?: string;
   @IsOptional() @Trim() @IsString() @MaxLength(500) legalNote?: string;
   @IsOptional() @Trim() @IsString() @MaxLength(5000) notes?: string;
+  @IsOptional() @IsIn(['fr', 'en']) locale?: 'fr' | 'en';
+  @IsOptional() @ValidateIf((o) => o.category !== '') @IsString() @MaxLength(40) category?: string;
+  @IsOptional() @ValidateIf((o) => o.service !== '') @IsString() @MaxLength(40) service?: string;
   /** Créer malgré une entreprise du même nom dans le même pays. */
   @IsOptional() @IsBoolean() force?: boolean;
 }
@@ -47,6 +51,9 @@ class UpdateDto {
   @IsOptional() @Trim() @IsString() @MaxLength(40) legalBasis?: string;
   @IsOptional() @Trim() @IsString() @MaxLength(500) legalNote?: string;
   @IsOptional() @Trim() @IsString() @MaxLength(5000) notes?: string;
+  @IsOptional() @IsIn(['fr', 'en']) locale?: 'fr' | 'en';
+  @IsOptional() @ValidateIf((o) => o.category !== '') @IsString() @MaxLength(40) category?: string;
+  @IsOptional() @ValidateIf((o) => o.service !== '') @IsString() @MaxLength(40) service?: string;
   @IsOptional() @IsEnum(CompanyStatus) status?: CompanyStatus;
 }
 /** Lignes vérifiées une à une : une ligne fausse est écartée sans bloquer le reste du fichier. */
@@ -75,6 +82,14 @@ const author = async (prisma: PrismaService, user: JwtUser) => {
   const u = await prisma.user.findUnique({ where: { id: user.sub }, select: { firstName: true, lastName: true } });
   return u ? `${u.firstName} ${u.lastName ?? ''}`.trim() : '?';
 };
+
+/** Catégorie et service : clés des listes de Admin › Modèles d'emails. */
+async function checkLists(prisma: PrismaService, dto: { category?: string; service?: string }) {
+  if (!dto.category && !dto.service) return;
+  const s = await prospectSettings(prisma);
+  if (dto.category && !s.categories.some((x) => x.key === dto.category)) throw new BadRequestException(`Catégorie inconnue : ${dto.category}`);
+  if (dto.service && !s.services.some((x) => x.key === dto.service)) throw new BadRequestException(`Service inconnu : ${dto.service}`);
+}
 
 /** Bases légales en vigueur : celles de l'admin, sinon la liste validée par défaut. */
 export async function legalBases(prisma: PrismaService): Promise<LegalBasis[]> {
@@ -162,12 +177,14 @@ export class CompaniesAdminController {
       name: dto.name, country: dto.country, city: empty(dto.city), website: empty(dto.website), domain: dto.website === undefined ? undefined : domain,
       activity: empty(dto.activity), contactName: empty(dto.contactName), contactRole: empty(dto.contactRole), sourceUrl: empty(dto.sourceUrl),
       legalBasis: empty(dto.legalBasis), legalNote: empty(dto.legalNote), notes: empty(dto.notes),
+      locale: dto.locale, category: empty(dto.category), service: empty(dto.service),
       emailKind: dto.emailKind === undefined ? undefined : empty(dto.emailKind) ?? (email ? guessKind(email) : null),
       // Nouvelle adresse : la vérification précédente ne vaut plus.
       ...(email !== c.email ? { email, emailCheck: 'UNCHECKED', emailCheckedAt: null, emailKind: empty(dto.emailKind) ?? (email ? guessKind(email) : null) } : {}),
     };
     const next = { ...c, ...Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined)) } as typeof c;
     if (dto.legalBasis && !(await legalBases(this.prisma)).some((b) => b.key === dto.legalBasis)) throw new BadRequestException('Base légale inconnue');
+    await checkLists(this.prisma, dto);
     if (dto.status && dto.status !== c.status && NEEDS_READY.includes(dto.status)) {
       const unsubscribed = !!next.email && !!(await this.prisma.unsubscribe.count({ where: { email: next.email } }));
       const left = blockers(next, await legalBases(this.prisma), unsubscribed);
@@ -259,12 +276,14 @@ export class CompaniesAdminController {
       return { duplicate: `${why} (${same.name})`, id: same.id };
     }
     if (dto.legalBasis && !(await legalBases(this.prisma)).some((b) => b.key === dto.legalBasis)) throw new BadRequestException(`Base légale inconnue : ${dto.legalBasis}`);
+    await checkLists(this.prisma, dto);
     try {
       const c = await this.prisma.company.create({
         data: {
           name: dto.name.trim(), country: dto.country, city: empty(dto.city), website: empty(dto.website), domain, activity: empty(dto.activity),
           email, emailKind: empty(dto.emailKind) ?? (email ? guessKind(email) : null), contactName: empty(dto.contactName), contactRole: empty(dto.contactRole),
           source: source.slice(0, 60), sourceUrl: empty(dto.sourceUrl), legalBasis: empty(dto.legalBasis), legalNote: empty(dto.legalNote), notes: empty(dto.notes), createdBy: by,
+          locale: dto.locale ?? 'fr', category: empty(dto.category) ?? null, service: empty(dto.service) ?? null,
           events: { create: { kind: 'NOTE', body: `Ajoutée (${source}).`, authorName: by } },
         },
         select: { id: true },
@@ -341,7 +360,8 @@ export class ProspectingRulesController {
 
   @Get()
   async get() {
-    return { bases: await legalBases(this.prisma), countries: COUNTRIES, isDefault: !(await this.prisma.setting.count({ where: { key: RULES_KEY } })) };
+    const { categories, services } = await prospectSettings(this.prisma);
+    return { bases: await legalBases(this.prisma), countries: COUNTRIES, isDefault: !(await this.prisma.setting.count({ where: { key: RULES_KEY } })), categories, services };
   }
 
   @Auth('ADMIN') @Put()

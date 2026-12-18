@@ -97,6 +97,12 @@ export const pagesEn: PagesDict = {
     method: 'Payment method', methods: { FEEXPAY: 'Online payment (FeexPay)', TRANSFER: 'Bank transfer', CASH: 'Cash' }, quote: 'Quote', deep: 'In-depth assessment',
     print: 'Print or save as PDF', notFound: 'This link does not match any receipt. Check that it is complete.',
   },
+  unsubscribe: {
+    meta: 'Unsubscribe', title: 'Stop receiving messages from BeCare',
+    text: 'Confirm so that {email} no longer receives prospecting messages from BeCare.', confirm: 'Confirm unsubscribe',
+    done: 'Done: {email} will no longer receive prospecting messages from BeCare.',
+    notFound: 'This link does not match any address. Check that it is complete.',
+  },
   legal: {
     title: 'Legal notice', publisher: 'Site publisher', hosting: 'Hosting', rights: 'Intellectual property',
     fields: { name: 'Name', form: 'Legal form', rccm: 'Trade register (RCCM)', ifu: 'Tax ID (IFU)', address: 'Address', director: 'Publication manager' },

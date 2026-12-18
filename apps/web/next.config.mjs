@@ -21,8 +21,8 @@ const nextConfig = {
       { source: '/:path*', headers: securityHeaders },
       // Le lien de réinitialisation contient un jeton : il ne doit fuiter dans aucun en-tête Referer.
       { source: '/admin/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Robots-Tag', value: 'noindex' }] },
-      // Devis, commandes et reçus : le lien privé contient un jeton.
-      ...['/devis/:t', '/en/devis/:t', '/recu/:t', '/en/recu/:t', '/diagnostic-approfondi/suivi/:t', '/en/diagnostic-approfondi/suivi/:t'].map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Robots-Tag', value: 'noindex' }] })),
+      // Devis, commandes, reçus et désinscription : le lien privé contient un jeton.
+      ...['/devis/:t', '/en/devis/:t', '/recu/:t', '/en/recu/:t', '/diagnostic-approfondi/suivi/:t', '/en/diagnostic-approfondi/suivi/:t', '/desinscription/:t', '/en/desinscription/:t'].map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Robots-Tag', value: 'noindex' }] })),
     ];
   },
 };

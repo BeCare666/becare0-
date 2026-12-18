@@ -12,13 +12,14 @@ import { ContentModule } from './content/content.module';
 import { DiagnosticModule } from './diagnostic/diagnostic.module';
 import { MailModule } from './mail/mail.module';
 import { PaymentsModule } from './payments/payments.module';
+import { ProspectingPublicModule } from './prospecting/emails.controller';
 import { SiteModule } from './site/site.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
-    CommonModule, MailModule, AuthModule, SiteModule, ContentModule, ContactModule, DiagnosticModule, AppointmentsModule, PaymentsModule, AdminModule,
+    CommonModule, MailModule, AuthModule, SiteModule, ContentModule, ContactModule, DiagnosticModule, AppointmentsModule, PaymentsModule, ProspectingPublicModule, AdminModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

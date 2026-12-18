@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { CompanyForm, EMPTY_COMPANY } from '@/components/admin/company-form';
+import { CompanyForm, EMPTY_COMPANY, type ProspectLists } from '@/components/admin/company-form';
 import { PageTitle, Panel, State, useAction } from '@/components/admin/ui';
 import { buttonClass } from '@/components/ui/button';
 import type { LegalBasis } from '@/lib/admin';
@@ -14,7 +14,7 @@ export default function NewCompanyPage() {
   const { call } = useAuth();
   const router = useRouter();
   const { busy, run } = useAction();
-  const rules = useApi<{ bases: LegalBasis[] }>('/admin/prospecting/rules');
+  const rules = useApi<{ bases: LegalBasis[] } & ProspectLists>('/admin/prospecting/rules');
   const [f, setF] = useState(EMPTY_COMPANY);
   const [twin, setTwin] = useState<{ message: string; id: string } | null>(null);
   const back = { href: '/admin/prospection', label: 'Entreprises' };
@@ -36,7 +36,7 @@ export default function NewCompanyPage() {
       <PageTitle title="Ajouter une entreprise" back={back} />
       <Panel>
         <form className="space-y-6 p-5" onSubmit={(e) => { e.preventDefault(); setTwin(null); void save(false); }}>
-          <CompanyForm value={f} set={setF} bases={rules.data.bases} />
+          <CompanyForm value={f} set={setF} bases={rules.data.bases} lists={rules.data} />
           {twin && (
             <div role="alert" className="rounded-xl border border-ember p-4 text-[15px]">
               <p className="font-semibold">Doublon possible : {twin.message}.</p>

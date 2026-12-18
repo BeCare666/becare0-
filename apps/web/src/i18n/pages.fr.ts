@@ -96,6 +96,12 @@ export const pagesFr = {
     method: 'Moyen de paiement', methods: { FEEXPAY: 'Paiement en ligne (FeexPay)', TRANSFER: 'Virement', CASH: 'Espèces' }, quote: 'Devis', deep: 'Diagnostic approfondi',
     print: 'Imprimer ou enregistrer en PDF', notFound: 'Ce lien ne correspond à aucun reçu. Vérifiez qu’il est complet.',
   },
+  unsubscribe: {
+    meta: 'Désinscription', title: 'Ne plus recevoir de message de BeCare',
+    text: 'Confirmez pour que l’adresse {email} ne reçoive plus de message de prospection de BeCare.', confirm: 'Confirmer la désinscription',
+    done: 'C’est fait : l’adresse {email} ne recevra plus de message de prospection de BeCare.',
+    notFound: 'Ce lien ne correspond à aucune adresse. Vérifiez qu’il est complet.',
+  },
   legal: {
     title: 'Mentions légales', publisher: 'Éditeur du site', hosting: 'Hébergement', rights: 'Propriété intellectuelle',
     fields: { name: 'Nom', form: 'Forme juridique', rccm: 'RCCM', ifu: 'IFU', address: 'Adresse', director: 'Responsable de la publication' },

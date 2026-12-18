@@ -20,6 +20,9 @@ const COLUMNS: [string, string, string][] = [
   ['page_source', 'sourceUrl', 'page où l’adresse a été trouvée'],
   ['base_legale', 'legalBasis', 'clé de la base, voir Règles par pays'],
   ['precision', 'legalNote', ''],
+  ['langue', 'locale', 'fr ou en ; vide : fr'],
+  ['categorie', 'category', 'clé de la catégorie, voir Modèles d’emails'],
+  ['service', 'service', 'clé du service, voir Modèles d’emails'],
 ];
 const LIMIT = 1000;
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/[\s-]+/g, '_');
@@ -71,7 +74,7 @@ export default function ImportPage() {
     if (!heads.includes('nom') || !heads.includes('pays')) return setProblem('Les colonnes « nom » et « pays » sont obligatoires. Téléchargez le modèle pour voir les titres attendus.');
     const ignored = heads.filter((h) => h && !known.has(h));
     if (table.length - 1 > LIMIT) return setProblem(`Le fichier contient ${table.length - 1} lignes : importez-le en plusieurs fois, ${LIMIT} lignes au plus.`);
-    setRows(table.slice(1).map((r) => Object.fromEntries(heads.flatMap((h, i) => (known.has(h) && r[i]?.trim() ? [[known.get(h)!, h === 'pays' || h === 'type' ? r[i].trim().toUpperCase() : r[i].trim()]] : [])))));
+    setRows(table.slice(1).map((r) => Object.fromEntries(heads.flatMap((h, i) => (known.has(h) && r[i]?.trim() ? [[known.get(h)!, h === 'pays' || h === 'type' ? r[i].trim().toUpperCase() : h === 'langue' ? r[i].trim().toLowerCase() : r[i].trim()]] : [])))));
     if (ignored.length) setProblem(`Colonnes ignorées : ${ignored.join(', ')}.`);
   };
 

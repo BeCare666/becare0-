@@ -4,7 +4,8 @@ import { ExternalLink, Mail, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { CompanyForm, type CompanyFields } from '@/components/admin/company-form';
+import { CompanyForm, type CompanyFields, type ProspectLists } from '@/components/admin/company-form';
+import { ProspectEmail } from '@/components/admin/prospect-email';
 import { Dialog, field, PageTitle, Panel, Pill, small, State, useAction } from '@/components/admin/ui';
 import { buttonClass } from '@/components/ui/button';
 import { beninDay, beninIso, COMPANY_STATUSES, COUNTRIES, dayTime, EMAIL_CHECKS, EMAIL_KINDS, STATUSES, type CompanyStatus, type Country, type EmailCheck, type LegalBasis, type Status } from '@/lib/admin';
@@ -16,7 +17,7 @@ interface Company {
   id: string; name: string; country: Country; city: string | null; website: string | null; activity: string | null;
   email: string | null; emailKind: 'GENERIC' | 'NAMED' | null; emailCheck: EmailCheck; emailCheckedAt: string | null;
   contactName: string | null; contactRole: string | null; source: string; sourceUrl: string | null;
-  legalBasis: string | null; legalNote: string | null; status: CompanyStatus; notes: string | null; createdBy: string; createdAt: string;
+  legalBasis: string | null; legalNote: string | null; status: CompanyStatus; locale: 'fr' | 'en'; category: string | null; service: string | null; notes: string | null; createdBy: string; createdAt: string;
   unsubscribed: boolean; blockers: string[];
   lead: { id: string; name: string; status: Status } | null;
   events: { id: string; kind: string; body: string; authorName: string; createdAt: string }[];
@@ -27,6 +28,7 @@ const moved = (body: string) => body.split('>').map((s) => COMPANY_STATUSES[s as
 const toForm = (c: Company): CompanyFields => ({
   name: c.name, country: c.country, city: c.city ?? '', website: c.website ?? '', activity: c.activity ?? '', email: c.email ?? '', emailKind: c.emailKind ?? '',
   contactName: c.contactName ?? '', contactRole: c.contactRole ?? '', sourceUrl: c.sourceUrl ?? '', legalBasis: c.legalBasis ?? '', legalNote: c.legalNote ?? '', notes: c.notes ?? '',
+  locale: c.locale, category: c.category ?? '', service: c.service ?? '',
 });
 
 export default function CompanyPage() {
@@ -35,7 +37,7 @@ export default function CompanyPage() {
   const router = useRouter();
   const { busy, run } = useAction();
   const { data: c, error, loading, reload } = useApi<Company>(`/admin/companies/${id}`);
-  const rules = useApi<{ bases: LegalBasis[] }>('/admin/prospecting/rules');
+  const rules = useApi<{ bases: LegalBasis[] } & ProspectLists>('/admin/prospecting/rules');
   const [form, setForm] = useState<CompanyFields | null>(null);
   const [note, setNote] = useState('');
   const [task, setTask] = useState({ title: '', date: beninDay(Date.now() + 3 * 86_400_000), time: '09:00' });
@@ -46,7 +48,6 @@ export default function CompanyPage() {
 
   const patch = (body: object, done: string) => run(async () => { await call(`/admin/companies/${id}`, { method: 'PATCH', body }); await reload(); }, done);
   const basis = rules.data.bases.find((b) => b.key === c.legalBasis);
-  const ready = !c.blockers.length;
 
   return (
     <>
@@ -58,11 +59,7 @@ export default function CompanyPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
-          <Panel title={ready ? 'Contact prêt' : 'Avant de préparer un email'}>
-            {ready
-              ? <p className="px-5 py-4 text-[15px]">Adresse vérifiée, base légale complète, aucune désinscription. La préparation de l’email arrive avec la partie 7B.</p>
-              : <ul className="list-disc space-y-1.5 py-4 pl-10 pr-5 text-[15px]">{c.blockers.map((b) => <li key={b}>{b}</li>)}</ul>}
-          </Panel>
+          <ProspectEmail key={`${c.status}-${c.blockers.length}`} company={c} blockers={c.blockers} onChange={reload} />
 
           <Panel title="Ajouter une note">
             <form className="p-5" onSubmit={(e) => { e.preventDefault(); void run(async () => { await call(`/admin/companies/${id}/notes`, { body: { body: note } }); setNote(''); await reload(); }, 'Note ajoutée'); }}>
@@ -100,6 +97,7 @@ export default function CompanyPage() {
             <dl className="space-y-2.5 border-t border-line px-5 py-4 text-[15px]">
               {c.contactName && <div className="flex justify-between gap-4"><dt className="text-steel">Responsable</dt><dd className="text-right">{c.contactName}{c.contactRole && <span className="block text-steel">{c.contactRole}</span>}</dd></div>}
               {c.website && <div className="flex justify-between gap-4"><dt className="text-steel">Site</dt><dd className="min-w-0 text-right"><a href={/^https?:\/\//.test(c.website) ? c.website : `https://${c.website}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 break-all font-medium text-ember">{c.website.replace(/^https?:\/\//, '')} <ExternalLink size={13} /></a></dd></div>}
+              <div className="flex justify-between gap-4"><dt className="text-steel">Emails</dt><dd className="text-right">{c.locale === 'en' ? 'En anglais' : 'En français'}{(c.category || c.service) && <span className="block text-steel">{[rules.data.categories.find((x) => x.key === c.category)?.label ?? c.category, rules.data.services.find((x) => x.key === c.service)?.label ?? c.service].filter(Boolean).join(' · ')}</span>}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-steel">Origine</dt><dd className="text-right">{c.source}<span className="block text-steel">{c.createdBy}, {dayTime(c.createdAt)}</span></dd></div>
             </dl>
             <dl className="space-y-2 border-t border-line px-5 py-4 text-[15px]">
@@ -139,7 +137,7 @@ export default function CompanyPage() {
 
       <Dialog wide locked open={!!form} onClose={() => setForm(null)} title="Modifier l’entreprise">
         {form && <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); void patch(form, 'Entreprise modifiée').then((ok) => { if (ok) setForm(null); }); }}>
-          <CompanyForm value={form} set={setForm} bases={rules.data.bases} />
+          <CompanyForm value={form} set={setForm} bases={rules.data.bases} lists={rules.data} />
           <p className="text-[14.5px] text-steel">Une nouvelle adresse email devra être vérifiée à nouveau.</p>
           <button type="submit" disabled={busy} className={buttonClass('dark')}>Enregistrer</button>
         </form>}
