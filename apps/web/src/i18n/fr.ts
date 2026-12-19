@@ -34,7 +34,7 @@ export const fr = {
   },
   hero: {
     title: 'Votre entreprise avance.\nVos tâches répétitives, on s’en charge.',
-    text: 'BeCare aide les entreprises à passer au numérique et à automatiser ce qui leur prend du temps\u00a0: factures, relances, rapports, réponses aux clients.',
+    text: 'Factures, relances, rapports\u00a0: tout avance seul. Vous gardez la décision.',
   },
   flow: {
     label: 'Exemples d’automatisations', trigger: 'Déclencheur', auto: 'Automatique', human: 'Vous décidez',
@@ -42,6 +42,16 @@ export const fr = {
       { tab: 'Facture', steps: ['Une facture arrive par email', 'Le montant et l’échéance sont lus', 'La dépense est classée en comptabilité', 'Vous validez le paiement'] },
       { tab: 'Relance', steps: ['Un paiement dépasse son échéance', 'Un rappel poli part au client', 'Sans réponse, un second rappel suit', 'Vous appelez seulement si besoin'] },
       { tab: 'Rapport', steps: ['Vendredi, 17 h', 'Les ventes de la semaine sont réunies', 'Le rapport est mis en page', 'Vous le lisez, il est prêt'] },
+    ],
+  },
+  platform: {
+    title: 'La plateforme, en marche', pause: 'Mettre l’animation en pause', play: 'Lancer l’animation',
+    note: 'Écrans réels de la plateforme BeCare, avec des données d’exemple.',
+    items: [
+      ['Diagnostic', 'Une dizaine de questions, un score, vos priorités.'],
+      ['Devis', 'Accepté et réglé en ligne.'],
+      ['Espace client', 'Chaque étape suivie en direct.'],
+      ['Pilotage', 'Demandes, rendez-vous et projets au même endroit.'],
     ],
   },
   problems: {
@@ -58,43 +68,34 @@ export const fr = {
   },
   offers: {
     title: 'Comment nous vous accompagnons',
-    text: 'Chacune se suffit à elle-même. Ensemble, elles forment un parcours complet.',
     more: 'En savoir plus',
   },
   automation: {
     title: 'Ce qui peut se faire sans vous',
-    text: 'L’IA sait maintenant lire un document, résumer un message et préparer une réponse. Voici où cela aide, service par service.',
     items: [
-      ['Ventes', 'Un devis sans réponse est relancé. Chaque demande est classée et confiée à la bonne personne.'],
-      ['Service client', 'Les questions simples reçoivent une réponse tout de suite. Les autres arrivent à votre équipe, déjà résumées.'],
-      ['Comptabilité', 'Les factures sont lues et classées. Les impayés reçoivent un rappel poli.'],
-      ['Stocks', 'Un produit bientôt épuisé déclenche une alerte et une commande à valider.'],
-      ['Ressources humaines', 'Les demandes de congé suivent leur circuit. Le dossier d’un nouvel arrivant se prépare seul.'],
-      ['Direction', 'Les chiffres de la semaine sont réunis et mis en page, prêts à lire.'],
+      ['Ventes', 'Devis relancés'],
+      ['Service client', 'Réponses simples envoyées'],
+      ['Comptabilité', 'Factures lues et classées'],
+      ['Stocks', 'Alertes avant la rupture'],
+      ['Ressources humaines', 'Congés validés en ligne'],
+      ['Direction', 'Rapport prêt chaque semaine'],
     ],
     more: 'Voir comment nous automatisons',
   },
   whatsapp: { label: 'Écrire sur WhatsApp', message: 'Bonjour BeCare, je vous écris depuis votre site.' },
   before: {
     title: 'Une même commande, deux journées',
-    text: 'Exemple d’un commerce qui reçoit une commande par WhatsApp. Changez de mode pour voir ce qui reste à faire à la main.',
+    text: 'Une commande arrive par WhatsApp. Changez de mode.',
     manual: 'À la main', automated: 'Automatisé', you: 'À faire', done: 'Se fait seul', left: 'gestes à faire', leftOne: 'geste à faire',
     steps: ['Lire le message du client', 'Vérifier le stock', 'Recopier la commande', 'Préparer la facture', 'Envoyer la facture', 'Prévenir le livreur', 'Valider la commande'],
   },
   method: {
     title: 'Du terrain à l’autonomie',
-    text: 'Nous partons de votre quotidien, pas d’un catalogue de logiciels.',
-    steps: [
-      ['Écouter', 'Nous passons du temps avec les personnes qui font le travail.'],
-      ['Cartographier', 'Chaque étape est mise à plat\u00a0: qui fait quoi, avec quel outil.'],
-      ['Prioriser', 'Vous choisissez les chantiers, en commençant par le plus utile.'],
-      ['Mettre en place', 'Nous avançons par petites étapes que vos équipes testent.'],
-      ['Transmettre', 'Formation, guides et suivi, jusqu’à ce que vous soyez autonomes.'],
-    ],
+    steps: ['Écouter', 'Cartographier', 'Prioriser', 'Mettre en place', 'Transmettre'],
   },
   diagnostic: {
     title: 'Où en est votre entreprise\u00a0?',
-    text: 'Répondez à une dizaine de questions. Vous obtenez un score, vos priorités et une première piste d’action.',
+    text: 'Une dizaine de questions, un score, vos priorités.',
     sample: 'Exemple de question', question: 'Comment suivez-vous vos factures impayées\u00a0?',
     options: ['Sur papier ou de mémoire', 'Dans un tableau', 'Dans un logiciel', 'Les relances partent seules'],
     note: 'Gratuit. Le calcul suit des règles fixes, sans IA.',

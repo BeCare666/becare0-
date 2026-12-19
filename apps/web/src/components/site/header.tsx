@@ -61,6 +61,7 @@ export function SiteHeader() {
           </Link>
           <div className="flex items-center gap-5 text-haze">
             {contacts(site).direct.map((c) => <a key={c.href} href={c.href} className="hidden hover:text-mist md:inline">{c.label}</a>)}
+            <Link href={href('/espace')} className="font-medium hover:text-mist">{d.footer.space}</Link>
             <LangSwitch />
           </div>
         </div>

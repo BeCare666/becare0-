@@ -1,23 +1,33 @@
 'use client';
 
 import { Check, Cog, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Dict } from '@/i18n';
 import { cn } from '@/lib/cn';
 
 /** Un circuit d'automatisation qui se déroule : déclencheur, gestes automatiques, puis la décision humaine en orange. */
 export function Flow({ t }: { t: Dict['flow'] }) {
   const [tab, setTab] = useState(0);
-  const steps = t.items[tab].steps;
+  const [auto, setAuto] = useState(false);
+  // Les exemples défilent seuls jusqu'au premier choix du visiteur.
+  useEffect(() => { setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setInterval(() => { if (!document.hidden) setTab((i) => (i + 1) % t.items.length); }, 6000);
+    return () => clearInterval(timer);
+  }, [auto, t.items.length]);
   return (
     <div role="group" aria-label={t.label} className="w-full">
       <div className="inline-flex gap-1 rounded-xl bg-night-2 p-1">
         {t.items.map((it, i) => (
-          <button key={it.tab} type="button" aria-pressed={i === tab} onClick={() => setTab(i)}
-            className={cn('min-h-10 rounded-lg px-4 text-[14px] font-semibold transition-colors', i === tab ? 'bg-mist text-night' : 'text-haze hover:text-mist')}>{it.tab}</button>
+          <button key={it.tab} type="button" aria-pressed={i === tab} onClick={() => { setAuto(false); setTab(i); }}
+            className={cn('min-h-11 rounded-lg px-4 text-[14px] font-semibold transition-colors', i === tab ? 'bg-mist text-night' : 'text-haze hover:text-mist')}>{it.tab}</button>
         ))}
       </div>
-      <ol key={tab} className="mt-5" aria-live="polite">
+      {/* Les trois exemples occupent la même case : la page ne bouge pas quand ils changent. */}
+      <div className="mt-5 grid" aria-live={auto ? 'off' : 'polite'}>
+      {t.items.map(({ tab: name, steps }, n) => (
+      <ol key={`${name}-${n === tab}`} aria-hidden={n !== tab || undefined} className={cn('col-start-1 row-start-1', n !== tab && 'invisible')}>
         {steps.map((s, i) => {
           const human = i === steps.length - 1;
           const Icon = human ? Check : i === 0 ? Zap : Cog;
@@ -35,6 +45,8 @@ export function Flow({ t }: { t: Dict['flow'] }) {
           );
         })}
       </ol>
+      ))}
+      </div>
     </div>
   );
 }

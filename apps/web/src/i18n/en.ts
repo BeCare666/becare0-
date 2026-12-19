@@ -34,7 +34,7 @@ export const en: Dict = {
   },
   hero: {
     title: 'Your business moves forward.\nWe take care of the repetitive work.',
-    text: 'BeCare helps businesses go digital and automate what eats up their time: invoices, reminders, reports, customer replies.',
+    text: 'Invoices, reminders, reports: it all moves by itself. You keep the decisions.',
   },
   flow: {
     label: 'Automation examples', trigger: 'Trigger', auto: 'Automatic', human: 'You decide',
@@ -42,6 +42,16 @@ export const en: Dict = {
       { tab: 'Invoice', steps: ['An invoice arrives by email', 'Amount and due date are read', 'The expense is filed in accounting', 'You approve the payment'] },
       { tab: 'Reminder', steps: ['A payment is overdue', 'A polite reminder goes to the client', 'No reply? A second one follows', 'You only call if needed'] },
       { tab: 'Report', steps: ['Friday, 5 pm', 'The week’s sales are gathered', 'The report is laid out', 'You read it, it’s ready'] },
+    ],
+  },
+  platform: {
+    title: 'The platform at work', pause: 'Pause the animation', play: 'Play the animation',
+    note: 'Real screens from the BeCare platform, with sample data. The dashboard is in French.',
+    items: [
+      ['Assessment', 'About ten questions, a score, your priorities.'],
+      ['Quote', 'Accepted and paid online.'],
+      ['Client area', 'Every step followed live.'],
+      ['Dashboard', 'Requests, meetings and projects in one place.'],
     ],
   },
   problems: {
@@ -58,43 +68,34 @@ export const en: Dict = {
   },
   offers: {
     title: 'How we can help',
-    text: 'Each one stands on its own. Together, they form a complete journey.',
     more: 'Learn more',
   },
   automation: {
     title: 'What can run without you',
-    text: 'AI can now read a document, summarise a message and draft a reply. Here is where it helps, team by team.',
     items: [
-      ['Sales', 'An unanswered quote gets a follow-up. Every request is sorted and given to the right person.'],
-      ['Customer service', 'Simple questions get an answer right away. The others reach your team already summarised.'],
-      ['Accounting', 'Invoices are read and filed. Unpaid ones get a polite reminder.'],
-      ['Stock', 'A product running low triggers an alert and an order for you to approve.'],
-      ['Human resources', 'Leave requests follow their path. A newcomer’s file prepares itself.'],
-      ['Management', 'The week’s figures are gathered and laid out, ready to read.'],
+      ['Sales', 'Quotes followed up'],
+      ['Customer service', 'Simple replies sent'],
+      ['Accounting', 'Invoices read and filed'],
+      ['Stock', 'Alerts before you run out'],
+      ['Human resources', 'Leave approved online'],
+      ['Management', 'Report ready every week'],
     ],
     more: 'See how we automate',
   },
   whatsapp: { label: 'Message us on WhatsApp', message: 'Hello BeCare, I am writing from your website.' },
   before: {
     title: 'Same order, two different days',
-    text: 'Example: a shop receives an order on WhatsApp. Switch modes to see what is still done by hand.',
+    text: 'An order arrives on WhatsApp. Switch modes.',
     manual: 'By hand', automated: 'Automated', you: 'To do', done: 'Runs itself', left: 'steps to do', leftOne: 'step to do',
     steps: ['Read the customer’s message', 'Check the stock', 'Copy out the order', 'Prepare the invoice', 'Send the invoice', 'Notify the courier', 'Approve the order'],
   },
   method: {
     title: 'From the field to autonomy',
-    text: 'We start from your daily work, not from a software catalogue.',
-    steps: [
-      ['Listen', 'We spend time with the people who do the work.'],
-      ['Map', 'Every step is laid out: who does what, with which tool.'],
-      ['Prioritise', 'You choose the projects, starting with the most useful.'],
-      ['Set up', 'We move in small steps that your teams try out.'],
-      ['Hand over', 'Training, guides and follow-up until you are autonomous.'],
-    ],
+    steps: ['Listen', 'Map', 'Prioritise', 'Set up', 'Hand over'],
   },
   diagnostic: {
     title: 'Where does your business stand?',
-    text: 'Answer about ten questions. You get a score, your priorities and a first course of action.',
+    text: 'About ten questions, a score, your priorities.',
     sample: 'Sample question', question: 'How do you track unpaid invoices?',
     options: ['On paper or from memory', 'In a spreadsheet', 'In software', 'Reminders go out on their own'],
     note: 'Free. Scoring follows fixed rules, without AI.',

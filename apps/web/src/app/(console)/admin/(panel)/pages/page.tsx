@@ -7,7 +7,7 @@ import { PageTitle, Panel, State, Tabs } from '@/components/admin/ui';
 import type { Block } from '@/lib/layout';
 import { useApi } from '@/lib/use-api';
 
-const HOME = { figures: 'Chiffres clés', problems: 'Vous vous reconnaissez', automation: 'Automatisation par service', offers: 'Solutions', before: 'Comparaison à la main et automatisé', method: 'Méthode', cases: 'Réalisations', testimonials: 'Témoignages', diagnostic: 'Appel au diagnostic', faq: 'Questions fréquentes' };
+const HOME = { figures: 'Chiffres clés', platform: 'Plateforme en images', problems: 'Vous vous reconnaissez', automation: 'Automatisation par service', offers: 'Solutions', before: 'Comparaison à la main et automatisé', method: 'Méthode', cases: 'Réalisations', testimonials: 'Témoignages', diagnostic: 'Appel au diagnostic', faq: 'Questions fréquentes' };
 const COMPANY = { about: 'À propos', method: 'Notre méthode', work: 'Réalisations', trainings: 'Formations', resources: 'Ressources', faq: 'Questions fréquentes', contact: 'Contact' };
 
 export default function PagesPage() {

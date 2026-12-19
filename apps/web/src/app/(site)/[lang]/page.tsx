@@ -1,10 +1,12 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BarChart3, CalendarCheck, Cog, MessagesSquare, PackageCheck, ReceiptText, Send } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { BeforeAfter } from '@/components/home/before-after';
 import { Flow } from '@/components/home/flow';
+import { Platform } from '@/components/home/platform';
+import { Screens } from '@/components/home/screens';
 import { KeyFigures } from '@/components/site/key-figures';
 import { FaqList } from '@/components/site/faq-list';
 import { CardGrid } from '@/components/site/page-parts';
@@ -24,6 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Problème n° i → offre qui y répond (même ordre que problems.items dans le dictionnaire). */
 const PROBLEM_LINKS = ['automatisation-ia', 'digitalisation', 'automatisation-ia', 'formation-suivi', 'automatisation-ia', 'diagnostic-digital'] as const;
+
+/** Même ordre que automation.items dans le dictionnaire. */
+const TEAM_ICONS = [Send, MessagesSquare, ReceiptText, PackageCheck, CalendarCheck, BarChart3];
+/** Photos d'illustration libres de droits : voir PHOTOS.md. */
+const PHOTOS: Record<string, string> = { 'automatisation-ia': 'serveurs', digitalisation: 'tableau-de-bord', 'presence-en-ligne': 'code', 'formation-suivi': 'clavier', 'diagnostic-digital': 'dirigeant' };
 
 export default async function HomePage({ params }: Props) {
   const { lang } = await params;
@@ -57,39 +64,40 @@ export default async function HomePage({ params }: Props) {
         </ul>
       </section>
     ),
+    platform: (
+      <section className="bg-night text-mist"><div className="wrap py-20 lg:py-28"><Platform t={d.platform} lang={lang} /></div></section>
+    ),
     automation: (
-      <section className="bg-night text-mist">
-        <div className="wrap py-20 lg:py-28">
-          <h2 className="title-section">{d.automation.title}</h2>
-          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-haze">{d.automation.text}</p>
-          <dl className="mt-12 grid gap-x-14 border-b border-night-line md:grid-cols-2 lg:mt-16">
-            {d.automation.items.map(([team, text]) => (
-              <div key={team} className="rise grid content-start gap-x-8 gap-y-2 border-t border-night-line py-7 lg:grid-cols-[11rem_minmax(0,1fr)]">
-                <dt className="font-display text-[22px] font-bold leading-snug tracking-tight">{team}</dt><dd className="text-[17px] leading-relaxed text-haze">{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <ButtonLink href={solution('automatisation-ia')} className="mt-10">{d.automation.more} <ArrowRight size={17} /></ButtonLink>
+      <section className="wrap py-20 lg:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="title-section max-w-2xl">{d.automation.title}</h2>
+          <Link href={solution('automatisation-ia')} className="group inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-ember">{d.automation.more} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></Link>
         </div>
+        <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+          {d.automation.items.map(([team, text], i) => {
+            const Icon = TEAM_ICONS[i] ?? Cog;
+            return (
+              <li key={team} className="rise flex min-h-44 flex-col justify-between rounded-2xl bg-white p-5 lg:min-h-56 lg:p-7">
+                <Icon aria-hidden size={34} strokeWidth={1.6} className="text-ember" />
+                <div><h3 className="text-[18px] font-bold leading-tight tracking-tight lg:text-[24px]">{team}</h3><p className="mt-1 text-[15px] leading-snug text-steel lg:text-[17px]">{text}</p></div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     ),
     offers: !!offers?.length && (
       <section className="bg-white">
         <div className="wrap py-20 lg:py-28">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="title-section max-w-2xl">{d.offers.title}</h2>
-            <p className="max-w-sm text-[17px] leading-relaxed text-steel">{d.offers.text}</p>
-          </div>
-          <ul className="mt-14 border-b border-line">
-            {offers?.map((s) => (
-              <li key={s.id} className="rise border-t border-line">
-                <Link href={L(`/solutions/${s.slug}`)} className="group -mx-5 grid gap-x-10 gap-y-4 px-5 py-9 transition-colors hover:bg-night hover:text-mist sm:-mx-8 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] lg:items-center">
-                  <h3 className="text-[30px] font-bold leading-tight tracking-[-0.03em] lg:text-[38px]">{s.title}</h3>
-                  <div>
-                    <p className="text-[17px] leading-relaxed text-steel transition-colors group-hover:text-haze">{s.excerpt}</p>
-                    {s.tags && <ul className="mt-4 flex flex-wrap gap-2">{s.tags.split(',').map((t) => t.trim()).filter(Boolean).map((t) => <li key={t} className="rounded-md bg-fog px-2.5 py-1 text-[13.5px] font-medium transition-colors group-hover:bg-night-2">{t}</li>)}</ul>}
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-ember transition-colors group-hover:text-flame-2">{d.offers.more} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></span>
+          <h2 className="title-section max-w-2xl">{d.offers.title}</h2>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {[...offers.map((s) => ({ key: s.id, href: L(`/solutions/${s.slug}`), title: s.title, photo: PHOTOS[s.slug] })), { key: 'all', href: L('/solutions'), title: d.cta.all, photo: 'telephone' }].map((s, i) => (
+              <li key={s.key} className={i < 2 ? 'rise lg:col-span-3' : 'rise lg:col-span-2'}>
+                <Link href={s.href} className="group relative flex aspect-[4/3] items-end overflow-hidden rounded-2xl bg-night text-mist lg:aspect-auto lg:h-80">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {s.photo && <img src={`/photos/${s.photo}.webp`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />}
+                  <span aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
+                  <span className="relative flex w-full items-end justify-between gap-4 p-6"><span className="font-display text-[25px] font-bold leading-tight tracking-[-0.03em] lg:text-[28px]">{s.title}</span><ArrowRight size={22} className="mb-1 shrink-0 text-flame-2 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
               </li>
             ))}
@@ -104,14 +112,12 @@ export default async function HomePage({ params }: Props) {
       <section className="bg-fog">
         <div className="wrap py-20 lg:py-28">
           <h2 className="title-section">{d.method.title}</h2>
-          <p className="mt-5 text-[17px] text-steel">{d.method.text}</p>
           <ol className="mt-14 grid lg:grid-cols-5">
-            {d.method.steps.map(([title, text], i) => (
+            {d.method.steps.map((title, i) => (
               <li key={title} className="relative pb-9 pl-14 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-7">
                 {i < d.method.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[19px] top-0 w-0.5 bg-night lg:bottom-auto lg:left-0 lg:top-[19px] lg:h-0.5 lg:w-full" />}
                 <span className={`absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full font-display text-[17px] font-bold lg:relative ${i === d.method.steps.length - 1 ? 'bg-flame' : 'bg-night text-mist'}`}>{i + 1}</span>
                 <h3 className="pt-1.5 text-[22px] font-bold tracking-tight lg:mt-5 lg:pt-0">{title}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-steel">{text}</p>
               </li>
             ))}
           </ol>
@@ -168,17 +174,22 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-night text-mist">
-        <div className="wrap grid items-center gap-14 py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20 lg:py-20">
-          <div>
+      <section className="overflow-hidden bg-night text-mist">
+        <div className="wrap py-12 lg:py-16">
+          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-14">
             <h1 className="title-hero">{d.hero.title}</h1>
-            <p className="mt-7 max-w-xl text-[18px] leading-relaxed text-haze lg:text-[19px]">{d.hero.text}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={L('/rendez-vous')}>{d.cta.book} <ArrowRight size={17} /></ButtonLink>
-              <ButtonLink href={L('/diagnostic')} variant="outlineInverse">{d.cta.diagnostic}</ButtonLink>
+            <div>
+              <p className="text-[18px] leading-relaxed text-haze">{d.hero.text}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <ButtonLink href={L('/rendez-vous')}>{d.cta.book} <ArrowRight size={17} /></ButtonLink>
+                <ButtonLink href={L('/diagnostic')} variant="outlineInverse">{d.cta.diagnostic}</ButtonLink>
+              </div>
             </div>
           </div>
-          <Flow t={d.flow} />
+          <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-8">
+            <div className="min-w-0"><Screens scene="espace" lang={lang} alt={d.platform.items[2].join('. ')} pause={d.platform.pause} play={d.platform.play} eager /><p className="mt-3 text-[14.5px] text-haze">{d.platform.note}</p></div>
+            <Flow t={d.flow} />
+          </div>
         </div>
       </section>
       {arrange(HOME_BLOCKS, site.layouts.home).filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
