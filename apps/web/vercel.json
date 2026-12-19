@@ -3,5 +3,6 @@
   "framework": "nextjs",
   "installCommand": "cd ../.. && npm ci",
   "buildCommand": "cd ../.. && npm run build -w @becare/web",
+  "outputDirectory": ".next",
   "regions": ["fra1"]
 }
