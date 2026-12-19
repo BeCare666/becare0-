@@ -9,7 +9,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "node --env-file=.env -r ts-node/register/transpile-only prisma/seed.ts",
     "db:seed-content": "node --env-file=.env -r ts-node/register/transpile-only prisma/seed-content.ts",
-    "test": "node --test --test-concurrency=1 test/"
+    "test": "node --env-file=test/test.env --test --test-concurrency=1 test/"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",

@@ -13,7 +13,7 @@ Site et administration de BeCare : digitalisation, transition numérique et auto
 ```bash
 npm install
 cp apps/api/.env.example apps/api/.env          # remplir DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
-cp apps/web/.env.example apps/web/.env.local
+cp apps/web/.env.example apps/web/.env
 npm run db:migrate                              # crée les tables
 npm run build -w @becare/api
 npm run db:seed                                 # crée le premier administrateur

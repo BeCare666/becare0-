@@ -83,15 +83,15 @@ Lisez alors le message dans les journaux de Render.
 
 À faire une seule fois, depuis votre PC.
 
-1. Dans `apps/api/.env`, mettez **temporairement** :
-   - `DATABASE_URL` : la chaîne TiDB de l'étape A ;
-   - `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12 caractères au moins) et `ADMIN_FIRSTNAME`.
+`apps/api/.env` contient toutes les variables de l'API, dont `DATABASE_URL` : la **vraie base en ligne**.
+
+1. Dans ce fichier, renseignez `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12 caractères au moins) et `ADMIN_FIRSTNAME`.
 2. Lancez :
    ```bash
    npm run db:seed            # premier administrateur
    npm run db:seed-content    # contenus de départ ; ne remplace jamais ce qui existe déjà
    ```
-3. Remettez ensuite dans `apps/api/.env` la base locale, puis effacez `ADMIN_PASSWORD`.
+3. Effacez ensuite `ADMIN_PASSWORD`.
 
 Les autres membres de l'équipe s'ajoutent ensuite par invitation, dans *Admin › Utilisateurs*.
 

@@ -4,6 +4,10 @@ Guide complet, étape par étape : MISE_EN_LIGNE.md
 Aucun mot de passe ni aucune clé dans ce fichier : les valeurs secrètes se
 saisissent dans les tableaux de bord de Render et de Vercel.
 
+Toutes les valeurs sont dans deux fichiers, sur votre PC seulement :
+- API  : apps/api/.env
+- Site : apps/web/.env
+
 
 0) ENVOYER LE CODE SUR GITHUB (dépôt privé et vide, créé par vous)
 ------------------------------------------------------------------
@@ -32,7 +36,10 @@ npm ci --include=dev && npm run build -w @becare/api && npm run db:migrate
 Start Command :
 npm run start -w @becare/api
 
-Variables d'environnement :
+Variables d'environnement : remplir WEB_URL dans apps/api/.env, puis importer le
+fichier. Page Environment du service > Add variable > Import from .env
+Avec Blueprint, Render demande les valeurs secrètes à la création.
+Contenu du fichier :
 NODE_ENV=production
 NODE_VERSION=20
 JWT_EXPIRES=15m
@@ -81,27 +88,28 @@ cd ../.. && npm run build -w @becare/web
 Output Directory : laisser la valeur par défaut
 Start Command    : aucune, Vercel démarre le site lui-même
 
-Variables d'environnement (Production) :
+Variables d'environnement (Production) : remplir les deux adresses dans
+apps/web/.env, puis importer le fichier. Formulaire Add Environment Variable >
+Import .env (ou coller le contenu dans le champ Key).
+Contenu du fichier :
 NEXT_PUBLIC_API_URL=https://<adresse de l'API>/api
 NEXT_PUBLIC_SITE_URL=https://<adresse du site>
-NEXT_PUBLIC_FEEXPAY_PUBLIC_KEY=<valeur dans apps/web/.env.local>
-NEXT_PUBLIC_FEEXPAY_SHOP_ID=<valeur dans apps/web/.env.local>
+NEXT_PUBLIC_FEEXPAY_PUBLIC_KEY=<valeur dans apps/web/.env>
+NEXT_PUBLIC_FEEXPAY_SHOP_ID=<valeur dans apps/web/.env>
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<facultatif>
 
 Ces variables sont lues pendant la compilation : après une modification,
 redéployer le site.
 
 
-3) PREMIER ADMINISTRATEUR ET CONTENUS (une seule fois, depuis le PC)
---------------------------------------------------------------------
-Mettre temporairement dans apps/api/.env : DATABASE_URL (TiDB), ADMIN_EMAIL,
-ADMIN_PASSWORD (12 caractères au moins) et ADMIN_FIRSTNAME. Puis, depuis
-E:\ARCHIVE\becare :
+3) PREMIER ADMINISTRATEUR ET CONTENUS : DEJA FAIT LE 2026-12-19
+----------------------------------------------------------------
+Pour mémoire, ces commandes lisent apps/api/.env, donc la base en ligne. Elles
+ne remplacent jamais ce qui existe. db:seed demande d'enlever le # devant les
+lignes ADMIN_.
 
 npm run db:seed
 npm run db:seed-content
-
-Retirer ensuite DATABASE_URL et ADMIN_PASSWORD de apps/api/.env.
 
 
 4) COOKIE_SAMESITE : SELON LES ADRESSES
