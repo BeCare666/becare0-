@@ -75,9 +75,9 @@ export class AuthService {
 
     // Même heure exacte pour la révocation et le remplaçant : c'est ce qui les relie (voir justRotated).
     const at = new Date();
-    const claimed = await this.prisma.refreshToken.updateMany({ where: { id: row.id, revokedAt: null }, data: { revokedAt: at } });
+    const claimed = await this.prisma.$executeRaw`UPDATE RefreshToken SET revokedAt = ${at} WHERE id = ${row.id} AND revokedAt IS NULL`;
     // Révoqué entre-temps (autre onglet ou déconnexion) : le navigateur réessaiera avec le cookie à jour.
-    if (!claimed.count) throw new UnauthorizedException('Session expirée');
+    if (!claimed) throw new UnauthorizedException('Session expirée');
     return this.session(row.user, res, at);
   }
 

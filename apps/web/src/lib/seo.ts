@@ -8,4 +8,4 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3
 export const indexable = () => SITE_URL.startsWith('https://') && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
 
 /** Pages privées ou techniques, jamais indexées (FR et EN). */
-export const PRIVATE_PATHS = ['/admin', '/devis/', '/recu/', '/diagnostic-approfondi/suivi/', '/desinscription/', '/c/'];
+export const PRIVATE_PATHS = ['/admin', '/devis/', '/recu/', '/diagnostic-approfondi/suivi/', '/desinscription/', '/espace', '/c/'];

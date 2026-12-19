@@ -4,6 +4,7 @@ import { IsBoolean, IsDateString, IsEmail, IsEnum, IsOptional, IsString, MaxLeng
 import { Auth, CurrentUser, JwtUser } from '../common/auth';
 import { Trim } from '../common/leads.service';
 import { PrismaService } from '../common/prisma.service';
+import { ProjectsService } from '../projects/projects.service';
 import { Audited } from './audit';
 import { paging } from './paging';
 
@@ -39,7 +40,7 @@ const COLUMN_SIZE = 50;
 @Auth() @Audited('prospect', 'lead')
 @Controller('admin/leads')
 export class LeadsAdminController {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService, private projects: ProjectsService) {}
 
   private filter(q?: string, source?: string, owner?: string): Prisma.LeadWhereInput {
     const text = q?.trim().slice(0, 100);
@@ -113,12 +114,14 @@ export class LeadsAdminController {
   @Auth('ADMIN') @Delete(':id')
   async remove(@Param('id') id: string) {
     const lead = await this.prisma.lead.findUnique({
-      where: { id }, select: { name: true, diagnostics: { select: { id: true } }, appointments: { select: { id: true } }, messages: { select: { id: true } }, tasks: { select: { id: true } } },
+      where: { id }, select: { name: true, email: true, diagnostics: { select: { id: true } }, appointments: { select: { id: true } }, messages: { select: { id: true } }, tasks: { select: { id: true } } },
     });
     if (!lead) throw new NotFoundException('Prospect introuvable');
     // Les reçus sont des pièces comptables : un prospect qui a payé ne s'efface pas d'ici.
     if (await this.prisma.payment.count({ where: { leadId: id, status: 'SUCCEEDED' } })) throw new ConflictException('Ce prospect a des paiements enregistrés : ses reçus doivent être conservés, il ne peut pas être effacé');
     const deep = await this.prisma.deepDiagnostic.findMany({ where: { leadId: id }, select: { id: true } });
+    // Les projets partent d'abord, avec leurs fichiers.
+    await this.projects.erase({ leadId: id });
     const refs = [...lead.diagnostics, ...lead.appointments, ...lead.messages, ...deep].map((r) => r.id);
     await this.prisma.$transaction([
       this.prisma.payment.deleteMany({ where: { leadId: id } }),
@@ -130,6 +133,8 @@ export class LeadsAdminController {
       this.prisma.consentLog.deleteMany({ where: { refId: { in: refs } } }),
       this.prisma.notification.deleteMany({ where: { title: { endsWith: ` : ${lead.name}` } } }),
       this.prisma.auditLog.updateMany({ where: { entityId: { in: [id, ...refs, ...lead.tasks.map((t) => t.id)] } }, data: { before: Prisma.DbNull, after: Prisma.DbNull } }),
+      this.prisma.clientLink.deleteMany({ where: { email: lead.email } }),
+      this.prisma.clientSession.deleteMany({ where: { email: lead.email } }),
       this.prisma.lead.delete({ where: { id } }),
     ]);
     return { ok: true };

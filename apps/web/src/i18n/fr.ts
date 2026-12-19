@@ -103,7 +103,7 @@ export const fr = {
     title: 'Avant de se lancer',
   },
   final: { title: 'Quelle tâche aimeriez-\u2060vous ne plus jamais faire\u00a0?', text: 'Racontez-la-nous. C’est souvent le meilleur point de départ.' },
-  footer: { tagline: 'Digitalisation, transition numérique et automatisation pour les entreprises.', rights: 'Tous droits réservés.', legal: 'Mentions légales', privacy: 'Confidentialité' },
+  footer: { tagline: 'Digitalisation, transition numérique et automatisation pour les entreprises.', rights: 'Tous droits réservés.', space: 'Espace client', legal: 'Mentions légales', privacy: 'Confidentialité' },
   notFound: { title: 'Page introuvable', text: 'L’adresse est peut-être incomplète, ou la page a changé de place.', back: 'Retour à l’accueil' },
 };
 

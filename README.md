@@ -34,6 +34,7 @@ Render (API), Vercel (site), TiDB Cloud, Brevo, Cloudinary, FeexPay : guide pas 
 - Tout texte public existe en français **et** en anglais : `src/i18n/fr.ts` et `en.ts`, ou champs `xxxFr` / `xxxEn` en base.
 - Aucun chiffre, client ou contact inventé : un bloc sans donnée réelle reste masqué.
 - La base évolue seulement par migrations versionnées (`apps/api/prisma/migrations`).
+- `updateMany` n'empêche pas deux requêtes simultanées de réussir. Quand une seule doit gagner (paiement, accord, lien à usage unique), utiliser `$executeRaw` et lire le nombre de lignes modifiées.
 - Orange `flame` : toujours avec un texte `night`. Orange en texte sur fond clair : `ember`.
 
 ## Tests

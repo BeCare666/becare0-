@@ -65,11 +65,11 @@ export class QuotesController {
     const q = await this.find(token);
     if (q.status !== 'SENT') throw new BadRequestException(q.status === 'CANCELLED' ? 'Ce devis a été annulé' : 'Ce devis est déjà accepté');
     if (this.expired(q.validUntil)) throw new BadRequestException('Ce devis n’est plus valable : contactez-nous pour le mettre à jour');
-    const done = await this.prisma.quote.updateMany({
-      where: { id: q.id, status: 'SENT' },
-      data: { status: 'ACCEPTED', acceptedAt: new Date(), acceptedIp: req.ip?.slice(0, 60), acceptedAgent: req.headers['user-agent'] ?? null },
-    });
-    if (done.count) {
+    const now = new Date();
+    const done = await this.prisma.$executeRaw`
+      UPDATE Quote SET status = 'ACCEPTED', acceptedAt = ${now}, updatedAt = ${now}, acceptedIp = ${req.ip?.slice(0, 60) ?? null}, acceptedAgent = ${req.headers['user-agent'] ?? null}
+      WHERE id = ${q.id} AND status = 'SENT'`;
+    if (done) {
       const team = await this.prisma.user.findMany({ where: { active: true }, select: { id: true } });
       await this.prisma.$transaction([
         this.prisma.leadEvent.create({ data: { leadId: q.leadId, kind: 'DEVIS', body: `Devis ${q.number} accepté par le client`, authorName: 'Site' } }),

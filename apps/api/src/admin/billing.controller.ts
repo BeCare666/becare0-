@@ -66,6 +66,7 @@ export class QuotesAdminController {
       include: {
         lead: { select: { id: true, name: true, company: true, email: true } },
         installments: { orderBy: { order: 'asc' } },
+        project: { select: { id: true, openedAt: true } },
         payments: { orderBy: { createdAt: 'desc' }, select: { id: true, installmentId: true, amount: true, method: true, status: true, receiptNo: true, paidAt: true, token: true, recordedBy: true, note: true, providerRef: true, createdAt: true } },
       },
     });
@@ -152,6 +153,7 @@ export class QuotesAdminController {
     if (!q) throw new NotFoundException('Devis introuvable');
     if (q.status === 'CANCELLED') return { ok: true };
     if (await this.prisma.payment.count({ where: { quoteId: id, status: 'SUCCEEDED' } })) throw new BadRequestException('Des paiements sont déjà enregistrés sur ce devis : il ne peut pas être annulé');
+    if (await this.prisma.project.count({ where: { quoteId: id } })) throw new BadRequestException('Un projet est rattaché à ce devis : supprimez d’abord le projet');
     await this.prisma.$transaction([
       // La déduction du diagnostic approfondi redevient disponible pour le prochain devis.
       this.prisma.quote.update({ where: { id }, data: { status: 'CANCELLED', deepDiagnosticId: null } }),

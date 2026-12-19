@@ -41,6 +41,7 @@ export function SiteFooter({ lang, d, site }: { lang: Lang; d: Dict; site: SiteD
       </div>
       <div className="border-t border-night-line"><div className="wrap flex flex-wrap gap-x-6 gap-y-2 py-6 text-[13.5px] text-haze">
         <span>© {new Date().getFullYear()} BeCare. {d.footer.rights}</span>
+        <Link href={L('/espace')} className="hover:text-mist">{d.footer.space}</Link>
         <Link href={L('/mentions-legales')} className="hover:text-mist">{d.footer.legal}</Link>
         <Link href={L('/confidentialite')} className="hover:text-mist">{d.footer.privacy}</Link>
       </div></div>

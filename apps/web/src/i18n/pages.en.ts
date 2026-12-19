@@ -103,6 +103,21 @@ export const pagesEn: PagesDict = {
     done: 'Done: {email} will no longer receive prospecting messages from BeCare.',
     notFound: 'This link does not match any address. Check that it is complete.',
   },
+  space: {
+    title: 'Client area', intro: 'Enter the email address you use with BeCare. We will send you a login link, no password needed.', email: 'Your email', ask: 'Send me my link',
+    sent: 'If a project is tracked with this address, an email has just been sent. Its link is valid for 30 minutes and works only once.',
+    enter: 'Enter my client area', enterText: 'Your link is ready. You will stay logged in for 30 days on this device.', used: 'This link has expired or has already been used.', again: 'Request a new link',
+    loading: 'Loading…', missing: 'This project does not exist, or it is not linked to your address.', retry: 'Try again', back: 'All my projects', logout: 'Log out',
+    projects: 'Your projects', quotes: 'Your quotes', receipts: 'Your receipts', see: 'Open', progress: '{done} of {total} steps completed', closed: 'Project completed', live: 'This page updates by itself.',
+    quoteStatus: { SENT: 'to be accepted', ACCEPTED: 'accepted', PAID: 'paid', CANCELLED: 'cancelled' },
+    steps: 'Steps', due: 'planned for', approved: 'Approved by you on', status: { TODO: 'Coming up', DOING: 'In progress', REVIEW: 'Waiting for your approval', DONE: 'Completed' },
+    approve: 'Approve this step', approveNote: 'We keep the date of your approval. The step can no longer be changed afterwards.', approveConfirm: 'I approve', change: 'Request a correction', changeLabel: 'What needs to be corrected?', changeSend: 'Send my request', cancel: 'Cancel',
+    thread: {
+      title: 'Messages', label: 'Write to the team', hint: 'JPG, PNG, WebP, PDF, Word, Excel or PowerPoint. Up to 5 files, 10 MB each.', attach: 'Attach a file', files: 'Files to send', remove: 'Remove',
+      send: 'Send', sending: 'Sending…', empty: 'No messages yet.', download: 'Download', tooBig: '“{name}” is larger than 10 MB.', tooMany: 'You can attach up to 5 files per message.',
+    },
+    errors: { many: 'Too many attempts. Wait a minute, then try again.', size: 'One of the files is larger than 10 MB.', invalid: 'Check your message or the format of your files.', other: 'That did not work. Check your connection, then try again.' },
+  },
   legal: {
     title: 'Legal notice', publisher: 'Site publisher', hosting: 'Hosting', rights: 'Intellectual property',
     fields: { name: 'Name', form: 'Legal form', rccm: 'Trade register (RCCM)', ifu: 'Tax ID (IFU)', address: 'Address', director: 'Publication manager' },
@@ -110,7 +125,7 @@ export const pagesEn: PagesDict = {
     rightsText: 'The texts, logo and graphic elements of this site belong to BeCare unless stated otherwise. Any reproduction requires written permission.',
   },
   privacy: {
-    title: 'Privacy', updated: 'December 2026 version',
+    title: 'Privacy', updated: 'Version of 19 December 2026',
     body: `
 This page explains what information we receive through this site, why, and what you can request.
 
@@ -121,6 +136,8 @@ Depending on the form, we also receive the time you chose, or your assessment an
 
 When you accept a quote, we keep the date, IP address and browser used, as proof of your agreement. When you pay, we record the amount, date, payment method and transaction reference. Card and Mobile Money numbers are entered at FeexPay: we do not receive them.
 
+If you follow a project in the client area, we keep your messages, the files you send and your step approvals, with their date, the IP address and browser used. These files are visible only to you and the BeCare team.
+
 ## Why
 To answer your request and follow up on our exchanges. We do not use this information for advertising, and we do not sell it.
 
@@ -128,10 +145,10 @@ To answer your request and follow up on our exchanges. We do not use this inform
 Three years at most after our last exchange, then it is deleted. You can ask for earlier deletion. Accepted quotes, payments and receipts are accounting records: they are kept as long as the law requires.
 
 ## Who can access it
-The BeCare team, and the technical services needed to run the site: Vercel and Render (hosting), TiDB Cloud (database), Brevo (email delivery) and FeexPay (online payments). Some of these services may process data outside your country.
+The BeCare team, and the technical services needed to run the site: Vercel and Render (hosting), TiDB Cloud (database), Brevo (email delivery), Cloudinary (file storage) and FeexPay (online payments). Some of these services may process data outside your country.
 
 ## Cookies
-The public site sets no cookies and uses no audience measurement tool. During the assessment, your answers stay in your browser tab until you send them. A login cookie exists only for the administration area.
+The public pages set no cookies, and the site uses no audience measurement tool. During the assessment, your answers stay in your browser tab until you send them. A login cookie is set only if you enter the client area, for 30 days at most, or the administration area.
 
 ## Your rights
 You can ask to see, correct or delete your information, or withdraw your consent, from the [contact page](/contact). If our answer does not satisfy you, you can turn to the data protection authority in your country. In Benin, this is the APDP (Autorité de Protection des Données à caractère Personnel).

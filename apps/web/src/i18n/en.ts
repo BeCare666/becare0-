@@ -103,6 +103,6 @@ export const en: Dict = {
     title: 'Before you start',
   },
   final: { title: 'Which task would you love to never do again?', text: 'Tell us about it. It is often the best place to start.' },
-  footer: { tagline: 'Digital transformation and automation for businesses.', rights: 'All rights reserved.', legal: 'Legal notice', privacy: 'Privacy' },
+  footer: { tagline: 'Digital transformation and automation for businesses.', rights: 'All rights reserved.', space: 'Client area', legal: 'Legal notice', privacy: 'Privacy' },
   notFound: { title: 'Page not found', text: 'The address may be incomplete, or the page may have moved.', back: 'Back to home' },
 };

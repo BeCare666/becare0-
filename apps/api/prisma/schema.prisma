@@ -87,6 +87,7 @@ model Lead {
   quotes          Quote[]
   deepDiagnostics DeepDiagnostic[]
   payments        Payment[]
+  projects        Project[]
   /// Entreprise prospectée dont est issu ce prospect (source PROSPECTION).
   prospectCompany Company?
 
@@ -225,6 +226,7 @@ model Quote {
   updatedAt        DateTime        @updatedAt
   installments     Installment[]
   payments         Payment[]
+  project          Project?
 
   @@index([leadId])
   @@index([status, createdAt])
@@ -307,6 +309,8 @@ model Payment {
   status           PaymentStatus   @default(PENDING)
   /// Référence FeexPay, gardée même si la vérification échoue, pour la refaire plus tard.
   providerRef      String?         @db.VarChar(64)
+  /// Référence ayant réellement réglé ce paiement. Unique : elle ne sert qu'une fois.
+  settledRef       String?         @unique @db.VarChar(64)
   note             String?         @db.Text
   /// Membre de l'équipe qui a enregistré un virement ou des espèces.
   recordedBy       String?         @db.VarChar(170)
@@ -806,4 +810,114 @@ model ProspectRun {
   log         String?   @db.Text
 
   @@index([startedAt])
+}
+
+// ---------- Espace client (étape 8)
+enum StepStatus {
+  TODO
+  DOING
+  /// Terminée par l'équipe, en attente de l'accord du client.
+  REVIEW
+  DONE
+}
+
+/// Projet suivi par le client, créé par l'équipe à partir d'un devis accepté.
+model Project {
+  id        String         @id @default(cuid())
+  quoteId   String         @unique
+  quote     Quote          @relation(fields: [quoteId], references: [id], onDelete: Restrict)
+  leadId    String
+  lead      Lead           @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  title     String         @db.VarChar(200)
+  /// Vide : en préparation, invisible pour le client.
+  openedAt  DateTime?
+  closedAt  DateTime?
+  /// Augmente à chaque changement visible : les pages ouvertes se rechargent quand il change.
+  version   Int            @default(1)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  steps     ProjectStep[]
+  entries   ProjectEntry[]
+  files     ProjectFile[]
+
+  @@index([leadId])
+  @@index([updatedAt])
+}
+
+/// Étape écrite par l'équipe pour ce projet.
+model ProjectStep {
+  id            String     @id @default(cuid())
+  projectId     String
+  project       Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title         String     @db.VarChar(160)
+  text          String?    @db.Text
+  dueAt         DateTime?
+  order         Int        @default(0)
+  status        StepStatus @default(TODO)
+  /// Preuve de l'accord du client.
+  approvedAt    DateTime?
+  approvedBy    String?    @db.VarChar(190)
+  approvedIp    String?    @db.VarChar(60)
+  approvedAgent String?    @db.Text
+  createdAt     DateTime   @default(now())
+
+  @@index([projectId, order])
+}
+
+/// Fil du projet : messages des deux côtés et changements d'étape.
+model ProjectEntry {
+  id         String        @id @default(cuid())
+  projectId  String
+  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// MESSAGE | STEP (body : « étape|ancien>nouveau »)
+  kind       String        @default("MESSAGE") @db.VarChar(20)
+  fromClient Boolean       @default(false)
+  authorName String        @db.VarChar(170)
+  body       String        @db.Text
+  createdAt  DateTime      @default(now())
+  files      ProjectFile[]
+
+  @@index([projectId, createdAt])
+}
+
+/// Fichier privé, gardé chez Cloudinary et servi seulement par l'API.
+model ProjectFile {
+  id           String       @id @default(cuid())
+  projectId    String
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  entryId      String
+  entry        ProjectEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  name         String       @db.VarChar(200)
+  mime         String       @db.VarChar(100)
+  size         Int
+  publicId     String       @db.VarChar(300)
+  resourceType String       @db.VarChar(10)
+  createdAt    DateTime     @default(now())
+
+  @@index([projectId])
+  @@index([entryId])
+}
+
+/// Lien de connexion envoyé par email au client : usage unique, courte durée.
+model ClientLink {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+}
+
+/// Session d'un client. Le client est reconnu par son adresse email : il voit les projets des fiches qui la portent.
+model ClientSession {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email])
 }

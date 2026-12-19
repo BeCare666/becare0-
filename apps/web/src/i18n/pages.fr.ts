@@ -102,6 +102,21 @@ export const pagesFr = {
     done: 'C’est fait : l’adresse {email} ne recevra plus de message de prospection de BeCare.',
     notFound: 'Ce lien ne correspond à aucune adresse. Vérifiez qu’il est complet.',
   },
+  space: {
+    title: 'Espace client', intro: 'Saisissez l’adresse email que vous utilisez avec BeCare. Nous vous envoyons un lien de connexion, sans mot de passe.', email: 'Votre email', ask: 'Recevoir mon lien',
+    sent: 'Si un projet est suivi avec cette adresse, un email vient de partir. Le lien qu’il contient est valable 30 minutes et ne sert qu’une fois.',
+    enter: 'Entrer dans mon espace', enterText: 'Votre lien est prêt. Vous resterez connecté 30 jours sur cet appareil.', used: 'Ce lien a expiré ou a déjà servi.', again: 'Demander un nouveau lien',
+    loading: 'Chargement…', missing: 'Ce projet n’existe pas, ou il n’est pas lié à votre adresse.', retry: 'Réessayer', back: 'Tous mes projets', logout: 'Se déconnecter',
+    projects: 'Vos projets', quotes: 'Vos devis', receipts: 'Vos reçus', see: 'Ouvrir', progress: 'Étapes terminées : {done} sur {total}', closed: 'Projet terminé', live: 'Cette page se met à jour toute seule.',
+    quoteStatus: { SENT: 'à accepter', ACCEPTED: 'accepté', PAID: 'payé', CANCELLED: 'annulé' },
+    steps: 'Étapes', due: 'prévu pour le', approved: 'Validée par vous le', status: { TODO: 'À venir', DOING: 'En cours', REVIEW: 'À valider par vous', DONE: 'Terminée' },
+    approve: 'Valider cette étape', approveNote: 'Nous gardons la date de votre accord. L’étape ne pourra plus être modifiée.', approveConfirm: 'Je valide', change: 'Demander une correction', changeLabel: 'Que faut-il corriger ?', changeSend: 'Envoyer ma demande', cancel: 'Annuler',
+    thread: {
+      title: 'Échanges', label: 'Écrire à l’équipe', hint: 'JPG, PNG, WebP, PDF, Word, Excel ou PowerPoint. 5 fichiers au plus, 10 Mo chacun.', attach: 'Joindre un fichier', files: 'Fichiers à envoyer', remove: 'Retirer',
+      send: 'Envoyer', sending: 'Envoi en cours…', empty: 'Aucun message pour le moment.', download: 'Télécharger', tooBig: '« {name} » dépasse 10 Mo.', tooMany: 'Vous pouvez joindre 5 fichiers au plus par message.',
+    },
+    errors: { many: 'Trop d’essais. Patientez une minute, puis réessayez.', size: 'Un des fichiers dépasse 10 Mo.', invalid: 'Vérifiez votre message ou le format de vos fichiers.', other: 'Cela n’a pas fonctionné. Vérifiez votre connexion, puis réessayez.' },
+  },
   legal: {
     title: 'Mentions légales', publisher: 'Éditeur du site', hosting: 'Hébergement', rights: 'Propriété intellectuelle',
     fields: { name: 'Nom', form: 'Forme juridique', rccm: 'RCCM', ifu: 'IFU', address: 'Adresse', director: 'Responsable de la publication' },
@@ -109,7 +124,7 @@ export const pagesFr = {
     rightsText: 'Les textes, le logo et les éléments graphiques de ce site appartiennent à BeCare, sauf mention contraire. Toute reproduction demande un accord écrit.',
   },
   privacy: {
-    title: 'Confidentialité', updated: 'Version de décembre 2026',
+    title: 'Confidentialité', updated: 'Version du 19 décembre 2026',
     body: `
 Cette page explique quelles informations nous recevons par ce site, pourquoi, et ce que vous pouvez demander.
 
@@ -120,6 +135,8 @@ Selon le formulaire, nous recevons aussi le créneau choisi, ou vos réponses au
 
 Quand vous acceptez un devis, nous gardons la date, l’adresse IP et le navigateur utilisé, comme preuve de votre accord. Quand vous payez, nous enregistrons le montant, la date, le moyen de paiement et la référence de la transaction. Les numéros de carte et de Mobile Money sont saisis chez FeexPay : nous ne les recevons pas.
 
+Si vous suivez un projet dans l’espace client, nous gardons vos messages, les fichiers que vous envoyez et vos validations d’étapes, avec leur date, l’adresse IP et le navigateur utilisé. Ces fichiers ne sont visibles que par vous et par l’équipe BeCare.
+
 ## Pourquoi
 Pour répondre à votre demande et suivre nos échanges. Nous n’utilisons pas ces informations pour de la publicité, et nous ne les vendons pas.
 
@@ -127,10 +144,10 @@ Pour répondre à votre demande et suivre nos échanges. Nous n’utilisons pas 
 Trois ans au plus après notre dernier échange, puis elles sont supprimées. Vous pouvez demander une suppression plus tôt. Les devis acceptés, les paiements et les reçus sont des pièces comptables : ils sont gardés aussi longtemps que la loi l’exige.
 
 ## Qui y a accès
-L’équipe BeCare, et les services techniques nécessaires au fonctionnement du site : Vercel et Render (hébergement), TiDB Cloud (base de données), Brevo (envoi des emails) et FeexPay (paiements en ligne). Certains de ces services peuvent traiter des données hors de votre pays.
+L’équipe BeCare, et les services techniques nécessaires au fonctionnement du site : Vercel et Render (hébergement), TiDB Cloud (base de données), Brevo (envoi des emails), Cloudinary (stockage des fichiers) et FeexPay (paiements en ligne). Certains de ces services peuvent traiter des données hors de votre pays.
 
 ## Cookies
-Le site public ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Pendant le diagnostic, vos réponses restent dans l’onglet de votre navigateur jusqu’à l’envoi. Un cookie de connexion existe uniquement pour l’administration.
+Les pages publiques ne déposent aucun cookie et le site n’utilise aucun outil de mesure d’audience. Pendant le diagnostic, vos réponses restent dans l’onglet de votre navigateur jusqu’à l’envoi. Un cookie de connexion est déposé seulement si vous entrez dans l’espace client, pour 30 jours au plus, ou dans l’administration.
 
 ## Vos droits
 Vous pouvez demander à consulter, corriger ou supprimer vos informations, ou retirer votre accord, depuis la [page contact](/contact). Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays. Au Bénin, il s’agit de l’APDP (Autorité de Protection des Données à caractère Personnel).

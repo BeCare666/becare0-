@@ -53,6 +53,21 @@ export const EMAILS = {
     fr: { subject: 'Paiement reçu', title: 'Paiement reçu, merci', cta: 'Voir mon reçu' },
     en: { subject: 'Payment received', title: 'Payment received, thank you', cta: 'View my receipt' },
   },
+  clientLogin: {
+    label: 'Espace client : lien de connexion', note: 'Le bouton connecte le client. Le lien est valable 30 minutes et ne sert qu’une fois.', fields: ['subject', 'title', 'body', 'cta'],
+    fr: { subject: 'Votre lien de connexion BeCare', title: 'Ouvrir votre espace client', body: 'Ce lien est valable 30 minutes et ne sert qu’une fois. Si vous n’avez rien demandé, ignorez cet email.', cta: 'Me connecter' },
+    en: { subject: 'Your BeCare sign-in link', title: 'Open your client area', body: 'This link is valid for 30 minutes and works only once. If you did not ask for it, ignore this email.', cta: 'Sign in' },
+  },
+  projectOpened: {
+    label: 'Espace client : projet ouvert', note: 'Le nom du projet est ajouté avant le texte ; le bouton mène au projet.', fields: ['subject', 'title', 'body', 'cta'],
+    fr: { subject: 'Suivez votre projet', title: 'Votre espace projet est ouvert', body: 'Vous pouvez y suivre les étapes, nous écrire et nous envoyer des fichiers. Pour vous connecter, saisissez cette adresse email : vous recevrez un lien, sans mot de passe.', cta: 'Voir mon projet' },
+    en: { subject: 'Follow your project', title: 'Your project area is open', body: 'You can follow the steps, write to us and send us files. To sign in, enter this email address: you will receive a link, no password needed.', cta: 'View my project' },
+  },
+  projectNews: {
+    label: 'Espace client : nouveauté sur le projet', note: 'Le nom du projet est ajouté à l’objet ; le message ou l’étape concernée est ajouté automatiquement ; le bouton mène au projet.', fields: ['subject', 'title', 'cta'],
+    fr: { subject: 'Du nouveau sur votre projet', title: 'Du nouveau sur votre projet', cta: 'Voir mon projet' },
+    en: { subject: 'News about your project', title: 'News about your project', cta: 'View my project' },
+  },
 } satisfies Record<string, Template>;
 export type EmailKey = keyof typeof EMAILS;
 export const SETTING_KEY = 'emails';

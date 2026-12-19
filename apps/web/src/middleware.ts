@@ -13,4 +13,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
-export const config = { matcher: ['/((?!_next/|admin(?:/|$)|.*\\.[a-zA-Z0-9]+$).*)'] };
+export const config = { matcher: ['/((?!_next/|admin(?:/|$)|session-client$|.*\\.[a-zA-Z0-9]+$).*)'] };

@@ -24,6 +24,7 @@ const PAGES: [string, [string, string][]][] = [
   ['Diagnostic', [['pages.diagnostic', 'Page Diagnostic']]],
   ['Rendez-vous', [['pages.booking', 'Page Rendez-vous']]],
   ['Devis, paiements et reçus', [['pages.quote', 'Page du devis et paiement'], ['pages.deep', 'Diagnostic approfondi'], ['pages.receipt', 'Reçu'], ['pages.unsubscribe', 'Désinscription (prospection)']]],
+  ['Espace client', [['pages.space', 'Connexion et suivi de projet']]],
   ['Pages légales', [['pages.legal', 'Mentions légales'], ['pages.privacy', 'Confidentialité']]],
   ['Google et messages', [['meta', 'Titre et description pour Google'], ['notFound', 'Page introuvable'], ['pages.unavailable', 'Contenu indisponible']]],
 ];

@@ -33,9 +33,11 @@ Les secrets se saisissent uniquement dans les tableaux de bord de Render et de V
 
 **Réussi quand** Brevo affiche le domaine comme authentifié. En production, l'API refuse de démarrer sans clé Brevo, pour ne jamais perdre un email.
 
-## Étape C. Images : Cloudinary
+## Étape C. Images et fichiers : Cloudinary
 
 Reprenez les trois valeurs du compte : `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` et `CLOUDINARY_API_SECRET`.
+
+Les fichiers échangés dans l'espace client y sont stockés en accès privé. L'offre gratuite limite chaque fichier à 10 Mo.
 
 ## Étape D. Paiements : FeexPay
 
@@ -149,6 +151,7 @@ Les autres membres de l'équipe s'ajoutent ensuite par invitation, dans *Admin �
 
   Pour chacun, l'email de confirmation doit arriver.
 - [ ] Dans l'admin : confirmer le rendez-vous, puis créer, envoyer et accepter un devis d'essai.
+- [ ] Espace client : depuis ce devis accepté, créer le projet, écrire une étape, ouvrir l'espace, puis se connecter avec le lien reçu par email et envoyer un fichier.
 - [ ] Paiement FeexPay : décidez si vous faites un vrai paiement de faible montant pour valider la clé. Elle n'a jamais été testée par un paiement réel.
 - [ ] `https://<domaine>/robots.txt` doit donner le plan du site, et `https://<domaine>/sitemap.xml` lister les pages.
 - [ ] Lighthouse supérieur à 90 (Chrome › Outils de développement › Lighthouse), sur l'accueil, Diagnostic et une Solution.

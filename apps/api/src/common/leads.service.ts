@@ -11,7 +11,7 @@ import { PrismaService } from './prisma.service';
 
 export const Trim = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 /** À changer quand le texte de la page Confidentialité change. */
-const PRIVACY_VERSION = '2026-12';
+const PRIVACY_VERSION = '2026-12-19';
 
 /** Champs communs aux trois formulaires publics : contact, rendez-vous, diagnostic. */
 export class LeadDto {

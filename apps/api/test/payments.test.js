@@ -255,3 +255,21 @@ test('diagnostic approfondi : prix réglé dans l’admin, paiement, déduction 
   const [, list] = await call('GET', '/admin/deep-diagnostics?status=DONE');
   assert.ok(list.items.some((d) => d.id === deep.id));
 });
+
+test('simultané : un paiement n’est validé qu’une fois, une référence ne règle qu’un paiement', { skip }, async () => {
+  const { PaymentsService } = require('../dist/payments/payments.service');
+  const payments = app.get(PaymentsService, { strict: false });
+  const make = (n) => prisma.payment.create({ data: { token: `sim-${id}-${n}`, leadId, label: `Simultané ${n}`, amount: 1000, method: 'FEEXPAY' } });
+  const sent = (n) => mails.filter((m) => m.to === email && m.html.includes(`Simultané ${n}`)).length;
+  for (let n = 0; n < 5; n++) {
+    const p = await make(n);
+    await Promise.all([1, 2, 3].map(() => payments.markSucceeded(p.id, { providerRef: `SIM-${id}-${n}` })));
+    assert.equal(await prisma.leadEvent.count({ where: { leadId, kind: 'PAIEMENT', body: { contains: `Simultané ${n}` } } }), 1, 'une seule validation');
+    assert.equal(sent(n), 1, 'un seul email');
+  }
+  const [a, b] = [await make('a'), await make('b')];
+  const r = await Promise.allSettled([a, b].map((p) => payments.markSucceeded(p.id, { providerRef: `SIM-${id}-unique` })));
+  assert.deepEqual(r.map((x) => x.status).sort(), ['fulfilled', 'rejected']);
+  assert.equal(r.find((x) => x.status === 'rejected').reason.getStatus(), 409);
+  assert.equal(await prisma.payment.count({ where: { id: { in: [a.id, b.id] }, status: 'SUCCEEDED' } }), 1);
+});

@@ -94,7 +94,7 @@ export class PaymentsService {
     const tx = await fetchFeexPayTransaction(ref);
     if (tx.status === 'PENDING') throw paymentRefused('Paiement en cours de confirmation chez FeexPay : réessayez dans un instant.');
     if (tx.status !== 'SUCCESSFUL' && tx.status !== 'SUCCESS') {
-      await this.prisma.payment.updateMany({ where: { id: p.id, status: 'PENDING' }, data: { status: 'FAILED' } });
+      await this.prisma.$executeRaw`UPDATE Payment SET status = 'FAILED', updatedAt = ${new Date()} WHERE id = ${p.id} AND status = 'PENDING'`;
       throw paymentRefused('Paiement non confirmé par FeexPay.');
     }
     if (tx.reference && tx.reference !== ref) throw paymentRefused('Référence de paiement incohérente.');
@@ -142,11 +142,16 @@ export class PaymentsService {
 
   /** Idempotent : un paiement validé deux fois ne produit qu'un reçu et qu'une série d'emails. */
   async markSucceeded(paymentId: string, o: { providerRef?: string; paidAt?: Date; actor?: string } = {}) {
-    const changed = await this.prisma.payment.updateMany({
-      where: { id: paymentId, status: { not: 'SUCCEEDED' } },
-      data: { status: 'SUCCEEDED', paidAt: o.paidAt ?? new Date(), ...(o.providerRef ? { providerRef: o.providerRef } : {}) },
+    const now = new Date();
+    const ref = o.providerRef ?? null;
+    const changed = await this.prisma.$executeRaw`
+      UPDATE Payment SET status = 'SUCCEEDED', paidAt = ${o.paidAt ?? now}, updatedAt = ${now}, providerRef = COALESCE(${ref}, providerRef), settledRef = ${ref}
+      WHERE id = ${paymentId} AND status <> 'SUCCEEDED'`.catch((e) => {
+      // settledRef est unique : la même référence ne règle jamais deux paiements, même envoyée deux fois au même instant.
+      if (/1062|Duplicate entry/.test(String((e as Error).message))) throw new ConflictException('Ce paiement a déjà été utilisé.');
+      throw e;
     });
-    if (changed.count === 0) return;
+    if (!changed) return;
     const receiptNo = await this.nextNumber('R');
     const p = await this.prisma.payment.update({
       where: { id: paymentId }, data: { receiptNo },

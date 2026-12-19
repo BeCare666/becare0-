@@ -2,7 +2,7 @@
 
 import { Copy, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ManualPayment, type ManualTarget } from '@/components/admin/manual-payment';
 import { QuoteForm } from '@/components/admin/quote-form';
@@ -19,12 +19,14 @@ interface Quote {
   lines: { label: string; amount: number }[];
   installments: { id: string; label: string; amount: number; dueAt: string | null; paidAt: string | null }[];
   payments: Payment[];
+  project: { id: string } | null;
   lead: { id: string; name: string; company: string | null; email: string };
 }
 
 export default function QuotePage() {
   const { id } = useParams<{ id: string }>();
   const { call } = useAuth();
+  const router = useRouter();
   const toast = useToast();
   const { busy, run } = useAction();
   const { data: q, error, loading, reload } = useApi<Quote>(`/admin/quotes/${id}`);
@@ -63,6 +65,8 @@ export default function QuotePage() {
         <Pill status={q.status} label={QUOTE_STATUSES[q.status]} />
         {editable && <button type="button" onClick={() => setEditing(true)} className={buttonClass('outline', small)}>Modifier</button>}
         {editable && <button type="button" disabled={busy} onClick={() => void send()} className={buttonClass('primary', small)}>{q.status === 'DRAFT' ? 'Envoyer au client' : 'Renvoyer l’email'}</button>}
+        {q.project ? <Link href={`/admin/projets/${q.project.id}`} className={buttonClass('dark', small)}>Ouvrir le projet</Link>
+          : (q.status === 'ACCEPTED' || q.status === 'PAID') && <button type="button" disabled={busy} onClick={() => void run(async () => { const p = await call<{ id: string }>('/admin/projects', { body: { quoteId: id } }); router.push(`/admin/projets/${p.id}`); })} className={buttonClass('primary', small)}>Créer le projet</button>}
       </PageTitle>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -136,7 +140,7 @@ export default function QuotePage() {
               <div className="flex justify-between gap-4"><dt className="text-steel">Reçu</dt><dd className="tabular-nums">{money(ok.reduce((s, p) => s + p.amount, 0))}</dd></div>
             </dl>
           </Panel>
-          {q.status !== 'CANCELLED' && q.status !== 'PAID' && !ok.length && <button type="button" onClick={() => setCancelling(true)} className="min-h-11 px-1 text-[14.5px] font-medium text-steel hover:text-ember">Annuler ce devis</button>}
+          {q.status !== 'CANCELLED' && q.status !== 'PAID' && !ok.length && !q.project && <button type="button" onClick={() => setCancelling(true)} className="min-h-11 px-1 text-[14.5px] font-medium text-steel hover:text-ember">Annuler ce devis</button>}
         </div>
       </div>
 

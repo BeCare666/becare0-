@@ -25,6 +25,9 @@ export const campaignName = (c: Campaign | null) => (c ? [c.utm_source, c.utm_ca
 /** « 06 01 02 03 04 » ou « +229 … » → lien WhatsApp. Sans indicatif, le numéro est supposé béninois. */
 export const whatsapp = (phone: string) => { const n = phone.replace(/\D/g, ''); return `https://wa.me/${phone.trim().startsWith('+') ? n : n.startsWith('00') ? n.slice(2) : n.startsWith('229') ? n : `229${n}`}`; };
 
+/** Étapes d'un projet suivi par le client. */
+export const STEP_STATUSES = { TODO: 'À venir', DOING: 'En cours', REVIEW: 'À valider par le client', DONE: 'Terminée' } as const;
+
 /** Devis, paiements, diagnostics approfondis. Montants en FCFA. */
 export const QUOTE_STATUSES = { DRAFT: 'Brouillon', SENT: 'Envoyé', ACCEPTED: 'Accepté', PAID: 'Payé', CANCELLED: 'Annulé' } as const;
 export type QuoteStatus = keyof typeof QUOTE_STATUSES;

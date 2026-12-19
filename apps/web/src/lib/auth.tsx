@@ -1,14 +1,14 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { api, type ApiError } from './api';
+import { api, type ApiError, type ApiOptions } from './api';
 
 export interface User { id: string; email: string; firstName: string; lastName: string | null; avatarUrl: string | null; role: 'ADMIN' | 'EDITOR' }
 interface Session { token: string; user: User }
 interface AuthState {
   user: User | null;
   /** Appel authentifié. Session expirée (PC en veille) : renouvelée une fois, puis l'appel est refait. */
-  call: <T>(path: string, opts?: { method?: string; body?: unknown }) => Promise<T>;
+  call: <T>(path: string, opts?: ApiOptions) => Promise<T>;
   ready: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return pending.current;
   }, [keep]);
 
-  const call = useCallback(async <T,>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> => {
+  const call = useCallback(async <T,>(path: string, opts: ApiOptions = {}): Promise<T> => {
     try {
       return await api<T>(path, { ...opts, token: token.current });
     } catch (e) {

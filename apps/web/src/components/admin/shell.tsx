@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  FolderKanban,
   Radar,
   Gauge,
   MailPlus,
@@ -34,6 +35,7 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
     title: 'Ventes',
     links: [
       { href: '/admin/devis', label: 'Devis', icon: FileText },
+      { href: '/admin/projets', label: 'Projets', icon: FolderKanban },
       { href: '/admin/paiements', label: 'Paiements', icon: Banknote },
       { href: '/admin/diagnostics-approfondis', label: 'Diagnostics approfondis', icon: SearchCheck },
     ],
