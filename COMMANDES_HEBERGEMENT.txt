@@ -1,0 +1,124 @@
+BECARE - COMMANDES D'HEBERGEMENT
+================================
+Guide complet, étape par étape : MISE_EN_LIGNE.md
+Aucun mot de passe ni aucune clé dans ce fichier : les valeurs secrètes se
+saisissent dans les tableaux de bord de Render et de Vercel.
+
+
+0) ENVOYER LE CODE SUR GITHUB (dépôt privé et vide, créé par vous)
+------------------------------------------------------------------
+Depuis E:\ARCHIVE\becare :
+
+git remote add origin https://github.com/<compte>/<depot>.git
+git push -u origin main
+
+
+1) RENDER - API
+---------------
+Le plus simple : New > Blueprint, puis choisir le dépôt. Render lit
+render.yaml et remplit seul les réglages ci-dessous.
+
+En réglage manuel (New > Web Service) :
+
+Root Directory    : laisser vide (racine du dépôt)
+Runtime           : Node
+Region            : Frankfurt
+Plan              : Starter (celui de render.yaml ; payant)
+Health Check Path : /api/health
+
+Build Command :
+npm ci --include=dev && npm run build -w @becare/api && npm run db:migrate
+
+Start Command :
+npm run start -w @becare/api
+
+Variables d'environnement :
+NODE_ENV=production
+NODE_VERSION=20
+JWT_EXPIRES=15m
+JWT_SECRET=<32 caractères au moins ; généré seul avec Blueprint>
+DATABASE_URL=<chaîne TiDB Cloud, terminée par ?sslaccept=strict>
+WEB_URL=<adresse https du site ; plusieurs adresses : séparées par une virgule, sans espace>
+COOKIE_SAMESITE=<voir le point 4>
+BREVO_API_KEY=<valeur dans apps/api/.env>
+MAIL_FROM_EMAIL=<valeur dans apps/api/.env>
+MAIL_FROM_NAME=BeCare
+MAIL_ADMIN_EMAIL=<valeur dans apps/api/.env>
+CLOUDINARY_CLOUD_NAME=<valeur dans apps/api/.env>
+CLOUDINARY_API_KEY=<valeur dans apps/api/.env>
+CLOUDINARY_API_SECRET=<valeur dans apps/api/.env>
+FEEXPAY_API_KEY=<valeur dans apps/api/.env>
+FEEXPAY_API_BASE=https://api-v2.feexpay.me
+
+Facultatif (recherche automatique d'adresses) :
+HUNTER_API_KEY=
+SNOV_CLIENT_ID=
+SNOV_CLIENT_SECRET=
+APOLLO_API_KEY=
+ANYMAIL_FINDER_API_KEY=
+
+Ne pas créer la variable PORT : Render la fournit.
+
+Réussi quand https://<service>.onrender.com/api/health répond :
+{"ok":true,"db":"ok"}
+
+
+2) VERCEL - SITE ET ADMIN
+-------------------------
+Add New > Project, puis choisir le même dépôt.
+
+Root Directory   : apps/web
+Framework Preset : Next.js
+
+Les deux commandes suivantes sont déjà dans apps/web/vercel.json :
+
+Install Command :
+cd ../.. && npm ci
+
+Build Command :
+cd ../.. && npm run build -w @becare/web
+
+Output Directory : laisser la valeur par défaut
+Start Command    : aucune, Vercel démarre le site lui-même
+
+Variables d'environnement (Production) :
+NEXT_PUBLIC_API_URL=https://<adresse de l'API>/api
+NEXT_PUBLIC_SITE_URL=https://<adresse du site>
+NEXT_PUBLIC_FEEXPAY_PUBLIC_KEY=<valeur dans apps/web/.env.local>
+NEXT_PUBLIC_FEEXPAY_SHOP_ID=<valeur dans apps/web/.env.local>
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<facultatif>
+
+Ces variables sont lues pendant la compilation : après une modification,
+redéployer le site.
+
+
+3) PREMIER ADMINISTRATEUR ET CONTENUS (une seule fois, depuis le PC)
+--------------------------------------------------------------------
+Mettre temporairement dans apps/api/.env : DATABASE_URL (TiDB), ADMIN_EMAIL,
+ADMIN_PASSWORD (12 caractères au moins) et ADMIN_FIRSTNAME. Puis, depuis
+E:\ARCHIVE\becare :
+
+npm run db:seed
+npm run db:seed-content
+
+Retirer ensuite DATABASE_URL et ADMIN_PASSWORD de apps/api/.env.
+
+
+4) COOKIE_SAMESITE : SELON LES ADRESSES
+---------------------------------------
+Avec votre domaine (site sur <domaine>, API sur api.<domaine>) :
+COOKIE_SAMESITE=lax
+
+Sans domaine (site en vercel.app, API en onrender.com) :
+COOKIE_SAMESITE=none
+
+Dans le second cas, un navigateur qui bloque les cookies tiers peut empêcher
+de rester connecté à l'admin. Le domaine règle ce problème.
+
+
+5) TESTER SUR LE PC LES MEMES COMMANDES DE COMPILATION
+------------------------------------------------------
+Depuis E:\ARCHIVE\becare :
+
+npm run build -w @becare/api
+npm run build -w @becare/web
