@@ -35,6 +35,7 @@ export const en: Dict = {
   hero: {
     title: 'Your business moves forward.\nWe take care of the repetitive work.',
     text: 'Invoices, reminders, reports: it all moves by itself. You keep the decisions.',
+    scene: 'Animated illustration: emails, invoices, messages and orders enter a digital network and come out processed.',
   },
   flow: {
     label: 'Automation examples', trigger: 'Trigger', auto: 'Automatic', human: 'You decide',

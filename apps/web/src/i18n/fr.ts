@@ -35,6 +35,7 @@ export const fr = {
   hero: {
     title: 'Votre entreprise avance.\nVos tâches répétitives, on s’en charge.',
     text: 'Factures, relances, rapports\u00a0: tout avance seul. Vous gardez la décision.',
+    scene: 'Illustration animée\u00a0: emails, factures, messages et commandes entrent dans un réseau numérique et en ressortent traités.',
   },
   flow: {
     label: 'Exemples d’automatisations', trigger: 'Déclencheur', auto: 'Automatique', human: 'Vous décidez',

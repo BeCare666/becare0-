@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { BeforeAfter } from '@/components/home/before-after';
+import { Core } from '@/components/home/core';
 import { Flow } from '@/components/home/flow';
 import { Platform } from '@/components/home/platform';
-import { Screens } from '@/components/home/screens';
 import { KeyFigures } from '@/components/site/key-figures';
 import { FaqList } from '@/components/site/faq-list';
 import { CardGrid } from '@/components/site/page-parts';
@@ -187,7 +187,7 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-8">
-            <div className="min-w-0"><Screens scene="espace" lang={lang} alt={d.platform.items[2].join('. ')} pause={d.platform.pause} play={d.platform.play} eager /><p className="mt-3 text-[14.5px] text-haze">{d.platform.note}</p></div>
+            <div className="min-w-0"><Core alt={d.hero.scene} pause={d.platform.pause} play={d.platform.play} /></div>
             <Flow t={d.flow} />
           </div>
         </div>

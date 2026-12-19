@@ -15,7 +15,7 @@ export const SCENES = {
 export type Scene = keyof typeof SCENES;
 
 /** Vrais écrans de la plateforme, enchaînés en boucle. À l'arrêt hors de l'écran, sur demande, ou si le visiteur limite les animations. */
-export function Screens({ scene, lang, alt, pause, play, eager }: { scene: Scene; lang: string; alt: string; pause: string; play: string; eager?: boolean }) {
+export function Screens({ scene, lang, alt, pause, play }: { scene: Scene; lang: string; alt: string; pause: string; play: string }) {
   const frames: Frame[] = SCENES[scene];
   const [at, setAt] = useState(0);
   const [on, setOn] = useState(false);
@@ -45,7 +45,7 @@ export function Screens({ scene, lang, alt, pause, play, eager }: { scene: Scene
       <div role="img" aria-label={alt} className="relative aspect-[8/5] overflow-hidden bg-mist">
         {frames.map(([n, zoom = 1, x = 50, y = 50], i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={n} src={file(n)} alt="" width={1680} height={1050} loading={eager && i === 0 ? 'eager' : 'lazy'} fetchPriority={eager && i === 0 ? 'high' : undefined}
+          <img key={n} src={file(n)} alt="" width={1680} height={1050} loading="lazy"
             className={cn('absolute inset-0 h-full w-full transition-[opacity,transform] duration-700 ease-out', i === at ? 'opacity-100' : 'opacity-0')}
             style={{ transformOrigin: `${x}% ${y}%`, transform: i === at ? `scale(${zoom})` : 'scale(1)' }} />
         ))}
