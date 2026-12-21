@@ -16,6 +16,14 @@ const nextConfig = {
   // Titre et description toujours dans le <head> dès le premier envoi : leur envoi différé provoque des erreurs d'hydratation (React 418).
   htmlLimitedBots: /.*/,
   images: { remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }] },
+  async redirects() {
+    // Anciennes adresses. Temporaires (307) : elles restent réversibles.
+    const moved = {
+      '/solutions/presence-en-ligne': '/solutions/plateformes', '/secteurs/commerce': '/solutions/commerce', '/secteurs/services': '/solutions/cabinets', '/secteurs/education': '/solutions/ecoles',
+      '/ressources/articles': '/ressources', '/ressources/:slug((?!articles$)[^/]+)': '/ressources/articles/:slug',
+    };
+    return Object.entries(moved).flatMap(([source, destination]) => ['', '/en'].map((l) => ({ source: l + source, destination: l + destination, permanent: false })));
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

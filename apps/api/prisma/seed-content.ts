@@ -1,11 +1,12 @@
 import { PrismaClient } from '@prisma/client';
+import { articleDrafts } from './content/article-drafts';
 import { articles } from './content/articles';
 import { landings, trainings } from './content/drafts';
-import { faq } from './content/faq';
+import { faq, faqAdded } from './content/faq';
 import { sectors } from './content/sectors';
 import { solutions } from './content/solutions';
 
-/** Repris du site BeCare d'origine (janvier 2023). À mettre à jour dans Admin › Expériences. */
+/** Repris du site BeCare d'origine (janvier 2023), non vérifiés : laissés en brouillon. À remplacer par de vrais chiffres dans Admin › Expériences. */
 const figures = [
   { value: '300', labelFr: 'Clients', labelEn: 'Clients' },
   { value: '6', labelFr: 'Projets', labelEn: 'Projects' },
@@ -30,9 +31,12 @@ async function main() {
     for (const [i, t] of trainings.entries()) await prisma.training.upsert({ where: { slug: t.slug }, update: {}, create: { ...typo(t), order: i } });
     for (const [i, l] of landings.entries()) await prisma.landing.upsert({ where: { slug: l.slug }, update: {}, create: { ...typo(l), order: i } });
     for (const a of articles) await prisma.article.upsert({ where: { slug: a.slug }, update: {}, create: { ...typo(a), published: true, publishedAt: new Date() } });
+    for (const a of articleDrafts) await prisma.article.upsert({ where: { slug: a.slug }, update: {}, create: typo(a) });
     if (!(await prisma.faqItem.count())) await prisma.faqItem.createMany({ data: faq.map((f, i) => ({ ...typo(f), order: i, published: true })) });
-    if (!(await prisma.keyFigure.count())) await prisma.keyFigure.createMany({ data: figures.map((f, i) => ({ ...f, order: i, published: true })) });
-    console.log(`Contenus prêts : ${solutions.length} solutions, ${sectors.length} secteurs, ${articles.length} articles, ${faq.length} questions.`);
+    // Questions ajoutées après la première installation.
+    for (const [i, raw] of faqAdded.entries()) { const f = typo(raw); if (!(await prisma.faqItem.count({ where: { questionFr: f.questionFr } }))) await prisma.faqItem.create({ data: { ...f, order: faq.length + i, published: true } }); }
+    if (!(await prisma.keyFigure.count())) await prisma.keyFigure.createMany({ data: figures.map((f, i) => ({ ...f, order: i })) });
+    console.log(`Contenus prêts : ${solutions.length} solutions, ${sectors.length} secteurs, ${articles.length} articles, ${articleDrafts.length} brouillons, ${faq.length + faqAdded.length} questions.`);
   } finally {
     await prisma.$disconnect();
   }

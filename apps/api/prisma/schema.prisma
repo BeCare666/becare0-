@@ -549,6 +549,16 @@ model Setting {
   updatedAt DateTime @updatedAt
 }
 
+/// Compteur anonyme des actions du site : un nombre par jour et par action, sans visiteur ni adresse IP.
+model Conversion {
+  /// Jour au Bénin, AAAA-MM-JJ.
+  day   String @db.VarChar(10)
+  event String @db.VarChar(30)
+  count Int    @default(0)
+
+  @@id([day, event])
+}
+
 model Notification {
   id        String    @id @default(cuid())
   userId    String

@@ -174,6 +174,12 @@ test('statistiques : période au choix comparée à la précédente', { skip }, 
   }
   assert.ok(st.current.leads >= 1, 'le visiteur de ce test compte');
   assert.ok(st.bySource.CONTACT >= 1);
+  // Compteur anonyme : une action connue ajoute exactement 1, une action inconnue est refusée.
+  const seen = st.byConversion.whatsapp ?? 0;
+  const both = await Promise.all([1, 2].map(() => call('POST', '/conversions', { event: 'whatsapp' }, null)));
+  assert.deepEqual(both.map(([code]) => code), [200, 200]);
+  assert.equal((await call('POST', '/conversions', { event: 'inconnu' }, null))[0], 400);
+  assert.equal((await call('GET', '/admin/stats?days=90'))[1].byConversion.whatsapp, seen + 2);
   assert.equal((await call('GET', '/admin/stats?days=7'))[1].days, 30, 'période inconnue : 30 jours');
   assert.equal((await call('GET', '/admin/stats?days=365'))[1].days, 365);
 });

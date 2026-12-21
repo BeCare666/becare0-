@@ -13,14 +13,17 @@ export interface SavedText { key: string; locale: Locale; value: string }
 
 /** Pages du site → parties du dictionnaire. Les textes d'accessibilité restent fixes. */
 const PAGES: [string, [string, string][]][] = [
-  ['Accueil', [['hero', 'En-tête'], ['flow', 'Exemples animés'], ['platform', 'Plateforme en images'], ['problems', 'Vous vous reconnaissez'], ['automation', 'Automatisation par service'], ['offers', 'Solutions'], ['before', 'Comparaison à la main et automatisé'], ['method', 'Méthode'], ['diagnostic', 'Appel au diagnostic'], ['faq', 'Questions'], ['pages.testimonials', 'Titre des témoignages'], ['final', 'Dernier appel, en bas de chaque page']]],
+  ['Accueil', [['hero', 'En-tête'], ['flow', 'Exemples animés'], ['invoice', 'Facture électronique'], ['build', 'Ce que nous construisons'], ['trades', 'Solutions par métier'], ['commitments', 'Engagements'], ['training', 'Formation IA'], ['platform', 'Plateforme en images'], ['problems', 'Vous vous reconnaissez'], ['automation', 'Automatisation par service'], ['offers', 'Solutions'], ['before', 'Comparaison à la main et automatisé'], ['method', 'Méthode'], ['diagnostic', 'Appel au diagnostic'], ['faq', 'Questions'], ['pages.testimonials', 'Titre des témoignages'], ['final', 'Dernier appel, en bas de chaque page']]],
   ['Menu, boutons et pied de page', [['nav', 'Menu'], ['cta', 'Boutons'], ['whatsapp', 'Bouton WhatsApp'], ['footer', 'Pied de page']]],
   ['Solutions et secteurs', [['pages.solutions', 'Page Solutions'], ['pages.otherSolutions', 'Autres solutions'], ['pages.sectors', 'Page Secteurs'], ['pages.otherSectors', 'Autres secteurs'], ['pages.aside', 'Encadré de contact'], ['pages.price', 'Prix et durée']]],
+  ['Tarifs', [['pages.pricing', 'Page Tarifs (montants en chiffres, sans espace : FCFA puis euros)']]],
+  ['Offres et métiers', [['pages.stories.plateformes', 'Plateformes web et mobiles'], ['pages.stories.application', 'Application mobile'], ['pages.stories.automatisation', 'Automatisation (complément)'], ['pages.stories.formation', 'Formation IA (complément)'], ['pages.stories.commerce', 'Commerce'], ['pages.stories.ecoles', 'Écoles'], ['pages.stories.cabinets', 'Cabinets'], ['pages.story', 'Titres communs']]],
+  ['Facture électronique et pays', [['pages.stories.factureGabon', 'Facture électronique au Gabon'], ['pages.stories.factureBenin', 'Facture normalisée au Bénin'], ['pages.stories.gabon', 'Page Gabon'], ['pages.stories.benin', 'Page Bénin']]],
   ['Formations et campagnes', [['pages.trainings', 'Page Formations'], ['pages.landing', 'Boutons des pages de campagne']]],
   ['Méthode', [['pages.method', 'Page Méthode']]],
   ['À propos', [['pages.about', 'Page À propos']]],
   ['Réalisations, ressources, questions', [['pages.work', 'Page Réalisations'], ['pages.resources', 'Page Ressources'], ['pages.faq', 'Page Questions fréquentes']]],
-  ['Contact et formulaires', [['pages.contact', 'Page Contact'], ['pages.form', 'Champs et messages des formulaires']]],
+  ['Contact et formulaires', [['pages.contact', 'Page Contact'], ['pages.topics', 'Sujets des demandes gratuites'], ['pages.form', 'Champs et messages des formulaires']]],
   ['Diagnostic', [['pages.diagnostic', 'Page Diagnostic']]],
   ['Rendez-vous', [['pages.booking', 'Page Rendez-vous']]],
   ['Devis, paiements et reçus', [['pages.quote', 'Page du devis et paiement'], ['pages.deep', 'Diagnostic approfondi'], ['pages.receipt', 'Reçu'], ['pages.unsubscribe', 'Désinscription (prospection)']]],

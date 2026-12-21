@@ -9,6 +9,7 @@ import { Auth, CurrentUser, JwtUser } from '../common/auth';
 import { EMAILS, EmailKey, EmailTexts, Field, MAX_LENGTH, SETTING_KEY } from '../common/email-texts';
 import { Trim } from '../common/leads.service';
 import { PrismaService } from '../common/prisma.service';
+import { beninDay } from '../conversions/conversions.module';
 import { AXES, QUESTIONS } from '../diagnostic/questions';
 import { DiagnosticTexts, QUESTIONS_KEY } from '../diagnostic/texts';
 import type { Request } from 'express';
@@ -278,11 +279,12 @@ export class StatsAdminController {
         appointments, quotesSent, quotesAccepted, received: received._sum.amount ?? 0, deepPaid,
       };
     };
-    const [current, previous, origin, statuses, methods] = await Promise.all([
+    const [current, previous, origin, statuses, methods, conversions] = await Promise.all([
       period(cur), period(prev),
       this.prisma.lead.findMany({ where: { createdAt: cur }, select: { source: true, campaign: true } }),
       this.prisma.lead.groupBy({ by: ['status'], where: { createdAt: cur }, _count: true }),
       this.prisma.payment.groupBy({ by: ['method'], where: { status: 'SUCCEEDED', paidAt: cur }, _sum: { amount: true } }),
+      this.prisma.conversion.groupBy({ by: ['event'], where: { day: { gt: beninDay(cur.gte) } }, _sum: { count: true } }),
     ]);
     const bySource: Record<string, number> = {};
     const byCampaign: Record<string, number> = {};
@@ -296,6 +298,7 @@ export class StatsAdminController {
       days: n, current, previous, bySource, byCampaign,
       byStatus: Object.fromEntries(statuses.map((s) => [s.status, s._count])),
       byMethod: Object.fromEntries(methods.map((m) => [m.method, m._sum.amount ?? 0])),
+      byConversion: Object.fromEntries(conversions.map((c) => [c.event, c._sum.count ?? 0])),
     };
   }
 }

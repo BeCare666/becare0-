@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { API_URL } from './api';
+import { CONTACT_DEFAULTS } from './contacts';
 import type { Lang } from '@/i18n/config';
 import type { Block } from './layout';
 
@@ -14,14 +15,16 @@ export interface SiteData {
   menu: { solutions: MenuEntry[]; sectors: MenuEntry[] };
   layouts: { home?: Block[]; company?: Block[] };
 }
-const EMPTY: SiteData = { settings: {}, texts: {}, images: {}, has: { cases: false, articles: false, trainings: false }, menu: { solutions: [], sectors: [] }, layouts: {} };
+const EMPTY: SiteData = { settings: CONTACT_DEFAULTS, texts: {}, images: {}, has: { cases: false, articles: false, trainings: false }, menu: { solutions: [], sectors: [] }, layouts: {} };
 
 /** Lecture côté serveur. API injoignable : le site s'affiche avec les textes du dictionnaire, sans planter. */
 export const getSiteData = cache(async (lang: Lang): Promise<SiteData> => {
   try {
     const res = await fetch(`${API_URL}/site/${lang}`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
     // Complété par EMPTY : le cache peut encore contenir la réponse d'une version plus ancienne de l'API.
-    return res.ok ? { ...EMPTY, ...((await res.json()) as Partial<SiteData>) } : EMPTY;
+    if (!res.ok) return EMPTY;
+    const data = (await res.json()) as Partial<SiteData>;
+    return { ...EMPTY, ...data, settings: { ...CONTACT_DEFAULTS, ...data.settings } };
   } catch {
     return EMPTY;
   }

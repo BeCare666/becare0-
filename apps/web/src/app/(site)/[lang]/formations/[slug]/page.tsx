@@ -37,7 +37,7 @@ export default async function Page({ params }: SlugProps) {
       </div>
       <section id="place" className="bg-white"><div className="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20 lg:py-24">
         <div><h2 className="title-section">{t.join}</h2><p className="mt-5 text-[17px] leading-relaxed text-steel">{t.joinText}</p></div>
-        <ContactForm t={d.pages.contact} f={d.pages.form} subjects={[c.title]} />
+        <ContactForm topics={d.pages.topics} t={d.pages.contact} f={d.pages.form} subjects={[c.title]} />
       </div></section>
       {rest.length > 0 && <section className="wrap py-16 lg:py-24"><h2 className="title-section mb-10">{t.others}</h2><CardGrid items={rest} base="/formations" lang={lang} more={d.offers.more} heading="h3" /></section>}
     </>

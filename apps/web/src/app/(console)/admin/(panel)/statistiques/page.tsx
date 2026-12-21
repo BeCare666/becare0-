@@ -6,10 +6,12 @@ import { METHODS, money, SOURCES, STATUSES } from '@/lib/admin';
 import { useApi } from '@/lib/use-api';
 
 interface Period { leads: number; diagnostics: number; avgScore: number | null; appointments: number; quotesSent: number; quotesAccepted: number; received: number; deepPaid: number }
-interface Stats { days: number; current: Period; previous: Period; bySource: Record<string, number>; byCampaign: Record<string, number>; byStatus: Record<string, number>; byMethod: Record<string, number> }
+interface Stats { days: number; current: Period; previous: Period; bySource: Record<string, number>; byCampaign: Record<string, number>; byStatus: Record<string, number>; byMethod: Record<string, number>; byConversion?: Record<string, number> }
 type Days = '30' | '90' | '365';
 const PERIODS: [Days, string][] = [['30', '30 jours'], ['90', '90 jours'], ['365', '12 mois']];
 const BEFORE: Record<Days, string> = { '30': 'les 30 jours d’avant', '90': 'les 90 jours d’avant', '365': 'les 12 mois d’avant' };
+
+const CONVERSIONS: [string, string][] = [['whatsapp', 'Clics sur WhatsApp'], ['diagnostic_start', 'Diagnostics commencés'], ['diagnostic_done', 'Diagnostics terminés'], ['booking', 'Demandes de rendez-vous'], ['audit', 'Demandes d’audit ou de diagnostic facture']];
 
 const FIGURES: [keyof Period, string, ((n: number) => string)?][] = [
   ['leads', 'Nouveaux prospects'],
@@ -57,6 +59,7 @@ export default function StatsPage() {
           {s.current.quotesSent > 0 && <p className="mt-4 text-[15px] text-steel">Devis acceptés pour 100 envoyés sur la période : <b className="text-night">{Math.round((s.current.quotesAccepted / s.current.quotesSent) * 100)}</b>. Un devis envoyé en fin de période peut être accepté au début de la suivante.</p>}
 
           <div className="mt-6 grid items-start gap-6 xl:grid-cols-2">
+            <Panel title="Actions sur le site"><Bars empty="Aucune action comptée sur la période." data={CONVERSIONS.filter(([k]) => s.byConversion?.[k]).map(([k, label]) => [label, s.byConversion![k]])} /></Panel>
             <Panel title="Prospects par formulaire"><Bars empty={empty} data={Object.entries(s.bySource).map(([k, n]) => [SOURCES[k] ?? k, n])} /></Panel>
             <Panel title="Prospects par publicité"><Bars empty={empty} data={Object.entries(s.byCampaign)} /></Panel>
             <Panel title="Où en sont les prospects de la période"><Bars empty={empty} data={Object.entries(s.byStatus).map(([k, n]) => [STATUSES[k as keyof typeof STATUSES] ?? k, n])} /></Panel>

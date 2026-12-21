@@ -8,6 +8,7 @@ import type { Dict } from '@/i18n';
 import { cn } from '@/lib/cn';
 import type { DiagnosticQuestion, DiagnosticResult } from '@/lib/content';
 import { useSite } from '@/lib/site-context';
+import { track } from '@/lib/track';
 import { ConsentAndError, PersonFields, SelectField, useFocusRef, useSubmit, type FormText } from './form-parts';
 
 const DRAFT = 'becare:diagnostic';
@@ -22,6 +23,7 @@ export function Diagnostic({ questions, sectors, t, f, deep }: { questions: Diag
   const { busy, error, setError, submit } = useSubmit<DiagnosticResult>('/diagnostic', f, (r) => {
     try { sessionStorage.removeItem(DRAFT); } catch { /* navigation privée */ }
     setResult(r);
+    track('diagnostic_done');
   });
 
   // Réponses gardées dans cet onglet seulement, si la page est rechargée. Les coordonnées, elles, ne sont jamais gardées.
@@ -61,7 +63,7 @@ export function Diagnostic({ questions, sectors, t, f, deep }: { questions: Diag
             </li>
           ))}
         </ul>
-        <button type="button" onClick={() => setStarted(true)} className={buttonClass('primary', 'mt-9')}>{t.start} <ArrowRight size={17} /></button>
+        <button type="button" onClick={() => { setStarted(true); track('diagnostic_start'); }} className={buttonClass('primary', 'mt-9')}>{t.start} <ArrowRight size={17} /></button>
       </div>
     );
   }

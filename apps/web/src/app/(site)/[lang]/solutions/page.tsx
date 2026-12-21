@@ -1,5 +1,6 @@
-import { Empty, PageHead, RowList } from '@/components/site/page-parts';
-import { getList } from '@/lib/content';
+import { PageHead, RowLinks } from '@/components/site/page-parts';
+import { offerItems } from '@/lib/nav';
+import { getSiteData } from '@/lib/site-data';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
 
 export async function generateMetadata({ params }: LangProps) {
@@ -9,12 +10,12 @@ export async function generateMetadata({ params }: LangProps) {
 
 export default async function Page({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
-  const items = await getList(lang, 'solutions');
+  const { main, more } = offerItems(d, (await getSiteData(lang)).menu);
   return (
     <>
       <PageHead title={d.pages.solutions.title} text={d.pages.solutions.text} />
       <section className="wrap py-16 lg:py-24">
-        {items?.length ? <RowList items={items} base="/solutions" lang={lang} more={d.offers.more} /> : <Empty>{d.pages.unavailable}</Empty>}
+        <RowLinks items={[...main, ...more]} lang={lang} more={d.offers.more} />
       </section>
     </>
   );

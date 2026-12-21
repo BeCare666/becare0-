@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: SlugProps) {
   const { lang } = await pageContext(params);
   const { slug } = await params;
   const a = await getItem(lang, 'articles', slug);
-  return pageMeta(lang, `/ressources/${slug}`, a.title, a.excerpt, a.coverUrl);
+  return pageMeta(lang, `/ressources/articles/${slug}`, a.title, a.excerpt, a.coverUrl);
 }
 
 export default async function Page({ params }: SlugProps) {
@@ -32,7 +32,7 @@ export default async function Page({ params }: SlugProps) {
       {rest.length > 0 && (
         <section className="bg-fog"><div className="wrap py-16 lg:py-24">
           <h2 className="title-section mb-10">{d.pages.resources.others}</h2>
-          <CardGrid items={rest} base="/ressources" lang={lang} more={d.pages.resources.read} heading="h3" />
+          <CardGrid items={rest} base="/ressources/articles" lang={lang} more={d.pages.resources.read} heading="h3" />
         </div></section>
       )}
     </>

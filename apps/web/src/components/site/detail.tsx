@@ -6,12 +6,13 @@ import { ContactAside, PageHead, RowList } from './page-parts';
 import { Facts } from './price';
 
 /** Fiche d'une solution ou d'un secteur : même gabarit, deux rubriques. */
-export async function Detail({ lang, d, kind, slug, base, back, others }: { lang: Lang; d: Dict; kind: 'solutions' | 'sectors'; slug: string; base: string; back: string; others: string }) {
+export async function Detail({ lang, d, kind, slug, base, back, others, top, children }: { lang: Lang; d: Dict; kind: 'solutions' | 'sectors'; slug: string; base: string; back: string; others: string; top?: React.ReactNode; children?: React.ReactNode }) {
   const [item, all] = await Promise.all([getItem(lang, kind, slug), getList(lang, kind)]);
   const rest = all?.filter((x) => x.slug !== slug) ?? [];
   return (
     <>
       <PageHead title={item.title} text={item.excerpt} back={{ href: lp(lang, base), label: back }} />
+      {top}
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 lg:py-24">
         <Markdown text={item.body} lang={lang} split />
         <div className="space-y-6 self-start lg:sticky lg:top-28">
@@ -19,6 +20,7 @@ export async function Detail({ lang, d, kind, slug, base, back, others }: { lang
           <ContactAside d={d} lang={lang} />
         </div>
       </div>
+      {children}
       {rest.length > 0 && (
         <section className="bg-white"><div className="wrap py-16 lg:py-24">
           <p className="title-section mb-10 font-display">{others}</p>

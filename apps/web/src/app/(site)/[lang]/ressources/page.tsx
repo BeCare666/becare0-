@@ -15,7 +15,7 @@ export default async function Page({ params }: LangProps) {
     <>
       <PageHead title={d.pages.resources.title} text={d.pages.resources.text} />
       <section className="wrap py-16 lg:py-24">
-        {items?.length ? <CardGrid items={items} base="/ressources" lang={lang} more={d.pages.resources.read} /> : <Empty>{items ? d.pages.resources.empty : d.pages.unavailable}</Empty>}
+        {items?.length ? <CardGrid items={items} base="/ressources/articles" lang={lang} more={d.pages.resources.read} /> : <Empty>{items ? d.pages.resources.empty : d.pages.unavailable}</Empty>}
       </section>
     </>
   );

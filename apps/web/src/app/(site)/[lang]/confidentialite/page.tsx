@@ -4,7 +4,7 @@ import { pageContext, pageMeta, type LangProps } from '@/lib/page';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
-  return pageMeta(lang, '/confidentialite', d.pages.privacy.title);
+  return pageMeta(lang, '/confidentialite', d.pages.privacy.title, d.pages.privacy.metaText);
 }
 
 export default async function Page({ params }: LangProps) {

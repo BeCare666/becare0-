@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buttonClass, ButtonLink } from '@/components/ui/button';
 import type { Dict } from '@/i18n';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { useSite } from '@/lib/site-context';
-import { ConsentAndError, MessageField, PersonFields, SelectField, useFocusRef, useSubmit, type FormText } from './form-parts';
+import { track } from '@/lib/track';
+import { ConsentAndError, isAudit, MessageField, PersonFields, SelectField, useFocusRef, useSubmit, useTopic, type FormText, type Topics } from './form-parts';
 
 interface Slot { id: string; startsAt: string; endsAt: string }
 /** Les rendez-vous sont à l'heure du Bénin, quel que soit l'endroit d'où l'on réserve. */
@@ -15,7 +16,7 @@ const DAYS_SHOWN = 8;
 const dayKey = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(iso));
 
 /** Choix d'un créneau libre. Sans créneau publié, la demande part quand même, avec les disponibilités du visiteur. */
-export function Booking({ t, f, topics }: { t: Dict['pages']['booking']; f: FormText; topics: string[] }) {
+export function Booking({ t, f, topics, preset }: { t: Dict['pages']['booking']; f: FormText; topics: string[]; preset: Topics }) {
   const { lang, href } = useSite();
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [day, setDay] = useState('');
@@ -23,6 +24,8 @@ export function Booking({ t, f, topics }: { t: Dict['pages']['booking']; f: Form
   const [allDays, setAllDays] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const focus = useFocusRef();
+  const topic = useTopic(preset);
+  const audit = useRef(false);
 
   // API injoignable : même parcours que « aucun créneau ». L'envoi signalera l'erreur si elle dure.
   const load = useCallback(() => { api<Slot[]>('/appointments/slots').then(setSlots, () => setSlots([])); }, []);
@@ -40,7 +43,7 @@ export function Booking({ t, f, topics }: { t: Dict['pages']['booking']; f: Form
   const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const away = slot && time(slot.startsAt, here) !== time(slot.startsAt);
 
-  const { busy, error, setError, submit } = useSubmit('/appointments', f, () => setSent(long), { text: t.taken, run: () => { setSlotId(''); load(); } });
+  const { busy, error, setError, submit } = useSubmit('/appointments', f, () => { setSent(long); track('booking'); if (audit.current) track('audit'); }, { text: t.taken, run: () => { setSlotId(''); load(); } });
 
   if (sent !== null) {
     return (
@@ -60,6 +63,7 @@ export function Booking({ t, f, topics }: { t: Dict['pages']['booking']; f: Form
     <form method="post" className="space-y-12" onSubmit={(e) => {
       e.preventDefault();
       if (slots.length && !slotId) { setError(t.pick); return; }
+      audit.current = isAudit(e.currentTarget, 'topic', preset);
       void submit(e.currentTarget, slotId ? { slotId } : {});
     }}>
       {slots.length > 0 ? (
@@ -84,7 +88,7 @@ export function Booking({ t, f, topics }: { t: Dict['pages']['booking']; f: Form
       <section aria-labelledby="vous" className="space-y-6">
         <h2 id="vous" className="text-[28px] font-bold tracking-[-0.03em]">{t.you}</h2>
         <PersonFields t={f} />
-        <SelectField t={f} name="topic" label={f.subject} choose={f.choose} options={topics} required />
+        <SelectField t={f} name="topic" label={f.subject} choose={f.choose} options={topics} initial={topic} required />
         <MessageField t={f} label={slots.length ? t.message : t.availability} hint={slots.length ? t.messageHint : t.availabilityHint} required={!slots.length} max={3000} />
         <ConsentAndError t={f} error={error} />
         <button disabled={busy} className={buttonClass('primary', 'w-full sm:w-auto')}>{busy ? f.sending : t.submit}</button>

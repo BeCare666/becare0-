@@ -1,7 +1,7 @@
 import { Booking } from '@/components/site/booking';
 import { PageHead } from '@/components/site/page-parts';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
-import { getSiteData } from '@/lib/site-data';
+import { subjects } from '@/lib/nav';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
@@ -9,14 +9,13 @@ export async function generateMetadata({ params }: LangProps) {
 }
 
 export default async function Page({ params }: LangProps) {
-  const { lang, d } = await pageContext(params);
+  const { d } = await pageContext(params);
   const t = d.pages.booking;
-  const { menu } = await getSiteData(lang);
   return (
     <>
       <PageHead title={t.title} text={t.text} />
       <div className="wrap min-h-[34rem] py-14 lg:py-20">
-        <div className="max-w-2xl"><Booking t={t} f={d.pages.form} topics={[...menu.solutions.map((s) => s.title), d.pages.form.other]} /></div>
+        <div className="max-w-2xl"><Booking t={t} f={d.pages.form} topics={subjects(d)} preset={d.pages.topics} /></div>
       </div>
     </>
   );

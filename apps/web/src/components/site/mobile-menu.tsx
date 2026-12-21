@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { contacts } from '@/lib/contacts';
-import type { NavGroup } from '@/lib/nav';
+import { isGroup, type NavGroup, type NavLink } from '@/lib/nav';
 import { useSite } from '@/lib/site-context';
 import { LangSwitch } from './lang-switch';
 
 /** Plein écran sur téléphone, 420 px sur tablette. Un seul groupe ouvert à la fois (attribut name de <details>). */
-export function MobileMenu({ open, onClose, groups, path }: { open: boolean; onClose: () => void; groups: NavGroup[]; path: string }) {
+export function MobileMenu({ open, onClose, menu, path }: { open: boolean; onClose: () => void; menu: (NavGroup | NavLink)[]; path: string }) {
   const { d, href, site } = useSite();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -38,14 +38,16 @@ export function MobileMenu({ open, onClose, groups, path }: { open: boolean; onC
             <Link href={href('/diagnostic')} onClick={onClose} className={`${tile} bg-fog`}><ClipboardCheck size={22} />{d.cta.bar}</Link>
           </div>
           <div className="mt-5 divide-y divide-line border-y border-line">
-            {groups.map((g, i) => (
+            {menu.map((g, i) => (!isGroup(g) ? (
+              <Link key={g.key} href={href(g.href)} onClick={onClose} aria-current={path === g.href ? 'page' : undefined} className="flex min-h-16 items-center gap-3.5 font-display text-[21px] font-bold tracking-tight"><g.icon size={21} strokeWidth={1.9} className="text-ember" />{g.title}</Link>
+            ) : (
               <details key={g.key} name="menu" open={i === 0} className="group">
                 <summary className="flex min-h-16 list-none items-center gap-3.5 font-display text-[21px] font-bold tracking-tight">
                   <g.icon size={21} strokeWidth={1.9} className="text-ember" /><span className="flex-1">{g.title}</span>
                   <ChevronDown size={19} className="transition-transform group-open:rotate-180" />
                 </summary>
                 <ul className="pb-4">
-                  {g.items.map((it) => (
+                  {[...g.items, ...g.more].map((it) => (
                     <li key={it.href}>
                       <Link href={href(it.href)} onClick={onClose} aria-current={path === it.href ? 'page' : undefined} className="block rounded-lg py-2.5 pl-9 pr-2 active:bg-fog aria-[current]:bg-fog">
                         <span className="block text-[16px] font-medium">{it.title}</span>
@@ -55,7 +57,7 @@ export function MobileMenu({ open, onClose, groups, path }: { open: boolean; onC
                   ))}
                 </ul>
               </details>
-            ))}
+            )))}
           </div>
           {c.direct.length > 0 && <ul className="mt-5 space-y-1">{c.direct.map((x) => <li key={x.href}><a href={x.href} className="block py-2 font-medium">{x.label}</a></li>)}</ul>}
         </div>

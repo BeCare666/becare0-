@@ -4,7 +4,7 @@ import { getSiteData } from '@/lib/site-data';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
-  return pageMeta(lang, '/mentions-legales', d.pages.legal.title);
+  return pageMeta(lang, '/mentions-legales', d.pages.legal.title, d.pages.legal.metaText);
 }
 
 const FIELDS = ['name', 'form', 'rccm', 'ifu', 'address', 'director'] as const;

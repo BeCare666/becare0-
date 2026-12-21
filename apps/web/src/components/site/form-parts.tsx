@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Dict } from '@/i18n';
 import { api, type ApiError } from '@/lib/api';
 import { useSite } from '@/lib/site-context';
@@ -39,6 +39,20 @@ export function useSubmit<T>(path: string, t: FormText, onDone: (data: T) => voi
 /** Place le focus sur un titre dès qu'il apparaît : les lecteurs d'écran annoncent le nouvel écran. */
 export const useFocusRef = () => useCallback((el: HTMLElement | null) => { el?.focus(); }, []);
 
+/** Lien « ?sujet=facture » ou « ?sujet=audit » : le sujet est déjà choisi à l'ouverture du formulaire. */
+export type Topics = Dict['pages']['topics'];
+export function useTopic(topics: Topics) {
+  const [topic, setTopic] = useState('');
+  useEffect(() => {
+    const s = new URLSearchParams(window.location.search).get('sujet');
+    if (s === 'facture') setTopic(topics.invoice);
+    if (s === 'audit') setTopic(topics.audit);
+  }, [topics]);
+  return topic;
+}
+/** Une demande d'audit ou de diagnostic facture se compte à part. */
+export const isAudit = (form: HTMLFormElement, field: string, topics: Topics) => Object.values(topics).includes(String(new FormData(form).get(field)));
+
 export function TextField({ name, label, t, type = 'text', auto, required, max }: { name: string; label: string; t: FormText; type?: string; auto: string; required?: boolean; max: number }) {
   return (
     <div>
@@ -60,11 +74,11 @@ export function PersonFields({ t }: { t: FormText }) {
   );
 }
 
-export function SelectField({ name, label, t, choose, options, required }: { name: string; label: string; t: FormText; choose: string; options: string[]; required?: boolean }) {
+export function SelectField({ name, label, t, choose, options, required, initial = '' }: { name: string; label: string; t: FormText; choose: string; options: string[]; required?: boolean; initial?: string }) {
   return (
     <div>
       <label htmlFor={name} className="text-[15px] font-semibold">{label} {!required && <span className="font-normal text-steel">({t.optional})</span>}</label>
-      <select id={name} name={name} required={required} defaultValue="" className={`${inputClass} h-12`}>
+      <select key={initial} id={name} name={name} required={required} defaultValue={initial} className={`${inputClass} h-12`}>
         <option value="" disabled={required}>{choose}</option>
         {options.map((s) => <option key={s}>{s}</option>)}
       </select>

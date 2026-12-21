@@ -13,7 +13,6 @@ const PLACES: [string, string, string][] = [
   ['share', 'Image de partage', 'S’affiche quand un lien du site est envoyé sur WhatsApp ou Facebook. Format conseillé : 1200 × 630.'],
   ['about', 'Page À propos', 'Grande photo en haut de la page : votre équipe ou votre lieu de travail.'],
   ['menu.solutions', 'Menu Solutions', 'Fond de l’encadré sombre du menu, sur ordinateur.'],
-  ['menu.sectors', 'Menu Secteurs', 'Fond de l’encadré sombre du menu, sur ordinateur.'],
   ['menu.company', 'Menu BeCare', 'Fond de l’encadré sombre du menu, sur ordinateur.'],
 ];
 

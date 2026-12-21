@@ -1,6 +1,32 @@
 import type { PagesDict } from './fr';
+import { storiesEn } from './stories.en';
 
 export const pagesEn: PagesDict = {
+  stories: storiesEn,
+  story: {
+    before: 'Before', after: 'After', example: 'Example', prices: 'The price', pricesText: 'Starting prices. The quote is set after a first conversation.', status: 'Status',
+    invoiceStatus: '[TO CONFIRM: approval status / approved partner]', legal: 'Please check regulatory information with the tax authority (DGI) of your country.', trainingPrice: 'From [TO COMPLETE: price of the training day]',
+  },
+  pricing: {
+    title: 'Clear prices, before we start', text: 'Every price is a starting point. You receive a detailed quote and you keep the decision.',
+    metaTitle: 'Prices: website, app and automation', metaText: 'Prices for website creation, online shops, mobile apps and task automation for small businesses, in FCFA and euros.',
+    currency: 'Currency', from: 'From', free: 'Free', month: 'per month', start: 'Get started', projects: 'Automation', tools: 'Web and mobile tools', plans: 'Support after delivery',
+    items: {
+      express: ['Express assessment', 'A first overview and your priorities.', '0', '0'],
+      audit: ['In-depth audit', 'Your situation studied with you. Deducted if you sign a project.', '150000', '250'],
+      sprint: ['Automation sprint', 'One task automated in 30 days.', '400000', '1200'],
+      pack: ['Automation pack', 'Three to five tasks, automated and connected.', '1500000', '4000'],
+      site: ['Professional website that works', 'It answers your customers and passes on their requests.', '600000', '1200'],
+      shop: ['Online shop or ordering platform', 'Your customers order and pay online.', '1200000', '2500'],
+      custom: ['Custom platform or app', 'For a need no existing tool covers. On quote.', '3000000', '5000'],
+      essential: ['Essential', 'To keep your tools running. [TO COMPLETE: what the plan includes]', '50000', '200'],
+      steering: ['Steering', 'To follow results and adjust. [TO COMPLETE: what the plan includes]', '150000', '350'],
+      partner: ['Partner', 'To keep automating, month after month. [TO COMPLETE: what the plan includes]', '400000', '800'],
+    },
+    termsTitle: 'Good to know',
+    terms: ['A 50% deposit is due at the start.', 'You pay by Mobile Money, bank transfer or card.', 'Prices do not include the cost of third-party tools, unless stated otherwise.', 'FCFA and euro prices are two separate price lists, not a conversion.'],
+  },
+  topics: { invoice: 'Free e-invoicing check (15 min)', audit: 'Free audit of your online presence' },
   back: 'Back', otherSolutions: 'Other solutions', otherSectors: 'Other industries', unavailable: 'This content is temporarily unavailable. Please try again in a moment.',
   aside: { title: 'Talk it over with us', text: 'Describe your situation in a few lines. That is enough for a first conversation.' },
   solutions: { title: 'Solutions that start from your daily work', text: 'Several ways to step in, depending on where you stand. You can start with any of them.' },
@@ -17,8 +43,12 @@ export const pagesEn: PagesDict = {
     ],
   },
   about: {
-    title: 'We help businesses work better with digital tools',
-    text: 'Artificial intelligence has changed the game. Building a website or an app is now faster. Knowing what to build, why, and how to get it adopted is still the real work.',
+    title: 'We help businesses run without carrying everything themselves',
+    text: 'We build web and mobile tools and automate what keeps coming back. You keep the decision.',
+    metaTitle: 'About: who is behind BeCare', founderTitle: 'The founder', founder: { name: '[TO COMPLETE: founder’s name]', role: '[TO COMPLETE: role]', bio: '[TO COMPLETE: background, in a few sentences]', photo: '[TO COMPLETE: photo]' },
+    missionTitle: 'Our mission', mission: 'To give managers and their teams back the time taken by repetitive tasks, with simple tools that people really use.',
+    whereTitle: 'Where and how we work',
+    where: [['Countries', 'Benin and Gabon, and other countries remotely.'], ['Remotely', 'Meetings by video call and quick exchanges on WhatsApp.'], ['Our hours', 'We work on Benin and Gabon time: GMT+1.']],
     beliefsTitle: 'What guides our work',
     beliefs: [
       ['The need before the tool', 'We do not sell software. We look for what saves you time, even if the answer is to buy nothing.'],
@@ -31,7 +61,16 @@ export const pagesEn: PagesDict = {
   trainings: { title: 'Courses', text: 'Short, practical courses to move forward on your own.', empty: 'No course is open at the moment.', others: 'Other courses', join: 'Ask for a place', joinText: 'Leave your details. We will reply with dates and terms.' },
   price: { label: 'Price', from: 'From', quote: 'On quote', duration: 'Duration' },
   landing: { diagnostic: 'Take the free assessment', booking: 'Book a meeting', contact: 'Write to us' },
-  work: { title: 'Our work', text: 'Projects carried out with our clients, presented with their agreement.', empty: 'No project has been published yet. Write to us: we will talk about your project rather than ours.', visit: 'See the project', client: 'Client' },
+  work: {
+    title: 'Our work', text: 'The problem, what we put in place and the result. Nothing else.', metaTitle: 'Our work: websites, platforms and automations', empty: 'No project has been published yet.', visit: 'See the project', client: 'Client', all: 'See our work',
+    parts: ['Problem', 'What we put in place', 'Measured result', 'Testimonial'],
+    own: {
+      name: 'The BeCare platform', sector: 'Business services', country: 'Benin', result: '[TO COMPLETE: measured result]',
+      excerpt: 'Assessment, meetings, quotes, payment and project tracking in one place.',
+      study: ['Requests, meetings, quotes and payments had to follow on from each other, with nothing copied from one tool to another.', 'A complete platform, in French and English: online assessment, booking, quotes accepted and paid online, receipts, a client area and a dashboard.', '[TO COMPLETE: measured result, before / after]', '[TO COMPLETE: testimonial, name and role]'],
+    },
+    next: { name: '[TO COMPLETE: project name]', sector: '[TO COMPLETE: industry]', country: '[TO COMPLETE: country]', result: '[TO COMPLETE: result]', excerpt: '[TO COMPLETE: screenshot and project summary]', study: ['[TO COMPLETE: the client’s problem]', '[TO COMPLETE: what we put in place]', '[TO COMPLETE: measured result, before / after]', '[TO COMPLETE: testimonial, name and role]'] },
+  },
   resources: { title: 'Resources', text: 'Short guides, to use with or without us.', empty: 'No article has been published yet.', read: 'Read the guide', published: 'Published on', others: 'Read next' },
   faq: { title: 'Common questions', text: 'Is yours missing? Ask us directly.' },
   testimonials: 'What they say',
@@ -43,7 +82,7 @@ export const pagesEn: PagesDict = {
   },
   contact: {
     title: 'Write to us', text: 'Describe what slows you down. No need to know the solution or the technical terms.',
-    direct: 'Reach us directly', message: 'Message', hint: 'For example: the task involved, who handles it and how often.',
+    direct: 'Reach us directly', hoursTitle: 'Opening hours', hours: '[TO COMPLETE: opening days and hours] (GMT+1)', gabonTitle: 'Number in Gabon', gabon: '[TO COMPLETE: Gabon phone number]', message: 'Message', hint: 'For example: the task involved, who handles it and how often.',
     send: 'Send message', sentTitle: 'Message sent', sentText: 'Thank you. Your message has arrived and we will reply to the address you gave.', again: 'Send another message',
   },
   diagnostic: {
@@ -119,13 +158,13 @@ export const pagesEn: PagesDict = {
     errors: { many: 'Too many attempts. Wait a minute, then try again.', size: 'One of the files is larger than 10 MB.', invalid: 'Check your message or the format of your files.', other: 'That did not work. Check your connection, then try again.' },
   },
   legal: {
-    title: 'Legal notice', publisher: 'Site publisher', hosting: 'Hosting', rights: 'Intellectual property',
+    title: 'Legal notice', metaText: 'Publisher of the BeCare website, hosting and intellectual property.', publisher: 'Site publisher', hosting: 'Hosting', rights: 'Intellectual property',
     fields: { name: 'Name', form: 'Legal form', rccm: 'Trade register (RCCM)', ifu: 'Tax ID (IFU)', address: 'Address', director: 'Publication manager' },
     hostingText: 'The site is hosted by Vercel Inc. (vercel.com). Its programming interface is hosted by Render (render.com) and its database by TiDB Cloud (pingcap.com).',
     rightsText: 'The texts, logo and graphic elements of this site belong to BeCare unless stated otherwise. Any reproduction requires written permission.',
   },
   privacy: {
-    title: 'Privacy', updated: 'Version of 19 December 2026',
+    title: 'Privacy', metaText: 'The information BeCare receives through this site, how it is used, how long it is kept, and your rights.', updated: 'Version of 21 December 2026',
     body: `
 This page explains what information we receive through this site, why, and what you can request.
 
@@ -148,7 +187,7 @@ Three years at most after our last exchange, then it is deleted. You can ask for
 The BeCare team, and the technical services needed to run the site: Vercel and Render (hosting), TiDB Cloud (database), Brevo (email delivery), Cloudinary (file storage) and FeexPay (online payments). Some of these services may process data outside your country.
 
 ## Cookies
-The public pages set no cookies, and the site uses no audience measurement tool. During the assessment, your answers stay in your browser tab until you send them. A login cookie is set only if you enter the client area, for 30 days at most, or the administration area.
+The public pages set no cookies. We only count how many times a day certain actions happen: a click on WhatsApp, an assessment started or finished, a meeting or audit request. This counter keeps neither your identity, nor your IP address, nor your path through the site. During the assessment, your answers stay in your browser tab until you send them. A login cookie is set only if you enter the client area, for 30 days at most, or the administration area.
 
 ## Your rights
 You can ask to see, correct or delete your information, or withdraw your consent, from the [contact page](/contact). If our answer does not satisfy you, you can turn to the data protection authority in your country. In Benin, this is the APDP (Autorité de Protection des Données à caractère Personnel).

@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, CalendarCheck, Cog, MessagesSquare, PackageCheck, ReceiptText, Send } from 'lucide-react';
+import { ArrowRight, BarChart3, Briefcase, CalendarCheck, Cog, GraduationCap, MessagesSquare, PackageCheck, ReceiptText, Send, ShoppingBag } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,7 +9,7 @@ import { Flow } from '@/components/home/flow';
 import { Platform } from '@/components/home/platform';
 import { KeyFigures } from '@/components/site/key-figures';
 import { FaqList } from '@/components/site/faq-list';
-import { CardGrid } from '@/components/site/page-parts';
+import { WorkGrid } from '@/components/site/work';
 import { ButtonLink } from '@/components/ui/button';
 import { getDict } from '@/i18n';
 import { isLang, lp } from '@/i18n/config';
@@ -30,6 +30,9 @@ const PROBLEM_LINKS = ['automatisation-ia', 'digitalisation', 'automatisation-ia
 /** Même ordre que automation.items dans le dictionnaire. */
 const TEAM_ICONS = [Send, MessagesSquare, ReceiptText, PackageCheck, CalendarCheck, BarChart3];
 /** Photos d'illustration libres de droits : voir PHOTOS.md. */
+const BUILD: [href: string, photo: string][] = [['/solutions/plateformes', 'code'], ['/solutions/plateformes', 'telephone'], ['/solutions/plateformes', 'tableau-de-bord'], ['/solutions/automatisation-ia', 'clavier']];
+/** Même ordre que trades.items dans le dictionnaire. */
+const TRADES = [['/solutions/commerce', ShoppingBag], ['/solutions/ecoles', GraduationCap], ['/solutions/cabinets', Briefcase]] as const;
 const PHOTOS: Record<string, string> = { 'automatisation-ia': 'serveurs', digitalisation: 'tableau-de-bord', 'presence-en-ligne': 'code', 'formation-suivi': 'clavier', 'diagnostic-digital': 'dirigeant' };
 
 export default async function HomePage({ params }: Props) {
@@ -47,6 +50,68 @@ export default async function HomePage({ params }: Props) {
   const blocks: Record<(typeof HOME_BLOCKS)[number], React.ReactNode> = {
     figures: (
       <KeyFigures items={figures} title={d.pages.figures} />
+    ),
+    invoice: (
+      <section className="bg-white"><div className="wrap grid gap-x-16 gap-y-7 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:py-24">
+        <h2 className="title-section">{d.invoice.title}</h2>
+        <div>
+          <p className="text-[18px] leading-relaxed text-steel">{d.invoice.text}</p>
+          <ButtonLink href={L('/rendez-vous?sujet=facture')} className="mt-6">{d.cta.invoice} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
+          <p className="mt-4 flex flex-wrap gap-x-7">{([['/facture-electronique-gabon', d.invoice.gabon], ['/facture-normalisee-benin', d.invoice.benin]] as const).map(([to, label]) => <Link key={to} href={L(to)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember">{label} <ArrowRight size={16} /></Link>)}</p>
+          <p className="mt-2 text-[14.5px] text-steel">{d.invoice.legal}</p>
+        </div>
+      </div></section>
+    ),
+    build: (
+      <section className="wrap py-20 lg:py-28">
+        <h2 className="title-section">{d.build.title}</h2>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+          {d.build.items.map(([title, text], i) => (
+            <li key={title} className="rise">
+              <Link href={L(BUILD[i][0])} className="group relative flex min-h-72 items-end overflow-hidden rounded-2xl bg-night text-mist lg:min-h-88">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/${BUILD[i][1]}.webp`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                <span aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/75 to-night/10" />
+                <span className="relative flex w-full items-end justify-between gap-4 p-6 lg:p-8"><span><span className="block max-w-md font-display text-[25px] font-bold leading-tight tracking-[-0.03em] lg:text-[30px]">{title}</span><span className="mt-2 block max-w-md text-[17px] leading-snug">{text}</span></span><ArrowRight size={22} className="mb-1 shrink-0 text-flame-2 transition-transform group-hover:translate-x-1" /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ),
+    trades: (
+      <section className="bg-white"><div className="wrap py-20 lg:py-28">
+        <h2 className="title-section">{d.trades.title}</h2>
+        <ul className="mt-12 border-b border-line">
+          {d.trades.items.map(([title, text], i) => {
+            const [to, Icon] = TRADES[i];
+            return (
+              <li key={title} className="border-t border-line">
+                <Link href={L(to)} className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 py-7 lg:grid-cols-[3rem_minmax(0,5fr)_minmax(0,6fr)_auto] lg:gap-x-8">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-night text-mist transition-colors group-hover:bg-flame group-hover:text-night"><Icon aria-hidden size={22} strokeWidth={1.8} /></span>
+                  <span className="font-display text-[24px] font-bold leading-tight tracking-[-0.03em] lg:text-[31px]">{title}</span>
+                  <span className="col-start-2 row-start-2 text-[17px] leading-relaxed text-steel lg:col-start-auto lg:row-start-auto">{text}</span>
+                  <ArrowRight size={20} className="text-ember transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div></section>
+    ),
+    commitments: (
+      <section className="bg-night text-mist"><div className="wrap py-16 lg:py-20">
+        <h2 className="sr-only">{d.commitments.title}</h2>
+        <ul className="grid gap-x-12 gap-y-7 lg:grid-cols-3">{d.commitments.items.map((x) => <li key={x} className="border-l-4 border-flame pl-6 font-display text-[27px] font-bold leading-tight tracking-[-0.03em] lg:text-[33px]">{x}</li>)}</ul>
+      </div></section>
+    ),
+    training: (
+      <section className="wrap py-16 lg:py-24">
+        <Link href={L('/solutions/formation-suivi')} className="group grid gap-x-16 gap-y-5 rounded-3xl bg-white p-7 sm:p-10 lg:grid-cols-2 lg:items-end lg:p-14">
+          <h2 className="title-section">{d.training.title}</h2>
+          <span><span className="block text-[18px] leading-relaxed text-steel">{d.training.text}</span><span className="mt-5 inline-flex items-center gap-2 font-semibold text-ember">{d.training.more} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></span></span>
+        </Link>
+      </section>
     ),
     problems: (
       <section className="wrap py-20 lg:py-28">
@@ -113,23 +178,28 @@ export default async function HomePage({ params }: Props) {
         <div className="wrap py-20 lg:py-28">
           <h2 className="title-section">{d.method.title}</h2>
           <ol className="mt-14 grid lg:grid-cols-5">
-            {d.method.steps.map((title, i) => (
-              <li key={title} className="relative pb-9 pl-14 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-7">
+            {d.method.steps.map(([title, text, receive], i) => (
+              <li key={title} className="relative pb-10 pl-14 last:pb-0 lg:flex lg:flex-col lg:pb-0 lg:pl-0 lg:pr-7">
                 {i < d.method.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[19px] top-0 w-0.5 bg-night lg:bottom-auto lg:left-0 lg:top-[19px] lg:h-0.5 lg:w-full" />}
                 <span className={`absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full font-display text-[17px] font-bold lg:relative ${i === d.method.steps.length - 1 ? 'bg-flame' : 'bg-night text-mist'}`}>{i + 1}</span>
                 <h3 className="pt-1.5 text-[22px] font-bold tracking-tight lg:mt-5 lg:pt-0">{title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-steel">{text}</p>
+                <p className="mt-3 text-[16px] leading-snug lg:mt-auto lg:pt-4"><span className="block text-[14.5px] text-steel">{d.method.receive}</span><span className="font-semibold">{receive}</span></p>
               </li>
             ))}
           </ol>
         </div>
       </section>
     ),
-    cases: !!cases?.length && (
-        <section className="wrap py-20 lg:py-28">
-          <h2 className="title-section mb-12">{d.pages.work.title}</h2>
-          <CardGrid items={cases.slice(0, 3)} base="/realisations" lang={lang} more={d.offers.more} heading="h3" />
-        </section>
-      ),
+    cases: (
+      <section className="wrap py-20 lg:py-28">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="title-section">{d.pages.work.title}</h2>
+          <Link href={L('/realisations')} className="group inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-ember">{d.pages.work.all} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></Link>
+        </div>
+        <WorkGrid t={d.pages.work} lang={lang} cases={cases ?? []} />
+      </section>
+    ),
     testimonials: !!quotes?.length && (
         <section className="bg-white"><div className="wrap py-20 lg:py-28">
           <h2 className="title-section mb-12">{d.pages.testimonials}</h2>
@@ -167,7 +237,7 @@ export default async function HomePage({ params }: Props) {
     faq: !!faq?.length && (
       <section className="wrap grid gap-10 py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:py-28">
         <h2 className="title-section">{d.faq.title}</h2>
-        <FaqList items={faq.slice(0, 5)} />
+        <FaqList items={faq} />
       </section>
     ),
   };
@@ -180,10 +250,11 @@ export default async function HomePage({ params }: Props) {
             <h1 className="title-hero">{d.hero.title}</h1>
             <div>
               <p className="text-[18px] leading-relaxed text-haze">{d.hero.text}</p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <ButtonLink href={L('/rendez-vous')}>{d.cta.book} <ArrowRight size={17} /></ButtonLink>
-                <ButtonLink href={L('/diagnostic')} variant="outlineInverse">{d.cta.diagnostic}</ButtonLink>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <ButtonLink href={L('/solutions/plateformes')} className="w-full">{d.cta.needTool} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
+                <ButtonLink href={L('/solutions/automatisation-ia')} className="w-full">{d.cta.needAuto} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
               </div>
+              <Link href={L('/diagnostic')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold underline decoration-flame decoration-2 underline-offset-8 hover:text-flame-2">{d.cta.quick}</Link>
             </div>
           </div>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-8">

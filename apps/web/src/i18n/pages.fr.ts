@@ -1,5 +1,32 @@
 /** Textes propres aux pages intérieures. Même règle que fr.ts pour les espaces insécables. */
+import { storiesFr } from './stories.fr';
+
 export const pagesFr = {
+  stories: storiesFr,
+  story: {
+    before: 'Avant', after: 'Après', example: 'Exemple', prices: 'Le prix', pricesText: 'Prix de départ. Le devis est fixé après un premier échange.', status: 'Statut',
+    invoiceStatus: '[À CONFIRMER : statut d’agrément / partenaire homologué]', legal: 'Informations réglementaires à vérifier auprès de la DGI de votre pays.', trainingPrice: 'À partir de [À COMPLÉTER : prix de la journée de formation]',
+  },
+  pricing: {
+    title: 'Des prix clairs, avant de commencer', text: 'Chaque prix est un point de départ. Vous recevez un devis détaillé et vous gardez la décision.',
+    metaTitle: 'Tarifs : site web, application et automatisation', metaText: 'Prix de la création de site web, de la boutique en ligne, de l’application mobile et de l’automatisation des tâches pour PME, en FCFA et en euros.',
+    currency: 'Devise', from: 'À partir de', free: 'Gratuit', month: 'par mois', start: 'Commencer', projects: 'Automatisation', tools: 'Outils web et mobiles', plans: 'Suivi après la livraison',
+    items: {
+      express: ['Diagnostic express', 'Un premier état des lieux et vos priorités.', '0', '0'],
+      audit: ['Audit approfondi', 'Votre situation étudiée avec vous. Montant déduit si vous signez un projet.', '150000', '250'],
+      sprint: ['Sprint automatisation', 'Une tâche automatisée en 30 jours.', '400000', '1200'],
+      pack: ['Pack automatisation', 'De 3 à 5 tâches automatisées et reliées entre elles.', '1500000', '4000'],
+      site: ['Site professionnel qui travaille', 'Il répond à vos clients et vous transmet leurs demandes.', '600000', '1200'],
+      shop: ['Boutique ou plateforme de commande', 'Vos clients commandent et paient en ligne.', '1200000', '2500'],
+      custom: ['Plateforme ou application sur mesure', 'Pour un besoin qu’aucun outil existant ne couvre. Sur devis.', '3000000', '5000'],
+      essential: ['Essentiel', 'Pour garder vos outils en service. [À COMPLÉTER : contenu de la formule]', '50000', '200'],
+      steering: ['Pilotage', 'Pour suivre les résultats et ajuster. [À COMPLÉTER : contenu de la formule]', '150000', '350'],
+      partner: ['Partenaire', 'Pour continuer à automatiser, mois après mois. [À COMPLÉTER : contenu de la formule]', '400000', '800'],
+    },
+    termsTitle: 'Bon à savoir',
+    terms: ['Un acompte de 50 % est demandé au démarrage.', 'Vous payez par Mobile Money, par virement ou par carte.', 'Les prix ne comprennent pas les coûts des outils tiers, sauf mention contraire.', 'Les prix en FCFA et en euros correspondent à deux grilles distinctes : ce n’est pas une conversion.'],
+  },
+  topics: { invoice: 'Diagnostic facture électronique gratuit (15 min)', audit: 'Audit gratuit de votre présence en ligne' },
   back: 'Retour', otherSolutions: 'Les autres solutions', otherSectors: 'Les autres secteurs', unavailable: 'Ce contenu est momentanément indisponible. Réessayez dans un instant.',
   aside: { title: 'En parler avec nous', text: 'Décrivez votre situation en quelques lignes. C’est suffisant pour un premier échange.' },
   solutions: { title: 'Des solutions qui partent de votre quotidien', text: 'Plusieurs façons d’intervenir, selon l’endroit où vous en êtes. Vous pouvez commencer par n’importe laquelle.' },
@@ -16,8 +43,12 @@ export const pagesFr = {
     ],
   },
   about: {
-    title: 'Nous aidons les entreprises à mieux travailler avec le numérique',
-    text: 'L’intelligence artificielle a changé la donne. Créer un site ou une application est devenu plus rapide. Savoir quoi créer, pourquoi et comment le faire adopter reste le vrai travail.',
+    title: 'Nous aidons les entreprises à tourner sans tout porter elles-mêmes',
+    text: 'Nous construisons des outils web et mobiles et nous automatisons ce qui se répète. Vous gardez la décision.',
+    metaTitle: 'À propos : qui est derrière BeCare', founderTitle: 'Le fondateur', founder: { name: '[À COMPLÉTER : nom du fondateur]', role: '[À COMPLÉTER : fonction]', bio: '[À COMPLÉTER : parcours, en quelques phrases]', photo: '[À COMPLÉTER : photo]' },
+    missionTitle: 'Notre mission', mission: 'Rendre aux dirigeants et à leurs équipes le temps que prennent les tâches répétitives, avec des outils simples que chacun utilise vraiment.',
+    whereTitle: 'Où et comment nous travaillons',
+    where: [['Pays d’intervention', 'Le Bénin et le Gabon, et d’autres pays à distance.'], ['À distance', 'Des rendez-vous en visio et des échanges rapides sur WhatsApp.'], ['Nos heures', 'Nous travaillons à l’heure du Bénin et du Gabon : GMT+1.']],
     beliefsTitle: 'Ce qui guide notre travail',
     beliefs: [
       ['Le besoin avant l’outil', 'Nous ne vendons pas un logiciel. Nous cherchons ce qui vous fait gagner du temps, même si la réponse est de ne rien acheter.'],
@@ -30,7 +61,16 @@ export const pagesFr = {
   trainings: { title: 'Formations', text: 'Des formations courtes et pratiques, pour avancer par vous-même.', empty: 'Aucune formation n’est ouverte pour le moment.', others: 'Les autres formations', join: 'Demander une place', joinText: 'Laissez vos coordonnées. Nous vous répondons avec les dates et les modalités.' },
   price: { label: 'Prix', from: 'À partir de', quote: 'Sur devis', duration: 'Durée' },
   landing: { diagnostic: 'Faire le diagnostic gratuit', booking: 'Prendre rendez-vous', contact: 'Nous écrire' },
-  work: { title: 'Réalisations', text: 'Des projets menés avec nos clients, et présentés avec leur accord.', empty: 'Aucune réalisation n’est encore publiée. Écrivez-nous : nous parlerons de votre projet plutôt que des nôtres.', visit: 'Voir le projet', client: 'Client' },
+  work: {
+    title: 'Nos réalisations', text: 'Le problème, ce que nous avons mis en place et le résultat. Rien d’autre.', metaTitle: 'Réalisations : sites, plateformes et automatisations', empty: 'Aucune réalisation n’est encore publiée.', visit: 'Voir le projet', client: 'Client', all: 'Voir les réalisations',
+    parts: ['Problème', 'Ce que nous avons mis en place', 'Résultat chiffré', 'Témoignage'],
+    own: {
+      name: 'La plateforme BeCare', sector: 'Services aux entreprises', country: 'Bénin', result: '[À COMPLÉTER : résultat chiffré]',
+      excerpt: 'Diagnostic, rendez-vous, devis, paiement et suivi de projet au même endroit.',
+      study: ['Les demandes, les rendez-vous, les devis et les paiements devaient se suivre sans rien recopier d’un outil à l’autre.', 'Une plateforme complète, en français et en anglais : diagnostic en ligne, prise de rendez-vous, devis accepté et réglé en ligne, reçus, espace client et tableau de pilotage.', '[À COMPLÉTER : résultat chiffré, avant / après]', '[À COMPLÉTER : témoignage, nom et fonction]'],
+    },
+    next: { name: '[À COMPLÉTER : nom du projet]', sector: '[À COMPLÉTER : secteur]', country: '[À COMPLÉTER : pays]', result: '[À COMPLÉTER : résultat]', excerpt: '[À COMPLÉTER : capture et résumé du projet]', study: ['[À COMPLÉTER : le problème du client]', '[À COMPLÉTER : ce que nous avons mis en place]', '[À COMPLÉTER : résultat chiffré, avant / après]', '[À COMPLÉTER : témoignage, nom et fonction]'] },
+  },
   resources: { title: 'Ressources', text: 'Des guides courts, à utiliser avec ou sans nous.', empty: 'Aucun article n’est encore publié.', read: 'Lire le guide', published: 'Publié le', others: 'À lire aussi' },
   faq: { title: 'Questions fréquentes', text: 'Il manque la vôtre ? Posez-la-nous directement.' },
   testimonials: 'Ils en parlent',
@@ -42,7 +82,7 @@ export const pagesFr = {
   },
   contact: {
     title: 'Écrivez-nous', text: 'Décrivez ce qui vous ralentit. Inutile de connaître la solution, ni les termes techniques.',
-    direct: 'Nous joindre directement', message: 'Message', hint: 'Par exemple : la tâche concernée, qui s’en occupe et à quelle fréquence.',
+    direct: 'Nous joindre directement', hoursTitle: 'Horaires', hours: '[À COMPLÉTER : jours et heures d’ouverture] (GMT+1)', gabonTitle: 'Numéro au Gabon', gabon: '[À COMPLÉTER : numéro gabonais]', message: 'Message', hint: 'Par exemple : la tâche concernée, qui s’en occupe et à quelle fréquence.',
     send: 'Envoyer le message', sentTitle: 'Message envoyé', sentText: 'Merci. Votre message est bien arrivé, nous vous répondrons à l’adresse indiquée.', again: 'Envoyer un autre message',
   },
   diagnostic: {
@@ -118,13 +158,13 @@ export const pagesFr = {
     errors: { many: 'Trop d’essais. Patientez une minute, puis réessayez.', size: 'Un des fichiers dépasse 10 Mo.', invalid: 'Vérifiez votre message ou le format de vos fichiers.', other: 'Cela n’a pas fonctionné. Vérifiez votre connexion, puis réessayez.' },
   },
   legal: {
-    title: 'Mentions légales', publisher: 'Éditeur du site', hosting: 'Hébergement', rights: 'Propriété intellectuelle',
+    title: 'Mentions légales', metaText: 'Éditeur du site BeCare, hébergement et propriété intellectuelle.', publisher: 'Éditeur du site', hosting: 'Hébergement', rights: 'Propriété intellectuelle',
     fields: { name: 'Nom', form: 'Forme juridique', rccm: 'RCCM', ifu: 'IFU', address: 'Adresse', director: 'Responsable de la publication' },
     hostingText: 'Le site est hébergé par Vercel Inc. (vercel.com). Son interface de programmation est hébergée par Render (render.com) et sa base de données par TiDB Cloud (pingcap.com).',
     rightsText: 'Les textes, le logo et les éléments graphiques de ce site appartiennent à BeCare, sauf mention contraire. Toute reproduction demande un accord écrit.',
   },
   privacy: {
-    title: 'Confidentialité', updated: 'Version du 19 décembre 2026',
+    title: 'Confidentialité', metaText: 'Les informations que BeCare reçoit par ce site, leur usage, leur durée de conservation et vos droits.', updated: 'Version du 21 décembre 2026',
     body: `
 Cette page explique quelles informations nous recevons par ce site, pourquoi, et ce que vous pouvez demander.
 
@@ -147,7 +187,7 @@ Trois ans au plus après notre dernier échange, puis elles sont supprimées. Vo
 L’équipe BeCare, et les services techniques nécessaires au fonctionnement du site : Vercel et Render (hébergement), TiDB Cloud (base de données), Brevo (envoi des emails), Cloudinary (stockage des fichiers) et FeexPay (paiements en ligne). Certains de ces services peuvent traiter des données hors de votre pays.
 
 ## Cookies
-Les pages publiques ne déposent aucun cookie et le site n’utilise aucun outil de mesure d’audience. Pendant le diagnostic, vos réponses restent dans l’onglet de votre navigateur jusqu’à l’envoi. Un cookie de connexion est déposé seulement si vous entrez dans l’espace client, pour 30 jours au plus, ou dans l’administration.
+Les pages publiques ne déposent aucun cookie. Nous comptons seulement combien de fois par jour certaines actions ont lieu : clic sur WhatsApp, diagnostic commencé ou terminé, demande de rendez-vous ou d’audit. Ce compteur ne garde ni votre identité, ni votre adresse IP, ni votre parcours. Pendant le diagnostic, vos réponses restent dans l’onglet de votre navigateur jusqu’à l’envoi. Un cookie de connexion est déposé seulement si vous entrez dans l’espace client, pour 30 jours au plus, ou dans l’administration.
 
 ## Vos droits
 Vous pouvez demander à consulter, corriger ou supprimer vos informations, ou retirer votre accord, depuis la [page contact](/contact). Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays. Au Bénin, il s’agit de l’APDP (Autorité de Protection des Données à caractère Personnel).

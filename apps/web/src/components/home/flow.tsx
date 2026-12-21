@@ -5,6 +5,9 @@ import { useEffect, useState } from 'react';
 import type { Dict } from '@/i18n';
 import { cn } from '@/lib/cn';
 
+/** « Commande en ligne » se déroule du début à la fin sans intervention : sa dernière étape n'est pas une décision. */
+const ALL_AUTO = 3;
+
 /** Un circuit d'automatisation qui se déroule : déclencheur, gestes automatiques, puis la décision humaine en orange. */
 export function Flow({ t }: { t: Dict['flow'] }) {
   const [tab, setTab] = useState(0);
@@ -18,18 +21,18 @@ export function Flow({ t }: { t: Dict['flow'] }) {
   }, [auto, t.items.length]);
   return (
     <div role="group" aria-label={t.label} className="w-full">
-      <div className="inline-flex gap-1 rounded-xl bg-night-2 p-1">
+      <div className="inline-flex flex-wrap gap-1 rounded-xl bg-night-2 p-1">
         {t.items.map((it, i) => (
           <button key={it.tab} type="button" aria-pressed={i === tab} onClick={() => { setAuto(false); setTab(i); }}
             className={cn('min-h-11 rounded-lg px-4 text-[14px] font-semibold transition-colors', i === tab ? 'bg-mist text-night' : 'text-haze hover:text-mist')}>{it.tab}</button>
         ))}
       </div>
-      {/* Les trois exemples occupent la même case : la page ne bouge pas quand ils changent. */}
+      {/* Les exemples occupent la même case : la page ne bouge pas quand ils changent. */}
       <div className="mt-5 grid" aria-live={auto ? 'off' : 'polite'}>
       {t.items.map(({ tab: name, steps }, n) => (
       <ol key={`${name}-${n === tab}`} aria-hidden={n !== tab || undefined} className={cn('col-start-1 row-start-1', n !== tab && 'invisible')}>
         {steps.map((s, i) => {
-          const human = i === steps.length - 1;
+          const human = i === steps.length - 1 && n !== ALL_AUTO;
           const Icon = human ? Check : i === 0 ? Zap : Cog;
           return (
             <li key={s} style={{ '--i': i } as React.CSSProperties}>

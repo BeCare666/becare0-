@@ -9,7 +9,7 @@ import { buttonClass } from '@/components/ui/button';
 import { barePath } from '@/i18n/config';
 import { cn } from '@/lib/cn';
 import { contacts } from '@/lib/contacts';
-import { navGroups, type NavGroup } from '@/lib/nav';
+import { isGroup, navMenu, type NavGroup } from '@/lib/nav';
 import { useSite } from '@/lib/site-context';
 import { BottomNav } from './bottom-nav';
 import { LangSwitch } from './lang-switch';
@@ -23,7 +23,7 @@ export function SiteHeader() {
   const [drawer, setDrawer] = useState(false);
   const bar = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const groups = navGroups(d, site);
+  const menu = navMenu(d, site);
 
   useEffect(() => { setOpen(null); setDrawer(false); }, [pathname]);
   useEffect(() => {
@@ -47,7 +47,7 @@ export function SiteHeader() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(key), key ? 110 : 180);
   };
-  const current = groups.find((g) => g.key === open);
+  const current = menu.filter(isGroup).find((g) => g.key === open);
 
   // Page de campagne : aucun menu, pour ne proposer qu'une seule action.
   if (path.startsWith('/c/')) return <header className="bg-night"><div className="wrap flex h-[72px] items-center justify-between"><Link href={href('/')} aria-label={d.a11y.home}><Logo inverse /></Link><LangSwitch /></div></header>;
@@ -60,7 +60,7 @@ export function SiteHeader() {
             <span className="h-2 w-2 rounded-full bg-flame" /> {d.cta.bar} <ArrowRight size={14} />
           </Link>
           <div className="flex items-center gap-5 text-haze">
-            {contacts(site).direct.map((c) => <a key={c.href} href={c.href} className="hidden hover:text-mist md:inline">{c.label}</a>)}
+            {contacts(site).direct.slice(0, 3).map((c) => <a key={c.href} href={c.href} className="hidden hover:text-mist md:inline">{c.label}</a>)}
             <Link href={href('/espace')} className="font-medium hover:text-mist">{d.footer.space}</Link>
             <LangSwitch />
           </div>
@@ -71,12 +71,15 @@ export function SiteHeader() {
         <div className="wrap flex h-[72px] items-center gap-8">
           <Link href={href('/')} aria-label={d.a11y.home} className="flex"><Logo /></Link>
           <nav aria-label={d.a11y.main} className="hidden h-full items-center gap-1 lg:flex">
-            {groups.map((g) => {
-              const active = g.items.some((i) => path.startsWith(i.href));
+            {menu.map((g) => {
+              const look = 'inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-fog xl:px-4';
+              const underline = 'underline decoration-flame decoration-2 underline-offset-8';
+              if (!isGroup(g)) return <Link key={g.key} href={href(g.href)} aria-current={path === g.href ? 'page' : undefined} onPointerEnter={(e) => hover(e, null)} className={cn(look, path.startsWith(g.href) && underline)}>{g.title}</Link>;
+              const active = [...g.items, ...g.more].some((i) => path.startsWith(i.href));
               return (
                 <button key={g.key} type="button" data-trigger={g.key} aria-expanded={open === g.key} aria-controls="mega"
                   onPointerEnter={(e) => hover(e, g.key)} onClick={() => { clearTimeout(timer.current); setOpen(open === g.key ? null : g.key); }}
-                  className={cn('inline-flex h-11 items-center gap-1.5 rounded-lg px-4 text-[15px] font-medium transition-colors hover:bg-fog', open === g.key && 'bg-fog', active && 'underline decoration-flame decoration-2 underline-offset-8')}>
+                  className={cn(look, open === g.key && 'bg-fog', active && underline)}>
                   {g.title} <ChevronDown size={15} className={cn('transition-transform', open === g.key && 'rotate-180')} />
                 </button>
               );
@@ -90,18 +93,19 @@ export function SiteHeader() {
         </div>
         <div id="mega" className="hidden lg:block">{current && <MegaPanel key={current.key} g={current} path={path} />}</div>
       </header>
-      <MobileMenu open={drawer} onClose={() => setDrawer(false)} groups={groups} path={path} />
+      <MobileMenu open={drawer} onClose={() => setDrawer(false)} menu={menu} path={path} />
       <BottomNav path={path} onMenu={() => setDrawer(true)} />
     </>
   );
 }
 
 function MegaPanel({ g, path }: { g: NavGroup; path: string }) {
-  const { href, site } = useSite();
+  const { d, href, site } = useSite();
   const img = site.images[`menu.${g.key}`];
   return (
     <div className="absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_24px_40px_-28px_rgb(21_34_43/.5)]">
       <div className="wrap grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div>
         <ul className="grid grid-cols-2 content-start gap-x-6 gap-y-1">
           {g.items.map((it) => (
             <li key={it.href}>
@@ -115,6 +119,12 @@ function MegaPanel({ g, path }: { g: NavGroup; path: string }) {
             </li>
           ))}
         </ul>
+        {g.more.length > 0 && (
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-line px-3.5 pt-4 text-[14.5px] text-steel">{d.nav.more}
+            {g.more.map((it) => <Link key={it.href} href={href(it.href)} className="font-medium text-night underline-offset-4 hover:underline">{it.title}</Link>)}
+          </p>
+        )}
+        </div>
         <Link href={href(g.feature.href)} className="group relative flex min-h-52 flex-col justify-end overflow-hidden rounded-2xl bg-night p-6 text-mist">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {img && <img src={img.url} alt={img.alt} className="absolute inset-0 h-full w-full object-cover opacity-30" />}

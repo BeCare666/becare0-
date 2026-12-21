@@ -44,7 +44,7 @@ export default async function Page({ params }: SlugProps) {
         <Markdown text={c.body} lang={lang} split />
         {action !== 'contact' && button('mt-12 w-full sm:w-auto')}
       </div>
-      {action === 'contact' && <section id="ecrire" className="bg-white"><div className="wrap max-w-3xl py-16 lg:py-24"><h2 className="title-section mb-10">{d.pages.contact.title}</h2><ContactForm t={d.pages.contact} f={d.pages.form} subjects={[c.title]} /></div></section>}
+      {action === 'contact' && <section id="ecrire" className="bg-white"><div className="wrap max-w-3xl py-16 lg:py-24"><h2 className="title-section mb-10">{d.pages.contact.title}</h2><ContactForm topics={d.pages.topics} t={d.pages.contact} f={d.pages.form} subjects={[c.title]} /></div></section>}
     </>
   );
 }

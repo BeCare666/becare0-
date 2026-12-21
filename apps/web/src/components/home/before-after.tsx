@@ -8,7 +8,8 @@ import { cn } from '@/lib/cn';
 /** La même commande, à la main ou automatisée. Le compteur est le vrai nombre de lignes restantes, pas une statistique. */
 export function BeforeAfter({ t }: { t: Dict['before'] }) {
   const [auto, setAuto] = useState(false);
-  const left = auto ? 1 : t.steps.length;
+  const steps = auto ? t.autoSteps : t.steps;
+  const left = auto ? 0 : t.steps.length;
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
       <div>
@@ -22,14 +23,14 @@ export function BeforeAfter({ t }: { t: Dict['before'] }) {
         </div>
         <p className="mt-8 flex items-end gap-4" aria-live="polite">
           <span className={cn('font-display text-[112px] font-bold leading-[.8] tracking-[-0.06em] tabular-nums lg:text-[160px]', auto && 'text-ember')}>{left}</span>
-          <span className="max-w-24 pb-1 text-[17px] font-semibold leading-tight">{left > 1 ? t.left : t.leftOne}</span>
+          <span className="max-w-24 pb-1 text-[17px] font-semibold leading-tight">{left ? t.left : t.leftNone}</span>
         </p>
       </div>
       <ol className="self-start divide-y divide-line border-y border-line">
-        {t.steps.map((s, i) => {
-          const done = auto && i < t.steps.length - 1;
+        {steps.map((s, i) => {
+          const done = auto;
           return (
-            <li key={s} className="flex min-h-16 items-center gap-4 py-3">
+            <li key={i} className="flex min-h-16 items-center gap-4 py-3">
               <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors duration-300', done ? 'bg-fog text-steel' : 'bg-flame text-night')} style={{ transitionDelay: `${i * 50}ms` }}>
                 {done ? <Check size={18} /> : <Hand size={18} />}
               </span>

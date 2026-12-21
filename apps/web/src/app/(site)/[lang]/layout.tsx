@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { WhatsAppButton } from '@/components/site/whatsapp';
 import { Campaign } from '@/components/site/campaign';
+import { Conversions } from '@/components/site/conversions';
 import { ErrorBoundary } from '@/components/site/error-boundary';
 import { SiteFooter } from '@/components/site/footer';
 import { SiteHeader } from '@/components/site/header';
@@ -38,9 +39,11 @@ function organization(site: Awaited<ReturnType<typeof getSiteData>>, lang: strin
   const c = contacts(site);
   const s = site.settings;
   const data = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: 'BeCare', url: `${SITE_URL}${lang === 'en' ? '/en' : ''}`, logo: `${SITE_URL}/icon.svg`,
+    '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], name: 'BeCare', url: `${SITE_URL}${lang === 'en' ? '/en' : ''}`, logo: `${SITE_URL}/icon.svg`,
     ...(s['contact.email'] ? { email: s['contact.email'] } : {}),
     ...(s['contact.phone'] ? { telephone: s['contact.phone'] } : {}),
+    ...(c.place ? { address: c.place } : {}),
+    areaServed: ['Bénin', 'Gabon'].map((name) => ({ '@type': 'Country', name })),
     ...(c.socials.length ? { sameAs: c.socials.map((x) => x.href) } : {}),
   };
   // « < » échappé : aucun texte de l'admin ne peut fermer la balise script.
@@ -61,6 +64,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
         <a href="#contenu" className="fixed left-4 top-0 z-50 -translate-y-full rounded-b-lg bg-flame px-4 py-3 font-semibold focus:translate-y-0">{d.a11y.skip}</a>
         <SiteProvider lang={lang} d={client} site={{ ...site, texts: {} }}>
           <Campaign />
+          <Conversions />
           <SiteHeader />
           <WhatsAppButton />
           <main id="contenu"><ErrorBoundary>{children}</ErrorBoundary></main>

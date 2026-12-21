@@ -1,4 +1,6 @@
-export const faq = [
+const rows = (list: string[][]) => list.map(([questionFr, answerFr, questionEn, answerEn]) => ({ questionFr, answerFr, questionEn, answerEn }));
+
+export const faq = rows([
   ['Faut-il être une grande entreprise ?', 'Non. Une équipe de trois personnes perd parfois plus de temps en ressaisie qu’une grande structure. Nous adaptons le chantier à votre taille.',
     'Do we need to be a large company?', 'No. A team of three can lose more time retyping data than a large organisation. We fit the project to your size.'],
   ['Doit-on changer tous nos outils ?', 'Le plus souvent, non. Nous partons de ce que vous utilisez déjà et nous ne remplaçons que ce qui bloque.',
@@ -19,4 +21,13 @@ export const faq = [
     'Can an automation be stopped?', 'Yes. Any automation can be paused, and the task done by hand again.'],
   ['Par quoi commencer ?', 'Par une seule tâche : fréquente, répétitive et simple à décrire. Le diagnostic en ligne vous aide à la trouver.',
     'Where should we start?', 'With a single task: frequent, repetitive and easy to describe. The online assessment helps you find it.'],
-].map(([questionFr, answerFr, questionEn, answerEn]) => ({ questionFr, answerFr, questionEn, answerEn }));
+]);
+
+export const faqAdded = rows([
+  ['Travaillez-vous à distance ?', 'Oui. Nous travaillons en visio et sur WhatsApp, à l’heure du Bénin et du Gabon (GMT+1). Vous suivez l’avancement depuis votre espace client.',
+    'Do you work remotely?', 'Yes. We work by video call and on WhatsApp, on Benin and Gabon time (GMT+1). You follow progress from your client area.'],
+  ['Quels moyens de paiement acceptez-vous ?', 'Mobile Money, virement et carte bancaire. Un acompte de 50 % est demandé au démarrage, le reste suit l’échéancier de votre devis.',
+    'Which payment methods do you accept?', 'Mobile Money, bank transfer and bank card. A 50% deposit is due at the start, and the rest follows the schedule in your quote.'],
+  ['Que se passe-t-il après la livraison ?', 'Votre équipe est formée, puis vous pouvez choisir un abonnement de suivi mensuel : nous gardons vos outils en service et nous les ajustons avec vous. Les formules sont sur la page Tarifs.',
+    'What happens after delivery?', 'Your team is trained, then you can choose a monthly support plan: we keep your tools running and adjust them with you. The plans are on the Prices page.'],
+]);

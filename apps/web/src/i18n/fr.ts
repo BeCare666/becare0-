@@ -4,12 +4,29 @@ import { pagesFr } from './pages.fr';
 export const fr = {
   pages: pagesFr,
   meta: {
-    title: 'BeCare · Digitalisation et automatisation des entreprises',
-    description: 'BeCare accompagne les entreprises dans leur digitalisation, leur transition numérique et l’automatisation de leurs tâches répétitives.',
+    title: 'BeCare · Outils web et mobiles, automatisation des tâches pour PME',
+    description: 'Création de site web, boutique en ligne, application mobile et automatisation des tâches pour les PME à Cotonou, à Libreville et à distance. Vous gardez la décision.',
   },
   a11y: { skip: 'Aller au contenu', main: 'Navigation principale', mobile: 'Navigation mobile', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', language: 'Langue', home: 'BeCare, accueil' },
-  cta: { book: 'Prendre rendez-\u2060vous', diagnostic: 'Faire le diagnostic gratuit', bar: 'Diagnostic digital gratuit', all: 'Voir toutes les solutions' },
+  cta: {
+    book: 'Prendre rendez-\u2060vous', diagnostic: 'Faire le diagnostic gratuit', bar: 'Diagnostic digital gratuit', all: 'Voir toutes les solutions',
+    needTool: 'J’ai besoin d’un outil web ou mobile', needAuto: 'Je veux automatiser mes tâches', quick: 'Faire le diagnostic gratuit (3 min)',
+    whatsapp: 'Écrire sur WhatsApp', invoice: 'Diagnostic facture électronique gratuit (15 min)', pricing: 'Voir les tarifs',
+  },
   nav: {
+    links: { work: 'Réalisations', pricing: 'Tarifs', resources: 'Ressources' },
+    more: 'Aussi',
+    offers: {
+      invoiceGabon: ['Facture électronique · Gabon', 'Se préparer sans tout changer'],
+      invoiceBenin: ['Facture électronique · Bénin', 'Relier vos outils à e-MECeF'],
+      commerce: ['Commerce', 'De la commande au rapport du lundi'],
+      schools: ['Écoles', 'Inscriptions, scolarité, reçus'],
+      firms: ['Cabinets', 'Rendez-vous, devis, factures'],
+      automation: ['Automatisation', 'Les tâches répétitives se font sans vous'],
+      platforms: ['Plateformes web et mobiles', 'Site, boutique ou outil sur mesure'],
+      training: ['Formation', 'L’IA au travail, en une journée'],
+      app: ['Application mobile', 'Pour vos clients et vos équipes'],
+    },
     home: 'Accueil', menu: 'Menu', book: 'Rendez-vous', diagnostic: 'Diagnostic',
     groups: {
       solutions: {
@@ -33,8 +50,8 @@ export const fr = {
     },
   },
   hero: {
-    title: 'Votre entreprise avance.\nVos tâches répétitives, on s’en charge.',
-    text: 'Factures, relances, rapports\u00a0: tout avance seul. Vous gardez la décision.',
+    title: 'Votre entreprise tourne.\nMême quand vous n’êtes pas là.',
+    text: 'Nous construisons vos outils web et mobiles et automatisons ce qui se répète\u00a0: commandes, factures, relances, rapports. Vous gardez la décision.',
     scene: 'Illustration animée\u00a0: emails, factures, messages et commandes entrent dans un réseau numérique et en ressortent traités.',
   },
   flow: {
@@ -43,7 +60,38 @@ export const fr = {
       { tab: 'Facture', steps: ['Une facture arrive par email', 'Le montant et l’échéance sont lus', 'La dépense est classée en comptabilité', 'Vous validez le paiement'] },
       { tab: 'Relance', steps: ['Un paiement dépasse son échéance', 'Un rappel poli part au client', 'Sans réponse, un second rappel suit', 'Vous appelez seulement si besoin'] },
       { tab: 'Rapport', steps: ['Vendredi, 17 h', 'Les ventes de la semaine sont réunies', 'Le rapport est mis en page', 'Vous le lisez, il est prêt'] },
+      { tab: 'Commande en ligne', steps: ['Un client commande sur le site', 'Il paie par Mobile Money', 'La facture lui est envoyée', 'Le livreur est prévenu'] },
     ],
+  },
+  invoice: {
+    title: 'Facture électronique obligatoire\u00a0: soyez prêts sans changer toute votre organisation.',
+    text: 'BeCare relie vos commandes, votre caisse ou votre logiciel à la facturation exigée, puis automatise la suite\u00a0: envoi au client, relances, rapports.',
+    gabon: 'Entreprises au Gabon', benin: 'Entreprises au Bénin',
+    legal: 'Informations réglementaires à vérifier auprès de la DGI de votre pays.',
+  },
+  build: {
+    title: 'Ce que nous construisons',
+    items: [
+      ['Un site professionnel qui répond aux clients', 'Ils trouvent la réponse sans attendre l’ouverture.'],
+      ['Une boutique en ligne avec Mobile Money', 'La commande est payée avant que vous la prépariez.'],
+      ['Une plateforme ou une application sur mesure', 'Votre équipe travaille au même endroit, même sur téléphone.'],
+      ['L’automatisation de vos outils existants', 'Vous gardez vos habitudes, sans rien recopier.'],
+    ],
+  },
+  trades: {
+    title: 'Votre métier, de bout en bout',
+    items: [
+      ['Commerce et distribution', 'De la commande WhatsApp au rapport du lundi.'],
+      ['Écoles privées', 'De l’inscription en ligne au tableau de bord du directeur.'],
+      ['Cabinets et services', 'Du rendez-\u2060vous au rapport mensuel.'],
+    ],
+  },
+  commitments: {
+    title: 'Nos engagements',
+    items: ['Premier échange sous 24\u00a0h', 'Première automatisation en 30\u00a0jours', 'Résultat mesuré avant\u00a0/\u00a0après'],
+  },
+  training: {
+    title: 'Formation IA au travail', text: 'Une journée, des usages concrets pour votre équipe, et les règles de sécurité des données.', more: 'Découvrir la formation',
   },
   platform: {
     title: 'La plateforme, en marche', pause: 'Mettre l’animation en pause', play: 'Lancer l’animation',
@@ -83,16 +131,24 @@ export const fr = {
     ],
     more: 'Voir comment nous automatisons',
   },
-  whatsapp: { label: 'Écrire sur WhatsApp', message: 'Bonjour BeCare, je vous écris depuis votre site.' },
+  whatsapp: { label: 'Écrire sur WhatsApp', message: 'Bonjour BeCare, je souhaite automatiser / créer un outil pour mon entreprise.' },
   before: {
     title: 'Une même commande, deux journées',
     text: 'Une commande arrive par WhatsApp. Changez de mode.',
-    manual: 'À la main', automated: 'Automatisé', you: 'À faire', done: 'Se fait seul', left: 'gestes à faire', leftOne: 'geste à faire',
+    manual: 'À la main', automated: 'Automatisé', you: 'À faire', done: 'Se fait seul', left: 'gestes à faire', leftNone: 'geste à faire',
     steps: ['Lire le message du client', 'Vérifier le stock', 'Recopier la commande', 'Préparer la facture', 'Envoyer la facture', 'Prévenir le livreur', 'Valider la commande'],
+    autoSteps: ['Commande passée sur le site ou l’application du client', 'Stock vérifié', 'Commande enregistrée', 'Facture préparée', 'Facture envoyée', 'Livreur prévenu', 'Commande validée selon vos règles'],
   },
   method: {
     title: 'Du terrain à l’autonomie',
-    steps: ['Écouter', 'Cartographier', 'Prioriser', 'Mettre en place', 'Transmettre'],
+    receive: 'Vous recevez',
+    steps: [
+      ['Écouter', 'Nous regardons une vraie journée de travail, avec vos équipes.', 'Le compte rendu de ce qui vous ralentit'],
+      ['Cartographier', 'Chaque étape est dessinée\u00a0: qui fait quoi, et où l’on recopie.', 'La carte de vos processus'],
+      ['Prioriser', 'Nous classons les tâches par temps gagné et par effort.', 'La liste des priorités et un devis'],
+      ['Mettre en place', 'Vos équipes essaient chaque version avant la suivante.', 'Vos outils en service et testés'],
+      ['Transmettre', 'Nous formons les personnes qui utiliseront l’outil.', 'La formation de l’équipe et le rapport avant\u00a0/\u00a0après'],
+    ],
   },
   diagnostic: {
     title: 'Où en est votre entreprise\u00a0?',
@@ -105,7 +161,7 @@ export const fr = {
     title: 'Avant de se lancer',
   },
   final: { title: 'Quelle tâche aimeriez-\u2060vous ne plus jamais faire\u00a0?', text: 'Racontez-la-nous. C’est souvent le meilleur point de départ.' },
-  footer: { tagline: 'Digitalisation, transition numérique et automatisation pour les entreprises.', rights: 'Tous droits réservés.', space: 'Espace client', legal: 'Mentions légales', privacy: 'Confidentialité' },
+  footer: { tagline: 'Outils web et mobiles, automatisation des tâches répétitives. Vous gardez la décision.', countries: 'Pays d’intervention', remote: 'Et à distance, en visio et sur WhatsApp', gabon: 'Gabon', benin: 'Bénin', rights: 'Tous droits réservés.', space: 'Espace client', legal: 'Mentions légales', privacy: 'Confidentialité' },
   notFound: { title: 'Page introuvable', text: 'L’adresse est peut-être incomplète, ou la page a changé de place.', back: 'Retour à l’accueil' },
 };
 

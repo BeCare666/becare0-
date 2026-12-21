@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { lp, type Lang } from '@/i18n/config';
+import { Marked } from './marked';
 
 /** **gras** et [liens](/chemin). Tout le reste est du texte : aucun HTML n'est interprété. */
 function inline(text: string, lang: Lang) {
@@ -10,11 +11,11 @@ function inline(text: string, lang: Lang) {
     const cls = 'font-medium text-ember underline underline-offset-4 hover:text-night';
     if (link && /^\/(?!\/)/.test(link[2])) return <Link key={i} href={lp(lang, link[2])} className={cls}>{link[1]}</Link>;
     if (link && link[2].startsWith('https://')) return <a key={i} href={link[2]} rel="noopener" className={cls}>{link[1]}</a>;
-    return <Fragment key={i}>{link ? link[1] : part}</Fragment>;
+    return <Fragment key={i}>{link ? link[1] : <Marked>{part}</Marked>}</Fragment>;
   });
 }
 
-function Blocks({ text, lang }: { text: string; lang: Lang }) {
+export function Blocks({ text, lang }: { text: string; lang: Lang }) {
   return text.trim().split(/\n\s*\n/).filter(Boolean).map((block, i) => {
     const lines = block.split('\n').map((l) => l.trim());
     if (lines.every((l) => l.startsWith('- '))) {

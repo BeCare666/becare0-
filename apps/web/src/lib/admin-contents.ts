@@ -40,10 +40,10 @@ export const CONTENTS = {
   },
   articles: {
     path: 'articles', title: 'Articles', text: 'Les guides de la page Ressources, du plus récent au plus ancien.', add: 'Ajouter un article', edit: 'Modifier l’article', empty: 'Aucun article.',
-    common: [cover], translated: [title, excerpt, body], headline: titled, detail: summed, publicPath: '/ressources/', dated: true,
+    common: [cover], translated: [title, excerpt, body], headline: titled, detail: summed, publicPath: '/ressources/articles/', dated: true,
   },
   questions: {
-    path: 'faq', title: 'Questions fréquentes', text: 'Les cinq premières s’affichent aussi sur l’accueil.', add: 'Ajouter une question', edit: 'Modifier la question', empty: 'Aucune question.',
+    path: 'faq', title: 'Questions fréquentes', text: 'Elles s’affichent aussi sur l’accueil.', add: 'Ajouter une question', edit: 'Modifier la question', empty: 'Aucune question.',
     common: [], translated: [{ key: 'question', label: 'Question', max: 300 }, { key: 'answer', label: 'Réponse', type: 'long', rows: 5, max: 5000 }], headline: (r) => String(r.questionFr), detail: (r) => String(r.answerFr),
   },
   equipe: {
