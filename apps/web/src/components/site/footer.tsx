@@ -47,7 +47,7 @@ export function SiteFooter({ lang, d, site }: { lang: Lang; d: Dict; site: SiteD
           <div>
             <h3 className="text-[16px] font-bold">{d.footer.countries}</h3>
             <ul className="mt-4 space-y-1 text-[15px] text-haze">
-              {([['/benin', d.footer.benin], ['/gabon', d.footer.gabon]] as const).map(([to, name]) => <li key={to}><Link href={L(to)} className="inline-block py-1 hover:text-mist">{name}</Link></li>)}
+              <li className="py-1 leading-relaxed">{d.footer.where}</li>
               <li className="py-1 leading-relaxed">{d.footer.remote}</li>
             </ul>
           </div>

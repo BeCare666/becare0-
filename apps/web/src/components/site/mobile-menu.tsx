@@ -38,10 +38,10 @@ export function MobileMenu({ open, onClose, menu, path }: { open: boolean; onClo
             <Link href={href('/diagnostic')} onClick={onClose} className={`${tile} bg-fog`}><ClipboardCheck size={22} />{d.cta.bar}</Link>
           </div>
           <div className="mt-5 divide-y divide-line border-y border-line">
-            {menu.map((g, i) => (!isGroup(g) ? (
+            {menu.map((g) => (!isGroup(g) ? (
               <Link key={g.key} href={href(g.href)} onClick={onClose} aria-current={path === g.href ? 'page' : undefined} className="flex min-h-16 items-center gap-3.5 font-display text-[21px] font-bold tracking-tight"><g.icon size={21} strokeWidth={1.9} className="text-ember" />{g.title}</Link>
             ) : (
-              <details key={g.key} name="menu" open={i === 0} className="group">
+              <details key={g.key} name="menu" open={g.key === 'solutions'} className="group">
                 <summary className="flex min-h-16 list-none items-center gap-3.5 font-display text-[21px] font-bold tracking-tight">
                   <g.icon size={21} strokeWidth={1.9} className="text-ember" /><span className="flex-1">{g.title}</span>
                   <ChevronDown size={19} className="transition-transform group-open:rotate-180" />

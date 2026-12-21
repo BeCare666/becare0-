@@ -2,7 +2,7 @@ import type { Story, StoryKey } from './stories.fr';
 
 export const storiesEn: Record<StoryKey, Story> = {
   plateformes: {
-    meta: { title: 'Website, online shop and app development', text: 'Websites, online shops, platforms and mobile apps for small businesses in Cotonou, Libreville and remotely. Every project includes an automation.' },
+    meta: { title: 'Website, online shop and app development', text: 'Websites, online shops, platforms and mobile apps for businesses in every country. Every project includes an automation.' },
     title: 'A website that works, even when you are closed',
     text: 'A BeCare website takes the order, sends the invoice and tells the courier. You keep the decision.',
     cards: { title: 'What we build', items: [
@@ -20,7 +20,7 @@ export const storiesEn: Record<StoryKey, Story> = {
     ] },
     delivered: { title: 'Included in every project', items: ['At least one automation, running from day one.', 'An area where you change your own texts, images and prices.', 'A website that reads well on a phone and copes with slow connections.', 'Getting your team started.'] },
     more: { title: 'For which needs?', items: [
-      '**Website creation** for a business that wants to be found and contacted, in Cotonou, Libreville or elsewhere.',
+      '**Website creation** for a business that wants to be found and contacted, in its own city or abroad.',
       '**Online shop** for a store that already receives orders by message and spends its evenings copying them out.',
       '**Mobile app** when your teams or customers need a tool in their pocket: [see the dedicated page](/solutions/application-mobile).',
       '**Management software for small businesses** when spreadsheets are no longer enough: stock, orders, payments and reports together.',
@@ -28,7 +28,7 @@ export const storiesEn: Record<StoryKey, Story> = {
     audit: { title: 'Free audit of your online presence', text: 'Send us the address of your website or page. We tell you what works, what drives people away and where to start.', cta: 'Ask for my free audit' },
   },
   application: {
-    meta: { title: 'Mobile app for small businesses', text: 'A mobile app for your customers and teams, connected to your orders, payments and invoices. Benin, Gabon and remotely.' },
+    meta: { title: 'Mobile app for small businesses', text: 'A mobile app for your customers and teams, connected to your orders, payments and invoices. Everywhere, remotely.' },
     title: 'Your tool in the pocket of your customers and teams',
     text: 'An app only makes sense when it is connected to your work. Ours receives, notifies and records, with nothing to copy out.',
     problem: { title: 'When is it useful?', items: ['Your teams are in the field and call the office for every piece of information.', 'Your customers come back often: orders, bookings, tracking a file.', 'The connection is unstable and work has to go on anyway.'] },
@@ -68,7 +68,7 @@ export const storiesEn: Record<StoryKey, Story> = {
     delivered: { title: 'Your team leaves with', items: ['Examples built on your own documents.', 'One page of rules: what can be shared with an AI, and what never is.', 'A short guide for newcomers.'] },
   },
   commerce: {
-    meta: { title: 'Order and management software for retailers', text: 'Retailers and distributors: WhatsApp or online orders, invoices, stock, payment reminders and the Monday report, all connected. Cotonou, Libreville.' },
+    meta: { title: 'Order and management software for retailers', text: 'Retailers and distributors: WhatsApp or online orders, invoices, stock, payment reminders and the Monday report, all connected.' },
     title: 'From the order to the Monday report, with nothing to copy out',
     text: 'For retailers, wholesalers and distributors. Available by phone for your customers and teams.',
     problem: { title: 'Your day-to-day now', items: ['Orders arrive by WhatsApp, by phone and over the counter.', 'You find out about a shortage in front of the customer.', 'Invoices wait until the end of the day.', 'Nobody knows exactly who owes what.'] },
@@ -98,7 +98,7 @@ export const storiesEn: Record<StoryKey, Story> = {
     example: { title: 'What it can change', text: 'Fictional example: a school with 300 students and 3 instalments a year, or 900 payments.', items: [['By hand', '5 minutes per payment (receipt and register), or 75 hours a year.'], ['Automated', 'Only 45 payments out of 900 need a 5-minute check, or under 4 hours a year.'], ['Difference', 'About 71 hours given back to the office, in this example.']] },
   },
   cabinets: {
-    meta: { title: 'Practice management: meetings, quotes and invoices', text: 'Professional firms: online booking, quotes, invoices, reminders and a monthly report that follow on from each other. Cotonou, Libreville and remotely.' },
+    meta: { title: 'Practice management: meetings, quotes and invoices', text: 'Professional firms: online booking, quotes, invoices, reminders and a monthly report that follow on from each other.' },
     title: 'Your hours go to advice, not to paperwork',
     text: 'For professional firms and service companies. Available by phone for your clients and teams.',
     problem: { title: 'Your day-to-day now', items: ['Finding a meeting time takes five messages.', 'Every quote starts from the last one, mistakes included.', 'Invoices go out late, so payments come in late.', 'Chasing a client makes everyone uncomfortable.'] },
@@ -111,6 +111,24 @@ export const storiesEn: Record<StoryKey, Story> = {
     ] },
     delivered: { title: 'What you receive', items: ['Online booking, with reminders.', 'Your quote and invoice templates, filled in automatically.', 'Reminders you control.', 'The monthly report.', 'Team training and the before / after comparison.'] },
     example: { title: 'What it can change', text: 'Fictional example: a firm prepares 15 quotes and 15 invoices a month.', items: [['By hand', '20 minutes per document, or 10 hours a month.'], ['Automated', '4 minutes of review per document, or 2 hours a month.'], ['Difference', '8 hours given back to advice every month, in this example.']] },
+  },
+  facture: {
+    meta: { title: 'E-invoicing: get ready without changing everything', text: 'E-invoicing for businesses: what changes from one country to another, how to connect your sales to invoicing and automate what follows.' },
+    title: 'E-invoicing: be ready, whatever your country',
+    text: 'BeCare connects your orders, till or software to the required invoicing, then automates what follows: sending to the customer, reminders, reports.',
+    cards: { title: 'What changes from one country to another', items: [
+      ['The timetable', 'Each country sets its own dates and decides which companies are concerned first.'],
+      ['The format', 'What an invoice must show, and how it is sent, depends on the tax authority.'],
+      ['Your tools', 'What you already use may sometimes be enough. That is the first thing to check.'],
+    ] },
+    steps: { title: 'How we get you ready', items: [
+      ['We look at your sales', 'Counter, phone, WhatsApp, website: where each invoice comes from today.'],
+      ['We check the rules in your country', 'With the texts in force and your accountant.'],
+      ['We connect your tools', 'Orders, till or software, with no retyping.'],
+      ['We automate what follows', 'Sending to the customer, payment reminders, reports.'],
+    ] },
+    delivered: { title: 'What you keep', items: ['Your current tools, whenever possible.', 'Your accountant and your habits.', 'The decision, at every step.'] },
+    more: { title: 'Guides by country', items: ['[E-invoicing in Gabon](/facture-electronique-gabon)', '[Standardised invoices in Benin](/facture-normalisee-benin)', 'Is your country not on the list yet? [Write to us](/contact): we study its rules with you and your accountant before suggesting anything.'] },
   },
   factureGabon: {
     meta: { title: 'E-invoicing in Gabon (FEN): getting ready', text: 'Standardised electronic invoicing (FEN) in Gabon: what the 2026 finance law provides, who is concerned and how to connect your sales to invoicing.' },

@@ -5,7 +5,7 @@ export const en: Dict = {
   pages: pagesEn,
   meta: {
     title: 'BeCare · Web and mobile tools, task automation for small businesses',
-    description: 'Website creation, online shops, mobile apps and task automation for small businesses in Cotonou, Libreville and remotely. You keep the decision.',
+    description: 'Website creation, online shops, mobile apps and task automation for businesses in every country, remotely. You keep the decision.',
   },
   a11y: { skip: 'Skip to content', main: 'Main navigation', mobile: 'Mobile navigation', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', home: 'BeCare, home' },
   cta: {
@@ -14,11 +14,10 @@ export const en: Dict = {
     whatsapp: 'Message us on WhatsApp', invoice: 'Free e-invoicing check (15 min)', pricing: 'See prices',
   },
   nav: {
-    links: { work: 'Our work', pricing: 'Prices', resources: 'Resources' },
+    links: { home: 'Home', work: 'Our work', pricing: 'Prices', resources: 'Resources' },
     more: 'Also',
     offers: {
-      invoiceGabon: ['E-invoicing · Gabon', 'Get ready without changing everything'],
-      invoiceBenin: ['E-invoicing · Benin', 'Connect your tools to e-MECeF'],
+      invoice: ['E-invoicing', 'Get ready without changing everything'],
       commerce: ['Retail', 'From the order to the Monday report'],
       schools: ['Schools', 'Enrolment, fees, receipts'],
       firms: ['Professional firms', 'Meetings, quotes, invoices'],
@@ -60,20 +59,20 @@ export const en: Dict = {
       { tab: 'Invoice', steps: ['An invoice arrives by email', 'Amount and due date are read', 'The expense is filed in accounting', 'You approve the payment'] },
       { tab: 'Reminder', steps: ['A payment is overdue', 'A polite reminder goes to the client', 'No reply? A second one follows', 'You only call if needed'] },
       { tab: 'Report', steps: ['Friday, 5 pm', 'The week’s sales are gathered', 'The report is laid out', 'You read it, it’s ready'] },
-      { tab: 'Online order', steps: ['A customer orders on the website', 'They pay by Mobile Money', 'Their invoice is sent', 'The courier is told'] },
+      { tab: 'Online order', steps: ['A customer orders on the website', 'They pay by Mobile Money or card', 'Their invoice is sent', 'The courier is told'] },
     ],
   },
   invoice: {
-    title: 'Mandatory e-invoicing: be ready without changing your whole organisation.',
+    title: 'E-invoicing: be ready without changing your whole organisation.',
     text: 'BeCare connects your orders, till or software to the required invoicing, then automates what follows: sending to the customer, reminders, reports.',
-    gabon: 'Businesses in Gabon', benin: 'Businesses in Benin',
-    legal: 'Please check regulatory information with the tax authority (DGI) of your country.',
+    guide: 'Understand and get ready',
+    legal: 'Please check regulatory information with the tax authority of your country.',
   },
   build: {
     title: 'What we build',
     items: [
       ['A professional website that answers customers', 'They find the answer without waiting for opening hours.'],
-      ['An online shop with Mobile Money', 'The order is paid before you prepare it.'],
+      ['An online shop with built-in payment', 'Mobile Money or card: the order is paid before you prepare it.'],
       ['A custom platform or app', 'Your team works in one place, even on a phone.'],
       ['Automation of your existing tools', 'You keep your habits, with nothing to copy out.'],
     ],
@@ -161,6 +160,6 @@ export const en: Dict = {
     title: 'Before you start',
   },
   final: { title: 'Which task would you love to never do again?', text: 'Tell us about it. It is often the best place to start.' },
-  footer: { tagline: 'Web and mobile tools, automation of repetitive tasks. You keep the decision.', countries: 'Where we work', remote: 'And remotely, by video call and WhatsApp', gabon: 'Gabon', benin: 'Benin', rights: 'All rights reserved.', space: 'Client area', legal: 'Legal notice', privacy: 'Privacy' },
+  footer: { tagline: 'Web and mobile tools, automation of repetitive tasks. You keep the decision.', countries: 'International', where: 'We work with businesses in every country.', remote: 'By video call and WhatsApp, in French and in English.', rights: 'All rights reserved.', space: 'Client area', legal: 'Legal notice', privacy: 'Privacy' },
   notFound: { title: 'Page not found', text: 'The address may be incomplete, or the page may have moved.', back: 'Back to home' },
 };

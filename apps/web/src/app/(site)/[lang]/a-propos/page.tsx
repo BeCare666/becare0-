@@ -4,6 +4,7 @@ import { PageHead } from '@/components/site/page-parts';
 import { arrange, HOME_BLOCKS } from '@/lib/layout';
 import { getList, type Figure, type Member } from '@/lib/content';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 import { getSiteData } from '@/lib/site-data';
 
 export async function generateMetadata({ params }: LangProps) {
@@ -15,13 +16,13 @@ export default async function Page({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
   const a = d.pages.about;
   const site = await getSiteData(lang);
-  const photo = site.images.about;
+  const own = site.images.about;
   // Les chiffres suivent le réglage de l'accueil : masqués tant qu'ils n'y sont pas activés.
   const showFigures = arrange(HOME_BLOCKS, site.layouts.home).some((b) => b.key === 'figures' && b.on);
   const [team, figures] = await Promise.all([getList<Member>(lang, 'team'), getList<Figure>(lang, 'figures')]);
   return (
     <>
-      <PageHead title={a.title} text={a.text} />
+      <PageHead title={a.title} text={a.text} photo={photo('/a-propos')} />
       {showFigures && <KeyFigures items={figures} title={d.pages.figures} />}
       <section className="wrap grid gap-x-16 gap-y-6 pt-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:pt-24">
         <h2 className="title-section">{a.missionTitle}</h2>
@@ -33,7 +34,7 @@ export default async function Page({ params }: LangProps) {
           <div className="mt-9 max-w-3xl space-y-3 text-[17px] leading-relaxed"><h3 className="text-[22px] font-bold">{a.founder.name}</h3>{a.founder.role && <p>{a.founder.role}</p>}{a.founder.bio && <p>{a.founder.bio}</p>}</div>
         </section>
       )}
-      {photo && <div className="wrap pt-16 lg:pt-24"><div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[21/9]"><Image src={photo.url} alt={photo.alt} fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" /></div></div>}
+      {own && <div className="wrap pt-16 lg:pt-24"><div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[21/9]"><Image src={own.url} alt={own.alt} fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" /></div></div>}
       <section className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:py-24">
         <h2 className="title-section">{a.beliefsTitle}</h2>
         <dl className="border-b border-line">

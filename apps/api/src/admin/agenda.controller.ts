@@ -22,8 +22,8 @@ class SlotDto { @IsDateString() startsAt: string; @IsDateString() endsAt: string
 class CreateSlotsDto { @IsArray() @ArrayMinSize(1) @ArrayMaxSize(500) @ValidateNested({ each: true }) @Type(() => SlotDto) slots: SlotDto[] }
 
 const MAIL = {
-  fr: { when: 'Date ', zone: 'heure du Bénin', where: 'Lieu ou lien ', path: '/rendez-vous' },
-  en: { when: 'Date', zone: 'Benin time', where: 'Place or link', path: '/en/rendez-vous' },
+  fr: { when: 'Date ', zone: 'GMT+1', where: 'Lieu ou lien ', path: '/rendez-vous' },
+  en: { when: 'Date', zone: 'GMT+1', where: 'Place or link', path: '/en/rendez-vous' },
 };
 
 @Auth() @Audited('rendez-vous', 'appointment')

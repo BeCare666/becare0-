@@ -17,7 +17,7 @@ export interface Story {
   more?: { title: string; items: string[] };
   audit?: { title: string; text: string; cta: string };
 }
-export type StoryKey = 'plateformes' | 'application' | 'automatisation' | 'formation' | 'commerce' | 'ecoles' | 'cabinets' | 'factureGabon' | 'factureBenin' | 'gabon' | 'benin';
+export type StoryKey = 'plateformes' | 'application' | 'automatisation' | 'formation' | 'commerce' | 'ecoles' | 'cabinets' | 'facture' | 'factureGabon' | 'factureBenin' | 'gabon' | 'benin';
 
 /** Espaces insécables du français devant ? ! : ; » */
 export function typo<T>(node: T): T {
@@ -28,7 +28,7 @@ export function typo<T>(node: T): T {
 
 export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>({
   plateformes: {
-    meta: { title: 'Création de site web, boutique en ligne et application', text: 'Création de site web, boutique en ligne, plateforme et application mobile pour les PME à Cotonou, à Libreville et à distance. Une automatisation incluse.' },
+    meta: { title: 'Création de site web, boutique en ligne et application', text: 'Création de site web, boutique en ligne, plateforme et application mobile pour les entreprises de tous les pays. Une automatisation incluse.' },
     title: 'Un site qui travaille, même quand vous fermez',
     text: 'Un site BeCare reçoit la commande, envoie la facture et prévient le livreur. Vous gardez la décision.',
     cards: { title: 'Ce que nous construisons', items: [
@@ -46,7 +46,7 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     ] },
     delivered: { title: 'Inclus dans chaque projet', items: ['Au moins une automatisation, en service dès la livraison.', 'Un espace pour modifier vous-même vos textes, vos images et vos prix.', 'Un site lisible sur téléphone et pensé pour les connexions lentes.', 'La prise en main par votre équipe.'] },
     more: { title: 'Pour quels besoins ?', items: [
-      '**Création de site web** pour une entreprise qui veut être trouvée et contactée, à Cotonou, à Libreville ou ailleurs.',
+      '**Création de site web** pour une entreprise qui veut être trouvée et contactée, dans sa ville ou à l’étranger.',
       '**Boutique en ligne** pour un commerce qui reçoit déjà des commandes par message et passe ses soirées à les recopier.',
       '**Application mobile** quand vos équipes ou vos clients ont besoin d’un outil dans la poche : [voir la page dédiée](/solutions/application-mobile).',
       '**Logiciel de gestion pour PME** quand les tableaux ne suffisent plus : stocks, commandes, paiements et rapports réunis.',
@@ -54,7 +54,7 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     audit: { title: 'Audit gratuit de votre présence en ligne', text: 'Envoyez-nous l’adresse de votre site ou de votre page. Nous vous disons ce qui marche, ce qui fait fuir et par quoi commencer.', cta: 'Demander mon audit gratuit' },
   },
   application: {
-    meta: { title: 'Application mobile pour PME', text: 'Application mobile pour vos clients et vos équipes, reliée à vos commandes, vos paiements et vos factures. Bénin, Gabon et à distance.' },
+    meta: { title: 'Application mobile pour PME', text: 'Application mobile pour vos clients et vos équipes, reliée à vos commandes, vos paiements et vos factures. Partout, à distance.' },
     title: 'Votre outil dans la poche de vos clients et de vos équipes',
     text: 'Une application n’a d’intérêt que reliée à votre travail. La nôtre reçoit, prévient et enregistre, sans rien à recopier.',
     problem: { title: 'Quand est-ce utile ?', items: ['Vos équipes sont sur le terrain et rappellent le bureau pour chaque information.', 'Vos clients reviennent souvent : commande, réservation, suivi de dossier.', 'La connexion est instable et le travail doit continuer quand même.'] },
@@ -94,7 +94,7 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     delivered: { title: 'Votre équipe repart avec', items: ['Des exemples construits sur vos propres documents.', 'Une page de règles : ce que l’on peut partager avec une IA, et ce que l’on ne partage jamais.', 'Un guide court pour les nouveaux arrivants.'] },
   },
   commerce: {
-    meta: { title: 'Logiciel de gestion et commandes pour commerces', text: 'Commerces et distributeurs : commandes WhatsApp ou en ligne, factures, stock, relances d’impayés et rapport du lundi, reliés entre eux. Cotonou, Libreville.' },
+    meta: { title: 'Logiciel de gestion et commandes pour commerces', text: 'Commerces et distributeurs : commandes WhatsApp ou en ligne, factures, stock, relances d’impayés et rapport du lundi, reliés entre eux.' },
     title: 'De la commande au rapport du lundi, sans rien recopier',
     text: 'Pour les commerces, grossistes et distributeurs. Accessible sur téléphone pour vos clients et vos équipes.',
     problem: { title: 'Votre quotidien aujourd’hui', items: ['Les commandes arrivent par WhatsApp, par téléphone et au comptoir.', 'Une rupture se découvre devant le client.', 'Les factures attendent la fin de journée.', 'Personne ne sait exactement qui doit combien.'] },
@@ -124,7 +124,7 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     example: { title: 'Ce que cela peut changer', text: 'Exemple fictif : une école de 300 élèves, avec 3 versements par an, soit 900 paiements.', items: [['À la main', '5 minutes par paiement (reçu et registre), soit 75 heures par an.'], ['Automatisé', 'Seuls 45 paiements sur 900 demandent une vérification de 5 minutes, soit moins de 4 heures par an.'], ['Écart', 'Environ 71 heures rendues à l’administration, dans cet exemple.']] },
   },
   cabinets: {
-    meta: { title: 'Gestion de cabinet : rendez-vous, devis et factures', text: 'Cabinets et sociétés de services : rendez-vous en ligne, devis, factures, relances et rapport mensuel qui s’enchaînent. Cotonou, Libreville et à distance.' },
+    meta: { title: 'Gestion de cabinet : rendez-vous, devis et factures', text: 'Cabinets et sociétés de services : rendez-vous en ligne, devis, factures, relances et rapport mensuel qui s’enchaînent.' },
     title: 'Vos heures vont au conseil, pas aux papiers',
     text: 'Pour les cabinets et les sociétés de services. Accessible sur téléphone pour vos clients et vos équipes.',
     problem: { title: 'Votre quotidien aujourd’hui', items: ['Trouver un rendez-vous demande cinq messages.', 'Chaque devis repart du précédent, erreurs comprises.', 'Les factures partent en retard, donc les paiements aussi.', 'Relancer un client met tout le monde mal à l’aise.'] },
@@ -137,6 +137,24 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     ] },
     delivered: { title: 'Ce que vous recevez', items: ['La prise de rendez-vous en ligne, avec rappels.', 'Vos modèles de devis et de factures, remplis automatiquement.', 'Des relances que vous contrôlez.', 'Le rapport mensuel.', 'La formation de l’équipe et la comparaison avant / après.'] },
     example: { title: 'Ce que cela peut changer', text: 'Exemple fictif : un cabinet prépare 15 devis et 15 factures par mois.', items: [['À la main', '20 minutes par document, soit 10 heures par mois.'], ['Automatisé', '4 minutes de relecture par document, soit 2 heures par mois.'], ['Écart', '8 heures rendues au conseil chaque mois, dans cet exemple.']] },
+  },
+  facture: {
+    meta: { title: 'Facture électronique : se préparer sans tout changer', text: 'Facture électronique pour les entreprises : ce qui change d’un pays à l’autre, comment relier vos ventes à la facturation et automatiser la suite.' },
+    title: 'Facture électronique : soyez prêts, quel que soit votre pays',
+    text: 'BeCare relie vos commandes, votre caisse ou votre logiciel à la facturation exigée, puis automatise la suite : envoi au client, relances, rapports.',
+    cards: { title: 'Ce qui change d’un pays à l’autre', items: [
+      ['Le calendrier', 'Chaque pays décide de ses dates et des entreprises concernées en premier.'],
+      ['Le format', 'Les mentions et la façon de transmettre une facture dépendent de l’administration fiscale.'],
+      ['Vos outils', 'Ce que vous utilisez déjà peut parfois suffire. C’est la première chose à vérifier.'],
+    ] },
+    steps: { title: 'Comment nous vous préparons', items: [
+      ['Nous regardons vos ventes', 'Comptoir, téléphone, WhatsApp, site : d’où part chaque facture aujourd’hui.'],
+      ['Nous vérifions les règles de votre pays', 'Avec les textes en vigueur et votre comptable.'],
+      ['Nous relions vos outils', 'Commandes, caisse ou logiciel, sans ressaisie.'],
+      ['Nous automatisons la suite', 'Envoi au client, relances d’impayés, rapports.'],
+    ] },
+    delivered: { title: 'Ce que vous gardez', items: ['Vos outils actuels, chaque fois que c’est possible.', 'Votre comptable et vos habitudes.', 'La décision, à chaque étape.'] },
+    more: { title: 'Guides par pays', items: ['[Facture électronique au Gabon](/facture-electronique-gabon)', '[Facture normalisée au Bénin](/facture-normalisee-benin)', 'Votre pays n’est pas encore dans la liste ? [Écrivez-nous](/contact) : nous étudions ses règles avec vous et votre comptable avant de proposer quoi que ce soit.'] },
   },
   factureGabon: {
     meta: { title: 'Facture électronique au Gabon (FEN) : se préparer', text: 'Facture électronique normalisée (FEN) au Gabon : ce que prévoit la loi de finances 2026, qui est concerné et comment relier vos ventes à la facturation.' },

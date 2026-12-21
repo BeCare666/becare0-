@@ -1,5 +1,6 @@
 import { PageHead } from '@/components/site/page-parts';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
@@ -11,7 +12,7 @@ export default async function Page({ params }: LangProps) {
   const m = d.pages.method;
   return (
     <>
-      <PageHead title={m.title} text={m.text} />
+      <PageHead title={m.title} text={m.text} photo={photo('/methode')} />
       <ol className="wrap py-16 lg:py-24">
         {m.steps.map(([title, text, you, result], i) => {
           const last = i === m.steps.length - 1;

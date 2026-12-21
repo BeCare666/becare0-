@@ -1,6 +1,7 @@
-import { Empty, PageHead, RowList } from '@/components/site/page-parts';
+import { Empty, PageHead, PhotoList } from '@/components/site/page-parts';
 import { getList } from '@/lib/content';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
@@ -12,9 +13,9 @@ export default async function Page({ params }: LangProps) {
   const items = await getList(lang, 'sectors');
   return (
     <>
-      <PageHead title={d.pages.sectors.title} text={d.pages.sectors.text} />
+      <PageHead title={d.pages.sectors.title} text={d.pages.sectors.text} photo={photo('/secteurs')} />
       <section className="wrap py-16 lg:py-24">
-        {items?.length ? <RowList items={items} base="/secteurs" lang={lang} more={d.offers.more} /> : <Empty>{d.pages.unavailable}</Empty>}
+        {items?.length ? <PhotoList items={items} base="/secteurs" lang={lang} /> : <Empty>{d.pages.unavailable}</Empty>}
       </section>
     </>
   );

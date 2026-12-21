@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { API_URL } from '@/lib/api';
 import { fcfa, fill } from '@/lib/money';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 
 interface Offer { price: number | null; deduction: number; online: boolean }
 /** null : API injoignable. */
@@ -27,7 +28,7 @@ export default async function Page({ params }: LangProps) {
   const offer = await getOffer();
   return (
     <>
-      <PageHead title={t.title} text={t.text} />
+      <PageHead title={t.title} text={t.text} photo={photo('/diagnostic-approfondi')} />
       <div className="wrap min-h-[34rem] py-14 lg:py-20">
         {!offer ? <Empty>{d.pages.unavailable}</Empty> : !offer.price ? (
           <div><Empty>{t.unavailable}</Empty><ButtonLink href={L('/diagnostic')} className="mt-8">{t.free}</ButtonLink></div>

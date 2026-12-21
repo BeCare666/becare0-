@@ -43,7 +43,7 @@ function organization(site: Awaited<ReturnType<typeof getSiteData>>, lang: strin
     ...(s['contact.email'] ? { email: s['contact.email'] } : {}),
     ...(s['contact.phone'] ? { telephone: s['contact.phone'] } : {}),
     ...(c.place ? { address: c.place } : {}),
-    areaServed: ['Bénin', 'Gabon'].map((name) => ({ '@type': 'Country', name })),
+    areaServed: 'Worldwide',
     ...(c.socials.length ? { sameAs: c.socials.map((x) => x.href) } : {}),
   };
   // « < » échappé : aucun texte de l'admin ne peut fermer la balise script.

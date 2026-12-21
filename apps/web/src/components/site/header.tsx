@@ -74,7 +74,7 @@ export function SiteHeader() {
             {menu.map((g) => {
               const look = 'inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-fog xl:px-4';
               const underline = 'underline decoration-flame decoration-2 underline-offset-8';
-              if (!isGroup(g)) return <Link key={g.key} href={href(g.href)} aria-current={path === g.href ? 'page' : undefined} onPointerEnter={(e) => hover(e, null)} className={cn(look, path.startsWith(g.href) && underline)}>{g.title}</Link>;
+              if (!isGroup(g)) return <Link key={g.key} href={href(g.href)} aria-current={path === g.href ? 'page' : undefined} onPointerEnter={(e) => hover(e, null)} className={cn(look, (g.href === '/' ? path === '/' : path.startsWith(g.href)) && underline)}>{g.title}</Link>;
               const active = [...g.items, ...g.more].some((i) => path.startsWith(i.href));
               return (
                 <button key={g.key} type="button" data-trigger={g.key} aria-expanded={open === g.key} aria-controls="mega"

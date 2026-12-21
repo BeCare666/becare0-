@@ -5,7 +5,7 @@ export const pagesEn: PagesDict = {
   stories: storiesEn,
   story: {
     before: 'Before', after: 'After', example: 'Example', prices: 'The price', pricesText: 'Starting prices. The quote is set after a first conversation.', status: 'Status',
-    invoiceStatus: '[TO CONFIRM: approval status / approved partner]', legal: 'Please check regulatory information with the tax authority (DGI) of your country.', trainingPrice: 'From [TO COMPLETE: price of the training day]',
+    invoiceStatus: '[TO CONFIRM: approval status / approved partner]', legal: 'Please check regulatory information with the tax authority of your country.', trainingPrice: 'From [TO COMPLETE: price of the training day]',
   },
   pricing: {
     title: 'Clear prices, before we start', text: 'Every price is a starting point. You receive a detailed quote and you keep the decision.',
@@ -48,7 +48,7 @@ export const pagesEn: PagesDict = {
     metaTitle: 'About: who is behind BeCare', founderTitle: 'The founder', founder: { name: '[TO COMPLETE: founder’s name]', role: '[TO COMPLETE: role]', bio: '[TO COMPLETE: background, in a few sentences]', photo: '[TO COMPLETE: photo]' },
     missionTitle: 'Our mission', mission: 'To give managers and their teams back the time taken by repetitive tasks, with simple tools that people really use.',
     whereTitle: 'Where and how we work',
-    where: [['Countries', 'Benin and Gabon, and other countries remotely.'], ['Remotely', 'Meetings by video call and quick exchanges on WhatsApp.'], ['Our hours', 'We work on Benin and Gabon time: GMT+1.']],
+    where: [['Everywhere', 'We work with businesses in every country, in French and in English.'], ['Remotely', 'Meetings by video call and quick exchanges on WhatsApp.'], ['Our hours', 'We work on GMT+1. When you book, the time in your country is shown too.']],
     beliefsTitle: 'What guides our work',
     beliefs: [
       ['The need before the tool', 'We do not sell software. We look for what saves you time, even if the answer is to buy nothing.'],
@@ -65,7 +65,7 @@ export const pagesEn: PagesDict = {
     title: 'Our work', text: 'The problem, what we put in place and the result. Nothing else.', metaTitle: 'Our work: websites, platforms and automations', empty: 'No project has been published yet.', visit: 'See the project', client: 'Client', all: 'See our work',
     parts: ['Problem', 'What we put in place', 'Measured result', 'Testimonial'],
     own: {
-      name: 'The BeCare platform', sector: 'Business services', country: 'Benin', result: '[TO COMPLETE: measured result]',
+      name: 'The BeCare platform', sector: 'Business services', country: 'International', result: '[TO COMPLETE: measured result]',
       excerpt: 'Assessment, meetings, quotes, payment and project tracking in one place.',
       study: ['Requests, meetings, quotes and payments had to follow on from each other, with nothing copied from one tool to another.', 'A complete platform, in French and English: online assessment, booking, quotes accepted and paid online, receipts, a client area and a dashboard.', '[TO COMPLETE: measured result, before / after]', '[TO COMPLETE: testimonial, name and role]'],
     },
@@ -99,7 +99,7 @@ export const pagesEn: PagesDict = {
   },
   booking: {
     title: 'Let’s take the time to talk', meta: 'Book a meeting', text: 'A first conversation to understand what slows you down and see whether we can help.',
-    loading: 'Looking for available times…', when: 'When?', zoneNote: 'Times are shown in Benin time.', zone: 'Benin time', local: 'Your local time:', day: 'Choose a day', time: 'Choose a time', moreDays: 'See more dates',
+    loading: 'Looking for available times…', when: 'When?', zoneNote: 'Times are in GMT+1. Your local time appears as soon as you choose a slot.', zone: 'GMT+1', local: 'Your local time:', day: 'Choose a day', time: 'Choose a time', moreDays: 'See more dates',
     noSlots: 'No times are open for booking at the moment. Tell us when you are available and we will suggest a date.',
     you: 'You', message: 'What you would like to talk about', messageHint: 'A few words are enough to prepare.', availability: 'Your availability', availabilityHint: 'For example: Tuesday mornings or Thursdays after 3 pm. Add what you would like to talk about.',
     submit: 'Request this meeting', pick: 'Choose a day, then a time.', taken: 'This time has just been taken. Please choose another one, your details are still here.',

@@ -1,5 +1,5 @@
 import {
-  BadgeCheck, BookOpen, Bot, Briefcase, CircleHelp, ClipboardCheck, Compass, Globe, GraduationCap, Handshake, HeartPulse, Layers, Mail, Presentation, ReceiptText, Route, ShoppingBag, Smartphone, Tag, Users, type LucideIcon,
+  BadgeCheck, BookOpen, Briefcase, CircleHelp, ClipboardCheck, Compass, Globe, GraduationCap, Handshake, HeartPulse, House, Layers, Mail, Presentation, ReceiptText, Route, ShoppingBag, Smartphone, Tag, Users, Workflow, type LucideIcon,
 } from 'lucide-react';
 import type { ClientDict, Dict } from '@/i18n';
 import { arrange, COMPANY_LINKS } from './layout';
@@ -11,15 +11,15 @@ export interface NavLink { key: string; title: string; icon: LucideIcon; href: s
 
 /** Icônes proposées dans l'admin pour une solution ou un secteur. */
 export const CONTENT_ICONS: Record<string, [LucideIcon, string]> = {
-  auto: [Bot, 'Robot'], digital: [Layers, 'Couches'], online: [Globe, 'Globe'], training: [GraduationCap, 'Formation'], audit: [ClipboardCheck, 'Liste de contrôle'],
+  auto: [Workflow, 'Enchaînement'], digital: [Layers, 'Couches'], online: [Globe, 'Globe'], training: [GraduationCap, 'Formation'], audit: [ClipboardCheck, 'Liste de contrôle'],
   retail: [ShoppingBag, 'Commerce'], services: [Briefcase, 'Mallette'], education: [BookOpen, 'Livre'], health: [HeartPulse, 'Santé'], ngo: [Handshake, 'Poignée de main'],
 };
 export const contentIcon = (key: string): LucideIcon => CONTENT_ICONS[key]?.[0] ?? Layers;
 
 const OFFERS: [keyof ClientDict['nav']['offers'], string, LucideIcon][] = [
-  ['invoiceGabon', '/facture-electronique-gabon', ReceiptText], ['invoiceBenin', '/facture-normalisee-benin', ReceiptText],
+  ['invoice', '/facture-electronique', ReceiptText],
   ['commerce', '/solutions/commerce', ShoppingBag], ['schools', '/solutions/ecoles', GraduationCap], ['firms', '/solutions/cabinets', Briefcase],
-  ['automation', '/solutions/automatisation-ia', Bot], ['platforms', '/solutions/plateformes', Globe], ['training', '/solutions/formation-suivi', Presentation],
+  ['automation', '/solutions/automatisation-ia', Workflow], ['platforms', '/solutions/plateformes', Globe], ['training', '/solutions/formation-suivi', Presentation],
 ];
 /** Contenus de l'admin déjà présentés par une page ci-dessus : absents de la liste « Aussi ». */
 const COVERED = ['automatisation-ia', 'presence-en-ligne', 'formation-suivi', 'commerce', 'services', 'education'];
@@ -50,11 +50,12 @@ export function navGroups(d: ClientDict, { has, menu, layouts }: Pick<SiteData, 
   ];
 }
 
-/** Menu principal, dans l'ordre : Solutions, Réalisations, Tarifs, Ressources, BeCare. */
+/** Menu principal, dans l'ordre : Accueil, Solutions, Réalisations, Tarifs, Ressources, BeCare. */
 export function navMenu(d: ClientDict, site: Pick<SiteData, 'has' | 'menu' | 'layouts'>): (NavGroup | NavLink)[] {
   const [solutions, company] = navGroups(d, site);
   const t = d.nav.links;
   return [
+    { key: 'home', title: t.home, icon: House, href: '/' },
     solutions,
     { key: 'work', title: t.work, icon: BadgeCheck, href: '/realisations' },
     { key: 'pricing', title: t.pricing, icon: Tag, href: '/tarifs' },
@@ -65,4 +66,4 @@ export function navMenu(d: ClientDict, site: Pick<SiteData, 'has' | 'menu' | 'la
 export const isGroup = (g: NavGroup | NavLink): g is NavGroup => 'items' in g;
 
 /** Sujets proposés dans les formulaires : les deux offres gratuites d'abord, puis les offres. */
-export const subjects = (d: Dict): string[] => [d.pages.topics.invoice, d.pages.topics.audit, ...OFFERS.slice(2).map(([key]) => d.nav.offers[key][0]), d.pages.form.other];
+export const subjects = (d: Dict): string[] => [d.pages.topics.invoice, d.pages.topics.audit, ...OFFERS.slice(1).map(([key]) => d.nav.offers[key][0]), d.pages.form.other];

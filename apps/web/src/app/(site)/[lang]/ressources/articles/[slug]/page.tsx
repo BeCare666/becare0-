@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import { Markdown } from '@/components/site/markdown';
 import { CardGrid, ContactAside, PageHead } from '@/components/site/page-parts';
 import { getItem, getList } from '@/lib/content';
 import { pageContext, pageMeta, type SlugProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 
 export const generateStaticParams = () => [];
 
@@ -21,10 +21,9 @@ export default async function Page({ params }: SlugProps) {
   const date = a.publishedAt && new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'Africa/Porto-Novo' }).format(new Date(a.publishedAt));
   return (
     <>
-      <PageHead title={a.title} text={a.excerpt} back={{ href: L('/ressources'), label: d.pages.resources.title }} meta={date ? `${d.pages.resources.published} ${date}` : undefined} />
+      <PageHead title={a.title} text={a.excerpt} back={{ href: L('/ressources'), label: d.pages.resources.title }} meta={date ? `${d.pages.resources.published} ${date}` : undefined} photo={photo(`/ressources/articles/${slug}`, a.coverUrl)} />
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20 lg:py-24">
         <article className="max-w-[42rem]">
-          {a.coverUrl && <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl"><Image src={a.coverUrl} alt="" fill priority sizes="(min-width: 1024px) 672px, 100vw" className="object-cover" /></div>}
           <Markdown text={a.body} lang={lang} />
         </article>
         <div className="self-start lg:sticky lg:top-28"><ContactAside d={d} lang={lang} /></div>

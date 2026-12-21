@@ -5,7 +5,7 @@ export const pagesFr = {
   stories: storiesFr,
   story: {
     before: 'Avant', after: 'Après', example: 'Exemple', prices: 'Le prix', pricesText: 'Prix de départ. Le devis est fixé après un premier échange.', status: 'Statut',
-    invoiceStatus: '[À CONFIRMER : statut d’agrément / partenaire homologué]', legal: 'Informations réglementaires à vérifier auprès de la DGI de votre pays.', trainingPrice: 'À partir de [À COMPLÉTER : prix de la journée de formation]',
+    invoiceStatus: '[À CONFIRMER : statut d’agrément / partenaire homologué]', legal: 'Informations réglementaires à vérifier auprès de l’administration fiscale de votre pays.', trainingPrice: 'À partir de [À COMPLÉTER : prix de la journée de formation]',
   },
   pricing: {
     title: 'Des prix clairs, avant de commencer', text: 'Chaque prix est un point de départ. Vous recevez un devis détaillé et vous gardez la décision.',
@@ -48,7 +48,7 @@ export const pagesFr = {
     metaTitle: 'À propos : qui est derrière BeCare', founderTitle: 'Le fondateur', founder: { name: '[À COMPLÉTER : nom du fondateur]', role: '[À COMPLÉTER : fonction]', bio: '[À COMPLÉTER : parcours, en quelques phrases]', photo: '[À COMPLÉTER : photo]' },
     missionTitle: 'Notre mission', mission: 'Rendre aux dirigeants et à leurs équipes le temps que prennent les tâches répétitives, avec des outils simples que chacun utilise vraiment.',
     whereTitle: 'Où et comment nous travaillons',
-    where: [['Pays d’intervention', 'Le Bénin et le Gabon, et d’autres pays à distance.'], ['À distance', 'Des rendez-vous en visio et des échanges rapides sur WhatsApp.'], ['Nos heures', 'Nous travaillons à l’heure du Bénin et du Gabon : GMT+1.']],
+    where: [['Partout', 'Nous travaillons avec des entreprises de tous les pays, en français et en anglais.'], ['À distance', 'Des rendez-vous en visio et des échanges rapides sur WhatsApp.'], ['Nos heures', 'Nous travaillons en GMT+1. Lors d’une réservation, l’heure de votre pays s’affiche aussi.']],
     beliefsTitle: 'Ce qui guide notre travail',
     beliefs: [
       ['Le besoin avant l’outil', 'Nous ne vendons pas un logiciel. Nous cherchons ce qui vous fait gagner du temps, même si la réponse est de ne rien acheter.'],
@@ -65,7 +65,7 @@ export const pagesFr = {
     title: 'Nos réalisations', text: 'Le problème, ce que nous avons mis en place et le résultat. Rien d’autre.', metaTitle: 'Réalisations : sites, plateformes et automatisations', empty: 'Aucune réalisation n’est encore publiée.', visit: 'Voir le projet', client: 'Client', all: 'Voir les réalisations',
     parts: ['Problème', 'Ce que nous avons mis en place', 'Résultat chiffré', 'Témoignage'],
     own: {
-      name: 'La plateforme BeCare', sector: 'Services aux entreprises', country: 'Bénin', result: '[À COMPLÉTER : résultat chiffré]',
+      name: 'La plateforme BeCare', sector: 'Services aux entreprises', country: 'International', result: '[À COMPLÉTER : résultat chiffré]',
       excerpt: 'Diagnostic, rendez-vous, devis, paiement et suivi de projet au même endroit.',
       study: ['Les demandes, les rendez-vous, les devis et les paiements devaient se suivre sans rien recopier d’un outil à l’autre.', 'Une plateforme complète, en français et en anglais : diagnostic en ligne, prise de rendez-vous, devis accepté et réglé en ligne, reçus, espace client et tableau de pilotage.', '[À COMPLÉTER : résultat chiffré, avant / après]', '[À COMPLÉTER : témoignage, nom et fonction]'],
     },
@@ -99,7 +99,7 @@ export const pagesFr = {
   },
   booking: {
     title: 'Prenons le temps d’en parler', meta: 'Prendre rendez-vous', text: 'Un premier échange pour comprendre ce qui vous ralentit et voir si nous pouvons vous aider.',
-    loading: 'Recherche des créneaux libres…', when: 'Quand ?', zoneNote: 'Les heures affichées sont celles du Bénin.', zone: 'heure du Bénin', local: 'Chez vous, il sera', day: 'Choisir un jour', time: 'Choisir une heure', moreDays: 'Voir plus de dates',
+    loading: 'Recherche des créneaux libres…', when: 'Quand ?', zoneNote: 'Les heures sont en GMT+1. Votre heure locale s’affiche dès que vous choisissez un créneau.', zone: 'GMT+1', local: 'Chez vous, il sera', day: 'Choisir un jour', time: 'Choisir une heure', moreDays: 'Voir plus de dates',
     noSlots: 'Aucun créneau n’est ouvert à la réservation pour le moment. Indiquez vos disponibilités : nous vous proposerons une date.',
     you: 'Vous', message: 'Ce dont vous aimeriez parler', messageHint: 'Quelques mots suffisent pour préparer l’échange.', availability: 'Vos disponibilités', availabilityHint: 'Par exemple : le mardi matin ou le jeudi après 15 h. Ajoutez ce dont vous aimeriez parler.',
     submit: 'Demander ce rendez-vous', pick: 'Choisissez un jour, puis une heure.', taken: 'Ce créneau vient d’être pris. Choisissez-en un autre, vos informations sont conservées.',

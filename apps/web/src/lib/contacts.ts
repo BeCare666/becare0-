@@ -2,7 +2,7 @@ import type { SiteData } from './site-data';
 
 /** Coordonnées publiques par défaut. Une valeur saisie dans Admin › Réseaux et contacts passe avant. */
 export const CONTACT_DEFAULTS: Record<string, string> = {
-  'contact.whatsapp': '+229 01 91 74 68 14', 'contact.phone': '+229 01 91 74 68 14', 'contact.email': 'contact@becare.online', 'contact.email2': 'info@becare.online',
+  'contact.whatsapp': '+229 01 91 74 68 14', 'contact.phone': '+229 01 91 74 68 14', 'contact.email': 'contact@becare.tech', 'contact.email2': 'info@becare.tech',
 };
 
 const SOCIALS = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok', x: 'X' };

@@ -5,6 +5,7 @@ import type { Dict } from '@/i18n';
 import { lp, type Lang } from '@/i18n/config';
 import type { StoryKey } from '@/i18n/stories.fr';
 import { pageMeta } from '@/lib/page';
+import { photo } from '@/lib/photos';
 import { euros, fcfa } from '@/lib/price';
 import { Blocks } from './markdown';
 import { PageHead } from './page-parts';
@@ -128,6 +129,7 @@ export const STORIES = {
   commerce: { path: '/solutions/commerce', prices: ['sprint', 'pack', 'shop'] },
   ecoles: { path: '/solutions/ecoles', prices: ['sprint', 'pack', 'shop'] },
   cabinets: { path: '/solutions/cabinets', prices: ['sprint', 'pack', 'site'] },
+  facture: { path: '/facture-electronique', prices: [], invoice: true },
   factureGabon: { path: '/facture-electronique-gabon', prices: [], invoice: true },
   factureBenin: { path: '/facture-normalisee-benin', prices: [], invoice: true },
   gabon: { path: '/gabon', prices: ['sprint', 'site', 'shop', 'pack'], only: 'xof' },
@@ -138,12 +140,12 @@ export type StoryPageKey = keyof typeof STORIES;
 export const storyMeta = (lang: Lang, d: Dict, key: StoryPageKey) => pageMeta(lang, STORIES[key].path, d.pages.stories[key].meta.title, d.pages.stories[key].meta.text);
 
 export function StoryPage({ lang, d, id }: { lang: Lang; d: Dict; id: StoryPageKey }) {
-  const s = d.pages.stories[id];
+  const s: Story = d.pages.stories[id];
   const page: { path: string; prices: PriceKey[]; invoice?: boolean; only?: 'xof' } = STORIES[id];
   const t = d.pages.story;
   return (
     <>
-      <PageHead title={s.title} text={s.text} back={page.path.startsWith('/solutions/') ? { href: lp(lang, '/solutions'), label: d.nav.groups.solutions.title } : undefined}>
+      <PageHead title={s.title} text={s.text} back={page.path.startsWith('/solutions/') ? { href: lp(lang, '/solutions'), label: d.nav.groups.solutions.title } : undefined} photo={photo(page.path)}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           {page.invoice
             ? <ButtonLink href={lp(lang, '/rendez-vous?sujet=facture')}>{d.cta.invoice} <ArrowRight size={17} className="shrink-0" /></ButtonLink>

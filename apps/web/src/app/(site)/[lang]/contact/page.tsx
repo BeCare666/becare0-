@@ -3,6 +3,7 @@ import { PageHead } from '@/components/site/page-parts';
 import { contacts } from '@/lib/contacts';
 import { subjects } from '@/lib/nav';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 import { getSiteData } from '@/lib/site-data';
 
 export async function generateMetadata({ params }: LangProps) {
@@ -17,7 +18,7 @@ export default async function Page({ params }: LangProps) {
   const c = contacts(site);
   return (
     <>
-      <PageHead title={t.title} text={t.text} />
+      <PageHead title={t.title} text={t.text} photo={photo('/contact')} />
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20 lg:py-24">
         <div className="max-w-2xl"><ContactForm t={t} f={d.pages.form} subjects={subjects(d)} topics={d.pages.topics} /></div>
         {(c.direct.length > 0 || c.place) && (

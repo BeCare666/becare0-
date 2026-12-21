@@ -3,6 +3,7 @@ import { PageHead } from '@/components/site/page-parts';
 import { Pricing } from '@/components/site/pricing';
 import { ButtonLink } from '@/components/ui/button';
 import { pageContext, pageMeta, type LangProps } from '@/lib/page';
+import { photo } from '@/lib/photos';
 
 export async function generateMetadata({ params }: LangProps) {
   const { lang, d } = await pageContext(params);
@@ -14,7 +15,7 @@ export default async function Page({ params }: LangProps) {
   const t = d.pages.pricing;
   return (
     <>
-      <PageHead title={t.title} text={t.text} />
+      <PageHead title={t.title} text={t.text} photo={photo('/tarifs')} />
       <Pricing t={t} />
       <section className="wrap grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:py-24">
         <h2 className="title-section">{t.termsTitle}</h2>

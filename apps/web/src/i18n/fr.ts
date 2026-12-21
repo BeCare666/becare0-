@@ -5,7 +5,7 @@ export const fr = {
   pages: pagesFr,
   meta: {
     title: 'BeCare · Outils web et mobiles, automatisation des tâches pour PME',
-    description: 'Création de site web, boutique en ligne, application mobile et automatisation des tâches pour les PME à Cotonou, à Libreville et à distance. Vous gardez la décision.',
+    description: 'Création de site web, boutique en ligne, application mobile et automatisation des tâches pour les entreprises de tous les pays, à distance. Vous gardez la décision.',
   },
   a11y: { skip: 'Aller au contenu', main: 'Navigation principale', mobile: 'Navigation mobile', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', language: 'Langue', home: 'BeCare, accueil' },
   cta: {
@@ -14,11 +14,10 @@ export const fr = {
     whatsapp: 'Écrire sur WhatsApp', invoice: 'Diagnostic facture électronique gratuit (15 min)', pricing: 'Voir les tarifs',
   },
   nav: {
-    links: { work: 'Réalisations', pricing: 'Tarifs', resources: 'Ressources' },
+    links: { home: 'Accueil', work: 'Réalisations', pricing: 'Tarifs', resources: 'Ressources' },
     more: 'Aussi',
     offers: {
-      invoiceGabon: ['Facture électronique · Gabon', 'Se préparer sans tout changer'],
-      invoiceBenin: ['Facture électronique · Bénin', 'Relier vos outils à e-MECeF'],
+      invoice: ['Facture électronique', 'Se préparer sans tout changer'],
       commerce: ['Commerce', 'De la commande au rapport du lundi'],
       schools: ['Écoles', 'Inscriptions, scolarité, reçus'],
       firms: ['Cabinets', 'Rendez-vous, devis, factures'],
@@ -60,20 +59,20 @@ export const fr = {
       { tab: 'Facture', steps: ['Une facture arrive par email', 'Le montant et l’échéance sont lus', 'La dépense est classée en comptabilité', 'Vous validez le paiement'] },
       { tab: 'Relance', steps: ['Un paiement dépasse son échéance', 'Un rappel poli part au client', 'Sans réponse, un second rappel suit', 'Vous appelez seulement si besoin'] },
       { tab: 'Rapport', steps: ['Vendredi, 17 h', 'Les ventes de la semaine sont réunies', 'Le rapport est mis en page', 'Vous le lisez, il est prêt'] },
-      { tab: 'Commande en ligne', steps: ['Un client commande sur le site', 'Il paie par Mobile Money', 'La facture lui est envoyée', 'Le livreur est prévenu'] },
+      { tab: 'Commande en ligne', steps: ['Un client commande sur le site', 'Il paie par Mobile Money ou par carte', 'La facture lui est envoyée', 'Le livreur est prévenu'] },
     ],
   },
   invoice: {
-    title: 'Facture électronique obligatoire\u00a0: soyez prêts sans changer toute votre organisation.',
+    title: 'Facture électronique : soyez prêts sans changer toute votre organisation.',
     text: 'BeCare relie vos commandes, votre caisse ou votre logiciel à la facturation exigée, puis automatise la suite\u00a0: envoi au client, relances, rapports.',
-    gabon: 'Entreprises au Gabon', benin: 'Entreprises au Bénin',
-    legal: 'Informations réglementaires à vérifier auprès de la DGI de votre pays.',
+    guide: 'Comprendre et se préparer',
+    legal: 'Informations réglementaires à vérifier auprès de l’administration fiscale de votre pays.',
   },
   build: {
     title: 'Ce que nous construisons',
     items: [
       ['Un site professionnel qui répond aux clients', 'Ils trouvent la réponse sans attendre l’ouverture.'],
-      ['Une boutique en ligne avec Mobile Money', 'La commande est payée avant que vous la prépariez.'],
+      ['Une boutique en ligne avec paiement intégré', 'Mobile Money ou carte : la commande est payée avant que vous la prépariez.'],
       ['Une plateforme ou une application sur mesure', 'Votre équipe travaille au même endroit, même sur téléphone.'],
       ['L’automatisation de vos outils existants', 'Vous gardez vos habitudes, sans rien recopier.'],
     ],
@@ -161,7 +160,7 @@ export const fr = {
     title: 'Avant de se lancer',
   },
   final: { title: 'Quelle tâche aimeriez-\u2060vous ne plus jamais faire\u00a0?', text: 'Racontez-la-nous. C’est souvent le meilleur point de départ.' },
-  footer: { tagline: 'Outils web et mobiles, automatisation des tâches répétitives. Vous gardez la décision.', countries: 'Pays d’intervention', remote: 'Et à distance, en visio et sur WhatsApp', gabon: 'Gabon', benin: 'Bénin', rights: 'Tous droits réservés.', space: 'Espace client', legal: 'Mentions légales', privacy: 'Confidentialité' },
+  footer: { tagline: 'Outils web et mobiles, automatisation des tâches répétitives. Vous gardez la décision.', countries: 'International', where: 'Nous travaillons avec des entreprises de tous les pays.', remote: 'En visio et sur WhatsApp, en français et en anglais.', rights: 'Tous droits réservés.', space: 'Espace client', legal: 'Mentions légales', privacy: 'Confidentialité' },
   notFound: { title: 'Page introuvable', text: 'L’adresse est peut-être incomplète, ou la page a changé de place.', back: 'Retour à l’accueil' },
 };
 

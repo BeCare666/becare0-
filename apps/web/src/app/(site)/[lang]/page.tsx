@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Briefcase, CalendarCheck, Cog, GraduationCap, MessagesSquare, PackageCheck, ReceiptText, Send, ShoppingBag } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,6 +9,7 @@ import { Flow } from '@/components/home/flow';
 import { Platform } from '@/components/home/platform';
 import { KeyFigures } from '@/components/site/key-figures';
 import { FaqList } from '@/components/site/faq-list';
+import { PhotoGrid } from '@/components/site/page-parts';
 import { WorkGrid } from '@/components/site/work';
 import { ButtonLink } from '@/components/ui/button';
 import { getDict } from '@/i18n';
@@ -27,12 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Problème n° i → offre qui y répond (même ordre que problems.items dans le dictionnaire). */
 const PROBLEM_LINKS = ['automatisation-ia', 'digitalisation', 'automatisation-ia', 'formation-suivi', 'automatisation-ia', 'diagnostic-digital'] as const;
 
-/** Même ordre que automation.items dans le dictionnaire. */
-const TEAM_ICONS = [Send, MessagesSquare, ReceiptText, PackageCheck, CalendarCheck, BarChart3];
 /** Photos d'illustration libres de droits : voir PHOTOS.md. */
 const BUILD: [href: string, photo: string][] = [['/solutions/plateformes', 'code'], ['/solutions/plateformes', 'telephone'], ['/solutions/plateformes', 'tableau-de-bord'], ['/solutions/automatisation-ia', 'clavier']];
 /** Même ordre que trades.items dans le dictionnaire. */
-const TRADES = [['/solutions/commerce', ShoppingBag], ['/solutions/ecoles', GraduationCap], ['/solutions/cabinets', Briefcase]] as const;
+const TRADES = ['/solutions/commerce', '/solutions/ecoles', '/solutions/cabinets'];
 const PHOTOS: Record<string, string> = { 'automatisation-ia': 'serveurs', digitalisation: 'tableau-de-bord', 'presence-en-ligne': 'code', 'formation-suivi': 'clavier', 'diagnostic-digital': 'dirigeant' };
 
 export default async function HomePage({ params }: Props) {
@@ -57,7 +56,7 @@ export default async function HomePage({ params }: Props) {
         <div>
           <p className="text-[18px] leading-relaxed text-steel">{d.invoice.text}</p>
           <ButtonLink href={L('/rendez-vous?sujet=facture')} className="mt-6">{d.cta.invoice} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
-          <p className="mt-4 flex flex-wrap gap-x-7">{([['/facture-electronique-gabon', d.invoice.gabon], ['/facture-normalisee-benin', d.invoice.benin]] as const).map(([to, label]) => <Link key={to} href={L(to)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember">{label} <ArrowRight size={16} /></Link>)}</p>
+          <p className="mt-4"><Link href={L('/facture-electronique')} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember">{d.invoice.guide} <ArrowRight size={16} /></Link></p>
           <p className="mt-2 text-[14.5px] text-steel">{d.invoice.legal}</p>
         </div>
       </div></section>
@@ -82,21 +81,7 @@ export default async function HomePage({ params }: Props) {
     trades: (
       <section className="bg-white"><div className="wrap py-20 lg:py-28">
         <h2 className="title-section">{d.trades.title}</h2>
-        <ul className="mt-12 border-b border-line">
-          {d.trades.items.map(([title, text], i) => {
-            const [to, Icon] = TRADES[i];
-            return (
-              <li key={title} className="border-t border-line">
-                <Link href={L(to)} className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 py-7 lg:grid-cols-[3rem_minmax(0,5fr)_minmax(0,6fr)_auto] lg:gap-x-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-night text-mist transition-colors group-hover:bg-flame group-hover:text-night"><Icon aria-hidden size={22} strokeWidth={1.8} /></span>
-                  <span className="font-display text-[24px] font-bold leading-tight tracking-[-0.03em] lg:text-[31px]">{title}</span>
-                  <span className="col-start-2 row-start-2 text-[17px] leading-relaxed text-steel lg:col-start-auto lg:row-start-auto">{text}</span>
-                  <ArrowRight size={20} className="text-ember transition-transform group-hover:translate-x-1" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="mt-12"><PhotoGrid lang={lang} heading="h3" items={d.trades.items.map(([title, text], i) => ({ href: TRADES[i], title, text }))} /></div>
       </div></section>
     ),
     commitments: (
@@ -138,16 +123,10 @@ export default async function HomePage({ params }: Props) {
           <h2 className="title-section max-w-2xl">{d.automation.title}</h2>
           <Link href={solution('automatisation-ia')} className="group inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-ember">{d.automation.more} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></Link>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
-          {d.automation.items.map(([team, text], i) => {
-            const Icon = TEAM_ICONS[i] ?? Cog;
-            return (
-              <li key={team} className="rise flex min-h-44 flex-col justify-between rounded-2xl bg-white p-5 lg:min-h-56 lg:p-7">
-                <Icon aria-hidden size={34} strokeWidth={1.6} className="text-ember" />
-                <div><h3 className="text-[18px] font-bold leading-tight tracking-tight lg:text-[24px]">{team}</h3><p className="mt-1 text-[15px] leading-snug text-steel lg:text-[17px]">{text}</p></div>
-              </li>
-            );
-          })}
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {d.automation.items.map(([team, text]) => (
+            <li key={team} className="rise border-t border-night pb-10 pt-5 lg:pb-14"><h3 className="text-[25px] font-bold leading-tight tracking-[-0.03em] lg:text-[30px]">{team}</h3><p className="mt-2 text-[17px] leading-snug text-steel">{text}</p></li>
+          ))}
         </ul>
       </section>
     ),

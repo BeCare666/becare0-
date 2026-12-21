@@ -18,7 +18,7 @@ const PAGES: [string, [string, string][]][] = [
   ['Solutions et secteurs', [['pages.solutions', 'Page Solutions'], ['pages.otherSolutions', 'Autres solutions'], ['pages.sectors', 'Page Secteurs'], ['pages.otherSectors', 'Autres secteurs'], ['pages.aside', 'Encadré de contact'], ['pages.price', 'Prix et durée']]],
   ['Tarifs', [['pages.pricing', 'Page Tarifs (montants en chiffres, sans espace : FCFA puis euros)']]],
   ['Offres et métiers', [['pages.stories.plateformes', 'Plateformes web et mobiles'], ['pages.stories.application', 'Application mobile'], ['pages.stories.automatisation', 'Automatisation (complément)'], ['pages.stories.formation', 'Formation IA (complément)'], ['pages.stories.commerce', 'Commerce'], ['pages.stories.ecoles', 'Écoles'], ['pages.stories.cabinets', 'Cabinets'], ['pages.story', 'Titres communs']]],
-  ['Facture électronique et pays', [['pages.stories.factureGabon', 'Facture électronique au Gabon'], ['pages.stories.factureBenin', 'Facture normalisée au Bénin'], ['pages.stories.gabon', 'Page Gabon'], ['pages.stories.benin', 'Page Bénin']]],
+  ['Facture électronique et pays', [['pages.stories.facture', 'Facture électronique, tous pays'], ['pages.stories.factureGabon', 'Facture électronique au Gabon'], ['pages.stories.factureBenin', 'Facture normalisée au Bénin'], ['pages.stories.gabon', 'Page Gabon'], ['pages.stories.benin', 'Page Bénin']]],
   ['Formations et campagnes', [['pages.trainings', 'Page Formations'], ['pages.landing', 'Boutons des pages de campagne']]],
   ['Méthode', [['pages.method', 'Page Méthode']]],
   ['À propos', [['pages.about', 'Page À propos']]],

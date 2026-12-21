@@ -19,8 +19,8 @@ export class AppointmentDto extends LeadDto {
 
 const DAYS_AHEAD = 60;
 const REPLY = {
-  fr: { slot: 'Créneau demandé ', zone: 'heure du Bénin' },
-  en: { slot: 'Requested time', zone: 'Benin time' },
+  fr: { slot: 'Créneau demandé ', zone: 'GMT+1' },
+  en: { slot: 'Requested time', zone: 'GMT+1' },
 };
 
 @Controller('appointments')
@@ -52,7 +52,7 @@ export class AppointmentsController {
         writes: (id, leadId) => [this.prisma.appointment.create({ data: { id, leadId, slotId: slot?.id ?? null, topic: dto.topic, message: dto.message || null } })],
         team: {
           title: 'Demande de rendez-vous', summary: slot ? beninDate(slot.startsAt, 'fr') : 'créneau à proposer', href: '/admin/rendez-vous',
-          lines: [['Sujet', dto.topic], ['Créneau', slot ? `${beninDate(slot.startsAt, 'fr')} (heure du Bénin)` : 'à proposer']], text: dto.message,
+          lines: [['Sujet', dto.topic], ['Créneau', slot ? `${beninDate(slot.startsAt, 'fr')} (GMT+1)` : 'à proposer']], text: dto.message,
         },
         reply: {
           subject: e.subject, title: escapeHtml(e.title),
