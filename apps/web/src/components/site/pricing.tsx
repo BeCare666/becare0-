@@ -2,7 +2,7 @@
 
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Dict } from '@/i18n';
 import { cn } from '@/lib/cn';
 import { euros, fcfa } from '@/lib/price';
@@ -17,7 +17,9 @@ const PLANS: Key[] = ['essential', 'steering', 'partner'];
 /** Grille des tarifs. Les deux monnaies ont chacune leurs prix : rien n'est converti. */
 export function Pricing({ t }: { t: T }) {
   const { lang, href } = useSite();
-  const [cur, setCur] = useState<'xof' | 'eur'>('xof');
+  const [cur, setCur] = useState<'xof' | 'eur'>('eur');
+  // Euros pour tous les pays, FCFA d'emblée pour un visiteur situé en Afrique.
+  useEffect(() => { if (Intl.DateTimeFormat().resolvedOptions().timeZone?.startsWith('Africa/')) setCur('xof'); }, []);
   const price = (key: Key) => { const [, , xof, eur] = t.items[key]; return cur === 'xof' ? fcfa(Number(xof), lang) : euros(Number(eur), lang); };
 
   const rows = (title: string, keys: Key[]) => (
@@ -43,7 +45,7 @@ export function Pricing({ t }: { t: T }) {
     <>
       <div className="wrap space-y-16 py-14 lg:space-y-20 lg:py-20">
         <div role="group" aria-label={t.currency} className="inline-flex gap-1 rounded-xl bg-fog p-1">
-          {([['xof', 'FCFA'], ['eur', 'EUR']] as const).map(([k, label]) => (
+          {([['eur', 'EUR'], ['xof', 'FCFA']] as const).map(([k, label]) => (
             <button key={k} type="button" aria-pressed={cur === k} onClick={() => setCur(k)} className={cn('min-h-11 rounded-lg px-6 text-[15px] font-semibold transition-colors', cur === k ? 'bg-night text-mist' : 'text-steel hover:text-night')}>{label}</button>
           ))}
         </div>

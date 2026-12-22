@@ -59,7 +59,7 @@ export const fr = {
       { tab: 'Facture', steps: ['Une facture arrive par email', 'Le montant et l’échéance sont lus', 'La dépense est classée en comptabilité', 'Vous validez le paiement'] },
       { tab: 'Relance', steps: ['Un paiement dépasse son échéance', 'Un rappel poli part au client', 'Sans réponse, un second rappel suit', 'Vous appelez seulement si besoin'] },
       { tab: 'Rapport', steps: ['Vendredi, 17 h', 'Les ventes de la semaine sont réunies', 'Le rapport est mis en page', 'Vous le lisez, il est prêt'] },
-      { tab: 'Commande en ligne', steps: ['Un client commande sur le site', 'Il paie par Mobile Money ou par carte', 'La facture lui est envoyée', 'Le livreur est prévenu'] },
+      { tab: 'Commande en ligne', steps: ['Un client commande sur le site', 'Il paie par carte ou par paiement mobile', 'La facture lui est envoyée', 'Le livreur est prévenu'] },
     ],
   },
   invoice: {
@@ -72,7 +72,7 @@ export const fr = {
     title: 'Ce que nous construisons',
     items: [
       ['Un site professionnel qui répond aux clients', 'Ils trouvent la réponse sans attendre l’ouverture.'],
-      ['Une boutique en ligne avec paiement intégré', 'Mobile Money ou carte : la commande est payée avant que vous la prépariez.'],
+      ['Une boutique en ligne avec paiement intégré', 'Carte ou paiement mobile : la commande est payée avant que vous la prépariez.'],
       ['Une plateforme ou une application sur mesure', 'Votre équipe travaille au même endroit, même sur téléphone.'],
       ['L’automatisation de vos outils existants', 'Vous gardez vos habitudes, sans rien recopier.'],
     ],

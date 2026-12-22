@@ -54,15 +54,15 @@ export const CONTENTS = {
 } satisfies Record<string, ContentConfig>;
 
 export const EXPERIENCES = {
-  figures: {
-    path: 'figures', title: 'Chiffres clés', text: '', add: 'Ajouter un chiffre', edit: 'Modifier le chiffre', empty: 'Aucun chiffre. Ajoutez par exemple le nombre de projets menés.',
-    common: [{ key: 'value', label: 'Chiffre', max: 20 }], translated: [{ key: 'label', label: 'Ce qu’il compte', max: 80 }],
-    headline: (r) => `${r.value} ${r.labelFr}`, detail: (r) => (r.labelEn ? `Anglais : ${r.labelEn}` : 'Anglais à compléter'),
-  },
   cases: {
     path: 'cases', title: 'Réalisations', text: '', add: 'Ajouter une réalisation', edit: 'Modifier la réalisation', empty: 'Aucune réalisation. Ajoutez un projet mené pour un client : la page Réalisations s’ouvrira dans le menu du site.',
     common: [{ key: 'client', label: 'Client', max: 160, help: 'Demandez son accord avant de publier son nom.' }, { key: 'url', label: 'Lien vers le projet', type: 'url', optional: true, max: 500, help: 'Commence par https://' }, cover],
     translated: [title, excerpt, { ...body, label: 'Récit du projet', help: `Le problème, ce qui a été fait, le résultat. ${PAGE_HELP}` }], headline: titled, detail: (r) => String(r.client), publicPath: '/realisations/',
+  },
+  figures: {
+    path: 'figures', title: 'Chiffres clés', text: '', add: 'Ajouter un chiffre', edit: 'Modifier le chiffre', empty: 'Aucun chiffre. Ajoutez par exemple le nombre de projets menés.',
+    common: [{ key: 'value', label: 'Chiffre', max: 20 }], translated: [{ key: 'label', label: 'Ce qu’il compte', max: 80 }],
+    headline: (r) => `${r.value} ${r.labelFr}`, detail: (r) => (r.labelEn ? `Anglais : ${r.labelEn}` : 'Anglais à compléter'),
   },
   testimonials: {
     path: 'testimonials', title: 'Témoignages', text: '', add: 'Ajouter un témoignage', edit: 'Modifier le témoignage', empty: 'Aucun témoignage. Recopiez les mots exacts d’un client, avec son accord.',

@@ -8,7 +8,7 @@ import type { Figure } from '@/lib/content';
 const ICONS = [[/client|customer/i, Users], [/proje[ct]t?/i, Layers], [/ann[ée]e|\ban|year/i, CalendarClock], [/prix|award|prize|distinction/i, Trophy]] as const;
 const iconOf = (label: string) => ICONS.find(([re]) => re.test(label))?.[1] ?? TrendingUp;
 
-/** Chiffres gérés dans Admin › Expériences. Rien de publié : rien d'affiché. */
+/** Chiffres gérés dans Admin › Réalisations et chiffres. Rien de publié : rien d'affiché. */
 export function KeyFigures({ items, title }: { items: Figure[] | null; title: string }) {
   const box = useRef<HTMLDListElement>(null);
   // Le serveur écrit la vraie valeur ; les rouleaux ne repartent de zéro que si l'animation est possible.
@@ -27,9 +27,9 @@ export function KeyFigures({ items, title }: { items: Figure[] | null; title: st
         {items.map((f, i) => {
           const Icon = iconOf(f.label);
           return (
-            <div key={f.id} style={{ '--n': i } as React.CSSProperties} className="relative flex min-h-60 min-w-0 flex-col-reverse justify-start overflow-hidden rounded-2xl bg-night p-5 text-mist lg:min-h-80 lg:p-7">
+            <div key={f.id} style={{ '--n': i } as React.CSSProperties} className="relative flex min-h-60 min-w-0 flex-col-reverse max-lg:odd:last:col-span-2 justify-start overflow-hidden rounded-2xl bg-night p-5 text-mist lg:min-h-80 lg:p-7">
               <dt className="mt-3 break-words text-[16px] leading-snug text-haze lg:text-[18px]">{f.label}</dt>
-              <dd className="mt-auto font-display text-[56px] font-bold leading-none tracking-[-0.04em] lg:text-[84px]">
+              <dd className="mt-auto font-display text-[56px] font-bold leading-none tracking-[-0.04em] max-sm:text-[min(11.5vw,46px)] lg:text-[84px]">
                 <span className="sr-only">{f.value}</span>
                 <span aria-hidden className="flex">{[...f.value].map((ch, k) => /\d/.test(ch)
                   ? <span key={k} className="h-[1em] overflow-hidden"><span className="reel block" style={{ '--d': 10 + Number(ch), '--k': k } as React.CSSProperties}>{Array.from({ length: 20 }, (_, d) => <span key={d} className="block h-[1em] text-center tabular-nums">{d % 10}</span>)}</span></span>

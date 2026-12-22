@@ -7,13 +7,13 @@ export const storiesEn: Record<StoryKey, Story> = {
     text: 'A BeCare website takes the order, sends the invoice and tells the courier. You keep the decision.',
     cards: { title: 'What we build', items: [
       ['Professional website', 'Customers find the answer, ask for a quote or book a meeting. Your team receives a complete request.'],
-      ['Online shop', 'Customers choose, order and pay by Mobile Money or card. The invoice goes out without you preparing it.'],
+      ['Online shop', 'Customers choose, order and pay by card or mobile payment. The invoice goes out without you preparing it.'],
       ['Custom platform', 'Orders, files, bookings or a customer area: one place, with the right access for everyone.'],
       ['Access by phone', 'Customers and teams use the tool from their phone, in the office or on the move.'],
     ] },
     steps: { title: 'What happens after an order', items: [
       ['The customer orders', 'On the website or from a phone, at any time.'],
-      ['They pay', 'By Mobile Money or card, depending on what you accept.'],
+      ['They pay', 'By card or mobile payment, depending on what you accept.'],
       ['The invoice goes out', 'It is prepared and sent to the customer.'],
       ['The courier is told', 'They receive the address and the contents of the order.'],
       ['You follow along', 'Everything is in one place. You step in when you decide to.'],
@@ -83,18 +83,18 @@ export const storiesEn: Record<StoryKey, Story> = {
     example: { title: 'What it can change', text: 'Fictional example: a shop handles 20 orders a day.', items: [['By hand', '6 minutes of typing per order, or 2 hours a day.'], ['Automated', '1 minute of checking per order, or 20 minutes a day.'], ['Difference', '1 h 40 given back to the team every day, in this example.']] },
   },
   ecoles: {
-    meta: { title: 'Private school management and fee payment', text: 'Private schools: online enrolment, fees paid by Mobile Money, automatic receipts, reminders to parents and a dashboard for the head.' },
+    meta: { title: 'Private school management and fee payment', text: 'Private schools: online enrolment, fees paid online, automatic receipts, reminders to parents and a dashboard for the head.' },
     title: 'School fees collected, without chasing receipts',
     text: 'For private schools and training centres. Available by phone for parents and your teams.',
     problem: { title: 'Your day-to-day now', items: ['Enrolment forms are retyped at the start of the year.', 'The queue at the cash desk grows on payment days.', 'You have to go through receipts to know who has paid.', 'Informing parents takes days.'] },
     steps: { title: 'The journey, once automated', items: [
       ['Parents enrol their child online', 'With the documents you ask for, from their phone.'],
-      ['They pay the fees by Mobile Money', 'In one go or in instalments, following your rules.'],
+      ['They pay the fees online', 'By card or mobile payment, in one go or in instalments, following your rules.'],
       ['The receipt goes out by itself', 'Parents receive it, the school keeps a copy.'],
       ['Late parents get a reminder', 'With a message you wrote and approved.'],
       ['The head sees where things stand', 'Enrolments, payments received and balances due, by class.'],
     ] },
-    delivered: { title: 'What you receive', items: ['An online enrolment form, with attachments.', 'Payment of fees by Mobile Money.', 'Automatic receipts and reminders.', 'The head’s dashboard.', 'Restricted access: student data is sensitive.'] },
+    delivered: { title: 'What you receive', items: ['An online enrolment form, with attachments.', 'Online payment of fees, by card or mobile payment.', 'Automatic receipts and reminders.', 'The head’s dashboard.', 'Restricted access: student data is sensitive.'] },
     example: { title: 'What it can change', text: 'Fictional example: a school with 300 students and 3 instalments a year, or 900 payments.', items: [['By hand', '5 minutes per payment (receipt and register), or 75 hours a year.'], ['Automated', 'Only 45 payments out of 900 need a 5-minute check, or under 4 hours a year.'], ['Difference', 'About 71 hours given back to the office, in this example.']] },
   },
   cabinets: {
@@ -128,7 +128,7 @@ export const storiesEn: Record<StoryKey, Story> = {
       ['We automate what follows', 'Sending to the customer, payment reminders, reports.'],
     ] },
     delivered: { title: 'What you keep', items: ['Your current tools, whenever possible.', 'Your accountant and your habits.', 'The decision, at every step.'] },
-    more: { title: 'Guides by country', items: ['[E-invoicing in Gabon](/facture-electronique-gabon)', '[Standardised invoices in Benin](/facture-normalisee-benin)', 'Is your country not on the list yet? [Write to us](/contact): we study its rules with you and your accountant before suggesting anything.'] },
+    more: { title: 'And in your country?', items: ['[Tell us where you are](/contact): we study its rules with you and your accountant before suggesting anything.'] },
   },
   factureGabon: {
     meta: { title: 'E-invoicing in Gabon (FEN): getting ready', text: 'Standardised electronic invoicing (FEN) in Gabon: what the 2026 finance law provides, who is concerned and how to connect your sales to invoicing.' },

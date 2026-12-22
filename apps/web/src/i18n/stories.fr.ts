@@ -33,13 +33,13 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     text: 'Un site BeCare reçoit la commande, envoie la facture et prévient le livreur. Vous gardez la décision.',
     cards: { title: 'Ce que nous construisons', items: [
       ['Site professionnel', 'Vos clients trouvent la réponse, demandent un devis ou prennent rendez-vous. Votre équipe reçoit une demande complète.'],
-      ['Boutique en ligne', 'Le client choisit, commande et paie par Mobile Money ou par carte. La facture part sans que vous la prépariez.'],
+      ['Boutique en ligne', 'Le client choisit, commande et paie par carte ou par paiement mobile. La facture part sans que vous la prépariez.'],
       ['Plateforme sur mesure', 'Commandes, dossiers, réservations ou espace client : un seul endroit, avec les bons accès pour chacun.'],
       ['Accès sur téléphone', 'Vos clients et vos équipes utilisent l’outil depuis leur téléphone, au bureau comme en déplacement.'],
     ] },
     steps: { title: 'Ce qui se passe après une commande', items: [
       ['Le client commande', 'Sur le site ou depuis son téléphone, à toute heure.'],
-      ['Il paie', 'Par Mobile Money ou par carte, selon ce que vous acceptez.'],
+      ['Il paie', 'Par carte ou par paiement mobile, selon ce que vous acceptez.'],
       ['La facture part', 'Elle est préparée et envoyée au client.'],
       ['Le livreur est prévenu', 'Il reçoit l’adresse et le contenu de la commande.'],
       ['Vous suivez', 'Tout est au même endroit. Vous intervenez quand vous le décidez.'],
@@ -109,18 +109,18 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
     example: { title: 'Ce que cela peut changer', text: 'Exemple fictif : un commerce traite 20 commandes par jour.', items: [['À la main', '6 minutes de saisie par commande, soit 2 heures par jour.'], ['Automatisé', '1 minute de contrôle par commande, soit 20 minutes par jour.'], ['Écart', '1 h 40 rendue à l’équipe chaque jour, dans cet exemple.']] },
   },
   ecoles: {
-    meta: { title: 'Gestion d’école privée et paiement de la scolarité', text: 'Écoles privées : inscription en ligne, scolarité payée par Mobile Money, reçus automatiques, relances des parents et tableau de bord du directeur.' },
+    meta: { title: 'Gestion d’école privée et paiement de la scolarité', text: 'Écoles privées : inscription en ligne, scolarité payée en ligne, reçus automatiques, relances des parents et tableau de bord du directeur.' },
     title: 'La scolarité encaissée, sans courir après les reçus',
     text: 'Pour les écoles privées et les centres de formation. Accessible sur téléphone pour les parents et vos équipes.',
     problem: { title: 'Votre quotidien aujourd’hui', items: ['Les fiches d’inscription sont recopiées à la rentrée.', 'La file s’allonge devant la caisse les jours de paiement.', 'Il faut pointer les reçus pour savoir qui a payé.', 'Prévenir les parents prend des journées.'] },
     steps: { title: 'Le parcours, une fois automatisé', items: [
       ['Le parent inscrit son enfant en ligne', 'Avec les pièces demandées, depuis son téléphone.'],
-      ['Il paie la scolarité par Mobile Money', 'En une fois ou en plusieurs versements, selon vos règles.'],
+      ['Il paie la scolarité en ligne', 'Par carte ou par paiement mobile, en une fois ou en plusieurs versements, selon vos règles.'],
       ['Le reçu part tout seul', 'Le parent le reçoit, l’école en garde une copie.'],
       ['Les parents en retard sont relancés', 'Avec un message que vous avez écrit et validé.'],
       ['Le directeur voit où il en est', 'Inscriptions, paiements reçus et restes à payer, par classe.'],
     ] },
-    delivered: { title: 'Ce que vous recevez', items: ['Un formulaire d’inscription en ligne, avec les pièces jointes.', 'Le paiement de la scolarité par Mobile Money.', 'Les reçus et les relances automatiques.', 'Le tableau de bord du directeur.', 'Des accès limités : les données des élèves sont sensibles.'] },
+    delivered: { title: 'Ce que vous recevez', items: ['Un formulaire d’inscription en ligne, avec les pièces jointes.', 'Le paiement de la scolarité en ligne, par carte ou par paiement mobile.', 'Les reçus et les relances automatiques.', 'Le tableau de bord du directeur.', 'Des accès limités : les données des élèves sont sensibles.'] },
     example: { title: 'Ce que cela peut changer', text: 'Exemple fictif : une école de 300 élèves, avec 3 versements par an, soit 900 paiements.', items: [['À la main', '5 minutes par paiement (reçu et registre), soit 75 heures par an.'], ['Automatisé', 'Seuls 45 paiements sur 900 demandent une vérification de 5 minutes, soit moins de 4 heures par an.'], ['Écart', 'Environ 71 heures rendues à l’administration, dans cet exemple.']] },
   },
   cabinets: {
@@ -154,7 +154,7 @@ export const storiesFr: Record<StoryKey, Story> = typo<Record<StoryKey, Story>>(
       ['Nous automatisons la suite', 'Envoi au client, relances d’impayés, rapports.'],
     ] },
     delivered: { title: 'Ce que vous gardez', items: ['Vos outils actuels, chaque fois que c’est possible.', 'Votre comptable et vos habitudes.', 'La décision, à chaque étape.'] },
-    more: { title: 'Guides par pays', items: ['[Facture électronique au Gabon](/facture-electronique-gabon)', '[Facture normalisée au Bénin](/facture-normalisee-benin)', 'Votre pays n’est pas encore dans la liste ? [Écrivez-nous](/contact) : nous étudions ses règles avec vous et votre comptable avant de proposer quoi que ce soit.'] },
+    more: { title: 'Et dans votre pays ?', items: ['[Dites-nous où vous êtes](/contact) : nous étudions ses règles avec vous et votre comptable avant de proposer quoi que ce soit.'] },
   },
   factureGabon: {
     meta: { title: 'Facture électronique au Gabon (FEN) : se préparer', text: 'Facture électronique normalisée (FEN) au Gabon : ce que prévoit la loi de finances 2026, qui est concerné et comment relier vos ventes à la facturation.' },

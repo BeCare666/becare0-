@@ -46,7 +46,7 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
       { href: '/admin/contenus/solutions', label: 'Solutions', icon: Layers },
       { href: '/admin/contenus/secteurs', label: 'Secteurs', icon: Building2 },
       { href: '/admin/contenus/formations', label: 'Formations', icon: Presentation },
-      { href: '/admin/experiences', label: 'Expériences', icon: Award },
+      { href: '/admin/experiences', label: 'Réalisations et chiffres', icon: Award },
       { href: '/admin/contenus/articles', label: 'Articles', icon: BookOpen },
       { href: '/admin/contenus/questions', label: 'Questions fréquentes', icon: CircleHelp },
       { href: '/admin/contenus/equipe', label: 'Équipe', icon: UsersRound },

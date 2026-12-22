@@ -9,7 +9,7 @@ export const pagesEn: PagesDict = {
   },
   pricing: {
     title: 'Clear prices, before we start', text: 'Every price is a starting point. You receive a detailed quote and you keep the decision.',
-    metaTitle: 'Prices: website, app and automation', metaText: 'Prices for website creation, online shops, mobile apps and task automation for small businesses, in FCFA and euros.',
+    metaTitle: 'Prices: website, app and automation', metaText: 'Prices for website creation, online shops, mobile apps and task automation for small businesses, in euros and FCFA.',
     currency: 'Currency', from: 'From', free: 'Free', month: 'per month', start: 'Get started', projects: 'Automation', tools: 'Web and mobile tools', plans: 'Support after delivery',
     items: {
       express: ['Express assessment', 'A first overview and your priorities.', '0', '0'],
@@ -24,7 +24,7 @@ export const pagesEn: PagesDict = {
       partner: ['Partner', 'To keep automating, month after month. [TO COMPLETE: what the plan includes]', '400000', '800'],
     },
     termsTitle: 'Good to know',
-    terms: ['A 50% deposit is due at the start.', 'You pay by Mobile Money, bank transfer or card.', 'Prices do not include the cost of third-party tools, unless stated otherwise.', 'FCFA and euro prices are two separate price lists, not a conversion.'],
+    terms: ['A 50% deposit is due at the start.', 'You pay by card, bank transfer or mobile payment (Mobile Money).', 'Prices do not include the cost of third-party tools, unless stated otherwise.', 'FCFA and euro prices are two separate price lists, not a conversion.'],
   },
   topics: { invoice: 'Free e-invoicing check (15 min)', audit: 'Free audit of your online presence' },
   back: 'Back', otherSolutions: 'Other solutions', otherSectors: 'Other industries', unavailable: 'This content is temporarily unavailable. Please try again in a moment.',
@@ -82,7 +82,7 @@ export const pagesEn: PagesDict = {
   },
   contact: {
     title: 'Write to us', text: 'Describe what slows you down. No need to know the solution or the technical terms.',
-    direct: 'Reach us directly', hoursTitle: 'Opening hours', hours: '[TO COMPLETE: opening days and hours] (GMT+1)', gabonTitle: 'Number in Gabon', gabon: '[TO COMPLETE: Gabon phone number]', message: 'Message', hint: 'For example: the task involved, who handles it and how often.',
+    direct: 'Reach us directly', hoursTitle: 'Opening hours', hours: '[TO COMPLETE: opening days and hours] (GMT+1)', gabonTitle: 'Other number', gabon: '[TO COMPLETE: other phone number]', message: 'Message', hint: 'For example: the task involved, who handles it and how often.',
     send: 'Send message', sentTitle: 'Message sent', sentText: 'Thank you. Your message has arrived and we will reply to the address you gave.', again: 'Send another message',
   },
   diagnostic: {

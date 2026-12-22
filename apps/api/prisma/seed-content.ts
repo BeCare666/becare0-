@@ -6,12 +6,11 @@ import { faq, faqAdded } from './content/faq';
 import { sectors } from './content/sectors';
 import { solutions } from './content/solutions';
 
-/** Repris du site BeCare d'origine (janvier 2023), non vérifiés : laissés en brouillon. À remplacer par de vrais chiffres dans Admin › Expériences. */
+/** Chiffres donnés par BeCare le 22/12/2026. Ils se modifient dans Admin › Réalisations et chiffres. */
 const figures = [
-  { value: '300', labelFr: 'Clients', labelEn: 'Clients' },
-  { value: '6', labelFr: 'Projets', labelEn: 'Projects' },
-  { value: '3', labelFr: 'Années d’expérience', labelEn: 'Years of experience' },
-  { value: '4', labelFr: 'Prix', labelEn: 'Awards' },
+  { value: '+120', labelFr: 'Clients', labelEn: 'Clients' },
+  { value: '25', labelFr: 'Projets réalisés', labelEn: 'Projects completed' },
+  { value: '4', labelFr: 'Distinctions', labelEn: 'Awards' },
 ];
 
 /** Espaces insécables du français devant ; : ? ! */
@@ -35,7 +34,7 @@ async function main() {
     if (!(await prisma.faqItem.count())) await prisma.faqItem.createMany({ data: faq.map((f, i) => ({ ...typo(f), order: i, published: true })) });
     // Questions ajoutées après la première installation.
     for (const [i, raw] of faqAdded.entries()) { const f = typo(raw); if (!(await prisma.faqItem.count({ where: { questionFr: f.questionFr } }))) await prisma.faqItem.create({ data: { ...f, order: faq.length + i, published: true } }); }
-    if (!(await prisma.keyFigure.count())) await prisma.keyFigure.createMany({ data: figures.map((f, i) => ({ ...f, order: i })) });
+    if (!(await prisma.keyFigure.count())) await prisma.keyFigure.createMany({ data: figures.map((f, i) => ({ ...f, order: i, published: true })) });
     console.log(`Contenus prêts : ${solutions.length} solutions, ${sectors.length} secteurs, ${articles.length} articles, ${articleDrafts.length} brouillons, ${faq.length + faqAdded.length} questions.`);
   } finally {
     await prisma.$disconnect();

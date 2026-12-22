@@ -9,7 +9,7 @@ export const pagesFr = {
   },
   pricing: {
     title: 'Des prix clairs, avant de commencer', text: 'Chaque prix est un point de départ. Vous recevez un devis détaillé et vous gardez la décision.',
-    metaTitle: 'Tarifs : site web, application et automatisation', metaText: 'Prix de la création de site web, de la boutique en ligne, de l’application mobile et de l’automatisation des tâches pour PME, en FCFA et en euros.',
+    metaTitle: 'Tarifs : site web, application et automatisation', metaText: 'Prix de la création de site web, de la boutique en ligne, de l’application mobile et de l’automatisation des tâches pour PME, en euros et en FCFA.',
     currency: 'Devise', from: 'À partir de', free: 'Gratuit', month: 'par mois', start: 'Commencer', projects: 'Automatisation', tools: 'Outils web et mobiles', plans: 'Suivi après la livraison',
     items: {
       express: ['Diagnostic express', 'Un premier état des lieux et vos priorités.', '0', '0'],
@@ -24,7 +24,7 @@ export const pagesFr = {
       partner: ['Partenaire', 'Pour continuer à automatiser, mois après mois. [À COMPLÉTER : contenu de la formule]', '400000', '800'],
     },
     termsTitle: 'Bon à savoir',
-    terms: ['Un acompte de 50 % est demandé au démarrage.', 'Vous payez par Mobile Money, par virement ou par carte.', 'Les prix ne comprennent pas les coûts des outils tiers, sauf mention contraire.', 'Les prix en FCFA et en euros correspondent à deux grilles distinctes : ce n’est pas une conversion.'],
+    terms: ['Un acompte de 50 % est demandé au démarrage.', 'Vous payez par carte, par virement ou par paiement mobile (Mobile Money).', 'Les prix ne comprennent pas les coûts des outils tiers, sauf mention contraire.', 'Les prix en FCFA et en euros correspondent à deux grilles distinctes : ce n’est pas une conversion.'],
   },
   topics: { invoice: 'Diagnostic facture électronique gratuit (15 min)', audit: 'Audit gratuit de votre présence en ligne' },
   back: 'Retour', otherSolutions: 'Les autres solutions', otherSectors: 'Les autres secteurs', unavailable: 'Ce contenu est momentanément indisponible. Réessayez dans un instant.',
@@ -82,7 +82,7 @@ export const pagesFr = {
   },
   contact: {
     title: 'Écrivez-nous', text: 'Décrivez ce qui vous ralentit. Inutile de connaître la solution, ni les termes techniques.',
-    direct: 'Nous joindre directement', hoursTitle: 'Horaires', hours: '[À COMPLÉTER : jours et heures d’ouverture] (GMT+1)', gabonTitle: 'Numéro au Gabon', gabon: '[À COMPLÉTER : numéro gabonais]', message: 'Message', hint: 'Par exemple : la tâche concernée, qui s’en occupe et à quelle fréquence.',
+    direct: 'Nous joindre directement', hoursTitle: 'Horaires', hours: '[À COMPLÉTER : jours et heures d’ouverture] (GMT+1)', gabonTitle: 'Autre numéro', gabon: '[À COMPLÉTER : autre numéro]', message: 'Message', hint: 'Par exemple : la tâche concernée, qui s’en occupe et à quelle fréquence.',
     send: 'Envoyer le message', sentTitle: 'Message envoyé', sentText: 'Merci. Votre message est bien arrivé, nous vous répondrons à l’adresse indiquée.', again: 'Envoyer un autre message',
   },
   diagnostic: {

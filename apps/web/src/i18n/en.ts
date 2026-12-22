@@ -59,7 +59,7 @@ export const en: Dict = {
       { tab: 'Invoice', steps: ['An invoice arrives by email', 'Amount and due date are read', 'The expense is filed in accounting', 'You approve the payment'] },
       { tab: 'Reminder', steps: ['A payment is overdue', 'A polite reminder goes to the client', 'No reply? A second one follows', 'You only call if needed'] },
       { tab: 'Report', steps: ['Friday, 5 pm', 'The week’s sales are gathered', 'The report is laid out', 'You read it, it’s ready'] },
-      { tab: 'Online order', steps: ['A customer orders on the website', 'They pay by Mobile Money or card', 'Their invoice is sent', 'The courier is told'] },
+      { tab: 'Online order', steps: ['A customer orders on the website', 'They pay by card or mobile payment', 'Their invoice is sent', 'The courier is told'] },
     ],
   },
   invoice: {
@@ -72,7 +72,7 @@ export const en: Dict = {
     title: 'What we build',
     items: [
       ['A professional website that answers customers', 'They find the answer without waiting for opening hours.'],
-      ['An online shop with built-in payment', 'Mobile Money or card: the order is paid before you prepare it.'],
+      ['An online shop with built-in payment', 'Card or mobile payment: the order is paid before you prepare it.'],
       ['A custom platform or app', 'Your team works in one place, even on a phone.'],
       ['Automation of your existing tools', 'You keep your habits, with nothing to copy out.'],
     ],

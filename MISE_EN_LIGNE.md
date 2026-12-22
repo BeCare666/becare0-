@@ -126,7 +126,7 @@ Les autres membres de l'équipe s'ajoutent ensuite par invitation, dans *Admin �
 
 - **Coordonnées** : téléphone, WhatsApp, email, lieu, réseaux sociaux. Sans valeur, un bloc reste masqué.
 - **Mentions légales** : raison sociale, forme, RCCM, IFU, adresse, directeur de la publication.
-- **Expériences** : les chiffres repris de l'ancien site, datés de janvier 2023, sont à confirmer ou à corriger.
+- **Réalisations et chiffres** : ajoutez vos projets réalisés, puis tenez à jour les chiffres (clients, projets, distinctions).
 - **Diagnostics approfondis › Réglages** :
   - le prix ;
   - la déduction ;

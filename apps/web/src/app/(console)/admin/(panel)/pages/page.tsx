@@ -22,7 +22,7 @@ export default function PagesPage() {
           <div className="grid items-start gap-6 xl:grid-cols-2">
             <ArrangeList name="home" title="Blocs de l’accueil" labels={HOME} saved={settings.data['layout.home'] as Block[] | undefined} />
             <div><ArrangeList name="company" title="Menu BeCare" labels={COMPANY} saved={settings.data['layout.company'] as Block[] | undefined} />
-              <p className="mt-4 text-[15px] leading-relaxed text-steel">Les chiffres clés sont masqués par défaut : activez-les seulement avec de vrais chiffres. Ce réglage vaut aussi pour la page À propos. Une rubrique sans contenu publié reste cachée, même si elle est cochée.</p></div>
+              <p className="mt-4 text-[15px] leading-relaxed text-steel">Les chiffres clés se modifient dans Réalisations et chiffres. Leur affichage vaut aussi pour la page À propos. Une rubrique sans contenu publié reste cachée, même si elle est cochée.</p></div>
           </div>
         ) : <Panel><State error={settings.error} loading={settings.loading} retry={settings.reload} /></Panel>}
     </>
