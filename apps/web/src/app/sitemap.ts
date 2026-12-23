@@ -17,7 +17,7 @@ const LISTS: [Kind, string][] = [['solutions', '/solutions'], ['sectors', '/sect
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = await getSiteData('fr');
   const paths: { path: string; at?: string | null }[] = [
-    '/', '/solutions', '/tarifs', '/realisations', ...Object.values(STORIES).map((s) => s.path), '/secteurs', '/methode', '/a-propos', '/faq', '/contact', '/diagnostic', '/rendez-vous', '/mentions-legales', '/confidentialite',
+    '/', '/solutions', '/tarifs', '/realisations', ...Object.values(STORIES).filter((s) => !('hidden' in s)).map((s) => s.path), '/secteurs', '/methode', '/a-propos', '/faq', '/contact', '/diagnostic', '/rendez-vous', '/mentions-legales', '/confidentialite',
     ...(site.has.articles ? ['/ressources'] : []), ...(site.has.trainings ? ['/formations'] : []), ...(site.has.deep ? ['/diagnostic-approfondi'] : []),
   ].map((path) => ({ path }));
   for (const [kind, base] of LISTS) {

@@ -122,7 +122,7 @@ function Prices({ keys, d, lang, only }: { keys: PriceKey[]; d: Dict; lang: Lang
   );
 }
 
-/** Page et chemin de chaque récit, prix affichés et bouton principal. */
+/** Page et chemin de chaque récit, prix affichés et bouton principal. `hidden` : ouverte par son adresse seulement, absente des menus, du plan du site et de Google. */
 export const STORIES = {
   plateformes: { path: '/solutions/plateformes', prices: ['site', 'shop', 'custom'] },
   application: { path: '/solutions/application-mobile', prices: ['custom'] },
@@ -130,14 +130,14 @@ export const STORIES = {
   ecoles: { path: '/solutions/ecoles', prices: ['sprint', 'pack', 'shop'] },
   cabinets: { path: '/solutions/cabinets', prices: ['sprint', 'pack', 'site'] },
   facture: { path: '/facture-electronique', prices: [], invoice: true },
-  factureGabon: { path: '/facture-electronique-gabon', prices: [], invoice: true },
-  factureBenin: { path: '/facture-normalisee-benin', prices: [], invoice: true },
-  gabon: { path: '/gabon', prices: ['sprint', 'site', 'shop', 'pack'], only: 'xof' },
-  benin: { path: '/benin', prices: ['sprint', 'site', 'shop', 'pack'], only: 'xof' },
-} satisfies Partial<Record<StoryKey, { path: string; prices: PriceKey[]; invoice?: boolean; only?: 'xof' }>>;
+  factureGabon: { path: '/facture-electronique-gabon', prices: [], invoice: true, hidden: true },
+  factureBenin: { path: '/facture-normalisee-benin', prices: [], invoice: true, hidden: true },
+  gabon: { path: '/gabon', prices: ['sprint', 'site', 'shop', 'pack'], only: 'xof', hidden: true },
+  benin: { path: '/benin', prices: ['sprint', 'site', 'shop', 'pack'], only: 'xof', hidden: true },
+} satisfies Partial<Record<StoryKey, { path: string; prices: PriceKey[]; invoice?: boolean; only?: 'xof'; hidden?: true }>>;
 export type StoryPageKey = keyof typeof STORIES;
 
-export const storyMeta = (lang: Lang, d: Dict, key: StoryPageKey) => pageMeta(lang, STORIES[key].path, d.pages.stories[key].meta.title, d.pages.stories[key].meta.text);
+export const storyMeta = async (lang: Lang, d: Dict, key: StoryPageKey) => ({ ...(await pageMeta(lang, STORIES[key].path, d.pages.stories[key].meta.title, d.pages.stories[key].meta.text)), ...('hidden' in STORIES[key] ? { robots: { index: false } } : {}) });
 
 export function StoryPage({ lang, d, id }: { lang: Lang; d: Dict; id: StoryPageKey }) {
   const s: Story = d.pages.stories[id];
