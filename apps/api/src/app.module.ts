@@ -13,6 +13,7 @@ import { ConversionsModule } from './conversions/conversions.module';
 import { DiagnosticModule } from './diagnostic/diagnostic.module';
 import { MailModule } from './mail/mail.module';
 import { PaymentsModule } from './payments/payments.module';
+import { ProgramsModule } from './programs/programs.module';
 import { ProjectsModule } from './projects/projects.module';
 import { ProspectingPublicModule } from './prospecting/emails.controller';
 import { SiteModule } from './site/site.module';
@@ -21,7 +22,7 @@ import { SiteModule } from './site/site.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
-    CommonModule, MailModule, AuthModule, SiteModule, ContentModule, ContactModule, ConversionsModule, DiagnosticModule, AppointmentsModule, PaymentsModule, ProjectsModule, ProspectingPublicModule, AdminModule,
+    CommonModule, MailModule, AuthModule, SiteModule, ContentModule, ContactModule, ConversionsModule, DiagnosticModule, AppointmentsModule, PaymentsModule, ProgramsModule, ProjectsModule, ProspectingPublicModule, AdminModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

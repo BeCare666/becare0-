@@ -9,6 +9,8 @@ import { field, Panel, small } from './ui';
 
 export interface QuoteBody {
   title: string; notes?: string; validUntil?: string | null;
+  /** Part prise en charge par BeCare. */
+  support?: number;
   lines: { label: string; amount: number }[];
   installments: { label: string; amount: number; dueAt?: string | null }[];
 }
@@ -24,16 +26,17 @@ export function QuoteForm({ initial, deduction, busy, submitLabel, onSubmit }: {
   const [title, setTitle] = useState(initial?.title ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [valid, setValid] = useState(initial?.validUntil ? beninDay(initial.validUntil) : '');
-  const [lines, setLines] = useState<Line[]>(initial?.lines.map((l) => ({ label: l.label, amount: String(l.amount) })) ?? [{ label: '', amount: '' }]);
+  const [support, setSupport] = useState(initial?.support ? String(initial.support) : '');
+  const [lines, setLines] = useState<Line[]>(initial?.lines.map((l) => ({ label: l.label, amount: l.amount ? String(l.amount) : '' })) ?? [{ label: '', amount: '' }]);
   const [steps, setSteps] = useState<Step[]>(initial?.installments.map((i) => ({ label: i.label, amount: String(i.amount), due: i.dueAt ? beninDay(i.dueAt) : '' })) ?? [{ label: 'Acompte', amount: '', due: '' }]);
-  const total = lines.reduce((s, l) => s + num(l.amount), 0) - deduction;
+  const total = lines.reduce((s, l) => s + num(l.amount), 0) - deduction - num(support);
   const planned = steps.reduce((s, i) => s + num(i.amount), 0);
   const left = total - planned;
 
   const setLine = (i: number, v: Partial<Line>) => setLines(lines.map((l, n) => (n === i ? { ...l, ...v } : l)));
   const setStep = (i: number, v: Partial<Step>) => setSteps(steps.map((s, n) => (n === i ? { ...s, ...v } : s)));
   const submit = () => onSubmit({
-    title, notes, validUntil: valid ? beninIso(valid, '23:59') : null,
+    title, notes, support: num(support), validUntil: valid ? beninIso(valid, '23:59') : null,
     lines: lines.map((l) => ({ label: l.label, amount: num(l.amount) })),
     installments: steps.map((s) => ({ label: s.label, amount: num(s.amount), dueAt: s.due ? beninIso(s.due, '23:59') : null })),
   });
@@ -59,8 +62,13 @@ export function QuoteForm({ initial, deduction, busy, submitLabel, onSubmit }: {
         </ul>
         <div className="border-t border-line px-5 py-4">
           <button type="button" onClick={() => setLines([...lines, { label: '', amount: '' }])} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ember"><Plus size={17} /> Ajouter une ligne</button>
+          <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-2">
+            <label className={label}>Part prise en charge par BeCare (facultatif)<input inputMode="numeric" pattern="[0-9 ]*" value={support} onChange={(e) => setSupport(e.target.value)} placeholder="0" className={cn(input, 'tabular-nums')} /></label>
+            {left > 0 && planned > 0 && <button type="button" onClick={() => setSupport(String(num(support) + left))} className="min-h-11 text-[15px] font-semibold text-ember">BeCare prend le reste : {money(left)}</button>}
+          </div>
           <dl className="mt-3 space-y-1.5 text-[15.5px]">
             {deduction > 0 && <div className="flex justify-between gap-4"><dt className="text-steel">Diagnostic approfondi déjà réglé (déduit)</dt><dd className="tabular-nums">− {money(deduction)}</dd></div>}
+            {num(support) > 0 && <div className="flex justify-between gap-4"><dt className="text-steel">Part prise en charge par BeCare</dt><dd className="tabular-nums">− {money(num(support))}</dd></div>}
             <div className="flex justify-between gap-4 text-[17px] font-bold"><dt>Total</dt><dd className="tabular-nums">{money(Math.max(0, total))}</dd></div>
           </dl>
         </div>

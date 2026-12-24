@@ -59,6 +59,19 @@ export const pagesEn: PagesDict = {
     team: 'The team',
   },
   trainings: { title: 'Courses', text: 'Short, practical courses to move forward on your own.', empty: 'No course is open at the moment.', others: 'Other courses', join: 'Ask for a place', joinText: 'Leave your details. We will reply with dates and terms.' },
+  programs: {
+    title: 'BeCare Programmes', text: 'Support from BeCare for businesses that want to move forward, even on a limited budget.', empty: 'No programme is open at the moment.', others: 'Other programmes',
+    status: { soon: 'Opening soon', open: 'Applications open', full: 'Full', closed: 'Ended' },
+    price: 'Your contribution', month: 'per month', during: 'For {n} months, {total} in total', once: 'One single payment', about: 'about {eur}',
+    dates: 'Programme dates', datesText: 'From {from} to {to}', datesSoon: 'To be announced soon', places: 'Places', placesText: '{left} of {n} available',
+    included: 'What you receive', commitments: 'What you do in return',
+    join: 'Join the programme', joinText: 'Tell us about your business and what you need. We review every application before replying. You pay nothing today.',
+    message: 'Your business and your need', hint: 'For example: what you do, your city, what you want to set up and why.',
+    terms: 'I have read the programme terms and I accept the commitments requested.', send: 'Send my application', conflict: 'Applications have just closed.',
+    sentTitle: 'Application sent', sentText: 'Thank you. We are reviewing your request and will reply to the address you gave.',
+    notOpen: { soon: 'Applications are not open yet. Write to us to be notified.', full: 'All places are taken. Write to us to hear about the next programme.', closed: 'This programme has ended. Write to us to hear about the next one.' },
+    write: 'Write to us', share: 'Share this programme', shareText: 'BeCare helps businesses fund their digital project:',
+  },
   price: { label: 'Price', from: 'From', quote: 'On quote', duration: 'Duration' },
   landing: { diagnostic: 'Take the free assessment', booking: 'Book a meeting', contact: 'Write to us' },
   work: {
@@ -108,7 +121,7 @@ export const pagesEn: PagesDict = {
   quote: {
     meta: 'Your quote', title: 'Quote', for: 'For', sent: 'Sent on', valid: 'Valid until',
     expired: 'This quote is no longer valid. Contact us to have it updated.', cancelled: 'This quote has been cancelled. Contact us if you have any question.',
-    item: 'Item', amount: 'Amount', deduction: 'In-depth assessment already paid', total: 'Total', notes: 'Terms',
+    item: 'Item', amount: 'Amount', deduction: 'In-depth assessment already paid', support: 'Share covered by BeCare', total: 'Total', notes: 'Terms',
     plan: 'Payment schedule', onAccept: 'On acceptance', due: 'By', paid: 'Paid', left: 'Left to pay',
     acceptTitle: 'Your agreement', accept: 'I have read this quote and accept its content and terms.', acceptButton: 'Accept the quote', accepted: 'Quote accepted on',
     payTitle: 'Pay', online: 'Pay {amount} online', onlineNote: 'Mobile Money or bank card, with FeexPay. The payment is checked with FeexPay before it is recorded.',
@@ -164,12 +177,12 @@ export const pagesEn: PagesDict = {
     rightsText: 'The texts, logo and graphic elements of this site belong to BeCare unless stated otherwise. Any reproduction requires written permission.',
   },
   privacy: {
-    title: 'Privacy', metaText: 'The information BeCare receives through this site, how it is used, how long it is kept, and your rights.', updated: 'Version of 21 December 2026',
+    title: 'Privacy', metaText: 'The information BeCare receives through this site, how it is used, how long it is kept, and your rights.', updated: 'Version of 24 December 2026',
     body: `
 This page explains what information we receive through this site, why, and what you can request.
 
 ## What we receive
-When you write to us, request a meeting or take the assessment: your name, email, message and, if you provide them, your phone number and company. We also keep proof of your consent: date, IP address and browser used.
+When you write to us, request a meeting, take the assessment or apply to a programme: your name, email, message and, if you provide them, your phone number and company. We also keep proof of your consent: date, IP address and browser used.
 
 Depending on the form, we also receive the time you chose, or your assessment answers, your industry and the calculated result. If you arrive from one of our ads, we note which one.
 

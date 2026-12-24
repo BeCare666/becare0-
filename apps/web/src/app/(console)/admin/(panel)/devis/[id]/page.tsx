@@ -14,7 +14,7 @@ import { useApi } from '@/lib/use-api';
 
 interface Payment { id: string; installmentId: string | null; amount: number; method: Method; status: PaymentStatus; receiptNo: string | null; paidAt: string | null; token: string; recordedBy: string | null; note: string | null; providerRef: string | null; createdAt: string }
 interface Quote {
-  id: string; number: string; title: string; status: QuoteStatus; total: number; deduction: number; notes: string | null; validUntil: string | null; locale: string; link: string;
+  id: string; number: string; title: string; status: QuoteStatus; total: number; deduction: number; support: number; notes: string | null; validUntil: string | null; locale: string; link: string;
   sentAt: string | null; acceptedAt: string | null; acceptedIp: string | null; createdAt: string;
   lines: { label: string; amount: number }[];
   installments: { id: string; label: string; amount: number; dueAt: string | null; paidAt: string | null }[];
@@ -75,6 +75,7 @@ export default function QuotePage() {
             <ul className="divide-y divide-line text-[15.5px]">
               {q.lines.map((l, i) => <li key={i} className="flex justify-between gap-6 px-5 py-3"><span>{l.label}</span><span className="whitespace-nowrap tabular-nums">{money(l.amount)}</span></li>)}
               {q.deduction > 0 && <li className="flex justify-between gap-6 px-5 py-3"><span>Diagnostic approfondi déjà réglé</span><span className="whitespace-nowrap tabular-nums">− {money(q.deduction)}</span></li>}
+              {q.support > 0 && <li className="flex justify-between gap-6 px-5 py-3"><span>Part prise en charge par BeCare</span><span className="whitespace-nowrap tabular-nums">− {money(q.support)}</span></li>}
               <li className="flex justify-between gap-6 px-5 py-3.5 text-[17px] font-bold"><span>Total</span><span className="tabular-nums">{money(q.total)}</span></li>
             </ul>
             {q.notes && <p className="whitespace-pre-line border-t border-line px-5 py-4 text-[15px] leading-relaxed text-steel">{q.notes}</p>}

@@ -11,7 +11,7 @@ import { PrismaService } from './prisma.service';
 
 export const Trim = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 /** À changer quand le texte de la page Confidentialité change. */
-const PRIVACY_VERSION = '2026-12-19';
+const PRIVACY_VERSION = '2026-12-24';
 
 /** Champs communs aux trois formulaires publics : contact, rendez-vous, diagnostic. */
 export class LeadDto {
@@ -35,7 +35,7 @@ function readCampaign(raw?: Record<string, unknown>): Record<string, string> | u
 }
 
 export interface Intake {
-  source: 'CONTACT' | 'RENDEZ_VOUS' | 'DIAGNOSTIC' | 'DIAGNOSTIC_APPROFONDI';
+  source: 'CONTACT' | 'RENDEZ_VOUS' | 'DIAGNOSTIC' | 'DIAGNOSTIC_APPROFONDI' | 'PROGRAMME';
   sector?: string;
   /** Écritures propres au formulaire, dans la même transaction que le prospect. */
   writes: (id: string, leadId: string) => Prisma.PrismaPromise<unknown>[];

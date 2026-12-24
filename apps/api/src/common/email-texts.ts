@@ -18,6 +18,11 @@ export const EMAILS = {
     fr: { subject: 'Nous avons bien reçu votre message', title: 'Votre message est bien arrivé', body: 'Merci de nous avoir écrit. Nous le lisons et nous vous répondons à cette adresse.' },
     en: { subject: 'We have received your message', title: 'Your message has arrived', body: 'Thank you for writing to us. We are reading it and will reply to this address.' },
   },
+  program: {
+    label: 'Candidature à un programme reçue', note: '', fields: ['subject', 'title', 'body'],
+    fr: { subject: 'Votre candidature au programme BeCare', title: 'Votre candidature est bien arrivée', body: 'Merci de votre intérêt. Nous étudions votre demande et nous vous répondons à cette adresse. Vous n’avez rien à payer pour le moment.' },
+    en: { subject: 'Your application to the BeCare programme', title: 'Your application has arrived', body: 'Thank you for your interest. We are reviewing your request and will reply to this address. There is nothing to pay for now.' },
+  },
   booking: {
     label: 'Demande de rendez-vous reçue', note: 'Le créneau choisi est ajouté avant le texte.', fields: ['subject', 'title', 'body'],
     fr: { subject: 'Votre demande de rendez-vous', title: 'Votre demande est bien arrivée', body: 'Ce n’est pas encore une confirmation : nous vous écrivons à cette adresse pour confirmer.' },

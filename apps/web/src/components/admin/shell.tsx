@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  FolderKanban,
+  FolderKanban, HandCoins, UserCheck,
   Radar,
   Gauge,
   MailPlus,
@@ -29,6 +29,13 @@ const GROUPS: { title: string; links: { href: string; label: string; icon: Lucid
       { href: '/admin/rendez-vous', label: 'Rendez-vous', icon: CalendarDays },
       { href: '/admin/creneaux', label: 'Créneaux', icon: CalendarClock },
       { href: '/admin/messages', label: 'Messages', icon: Inbox },
+    ],
+  },
+  {
+    title: 'Programmes BeCare',
+    links: [
+      { href: '/admin/programmes', label: 'Programmes', icon: HandCoins },
+      { href: '/admin/candidatures', label: 'Candidatures', icon: UserCheck },
     ],
   },
   {

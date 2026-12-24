@@ -13,9 +13,11 @@ interface Table {
 }
 interface Options {
   path: string; entity: string; dto: Type;
-  model: 'keyFigure' | 'caseStudy' | 'testimonial' | 'solution' | 'sector' | 'article' | 'faqItem' | 'teamMember' | 'training' | 'landing';
+  model: 'keyFigure' | 'caseStudy' | 'testimonial' | 'solution' | 'sector' | 'article' | 'faqItem' | 'teamMember' | 'training' | 'landing' | 'program';
   /** Champs exigés pour publier. Un brouillon peut rester incomplet. */
   needs: string[];
+  /** Contrôle entre plusieurs champs : renvoie le message d'erreur. */
+  verify?: (dto: Row) => string | undefined;
   /** Adresse de la page, tirée du titre français à la création. Elle ne change plus ensuite : les liens partagés restent valables. */
   slug?: true;
   /** Articles : classés par date, sans ordre manuel. */
@@ -26,7 +28,7 @@ interface Options {
 const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 80).replace(/-+$/, '') || 'page';
 
 /** Lire, ajouter, modifier, ordonner, supprimer, retrouver une version : même fonctionnement pour tous les contenus de l'admin. */
-export function contentController({ path, entity, model, dto: Dto, needs, slug, dated }: Options): Type {
+export function contentController({ path, entity, model, dto: Dto, needs, verify, slug, dated }: Options): Type {
   const body = new ValidationPipe({ expectedType: Dto, whitelist: true, transform: true });
 
   @Auth() @Audited(entity, model)
@@ -37,6 +39,8 @@ export function contentController({ path, entity, model, dto: Dto, needs, slug, 
 
     private check(dto: Row, before?: Row): Row {
       if (dto.published && needs.some((k) => !String(dto[k] ?? '').trim())) throw new BadRequestException('Complétez le français et l’anglais avant de publier');
+      const wrong = verify?.(dto);
+      if (wrong) throw new BadRequestException(wrong);
       return { ...dto, ...(dated && dto.published && !before?.publishedAt ? { publishedAt: new Date() } : {}) };
     }
     private async freeSlug(title: string) {

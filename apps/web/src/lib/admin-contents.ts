@@ -53,6 +53,24 @@ export const CONTENTS = {
   },
 } satisfies Record<string, ContentConfig>;
 
+const ymd = (v: unknown) => String(v).split('-').reverse().join('/');
+const LINES = 'Une ligne par élément.';
+export const PROGRAMS: ContentConfig = {
+  path: 'programs', title: 'Programmes BeCare', text: 'Chaque programme a sa page, avec son prix, ses dates et ses images. Le bouton « Programme BeCare » apparaît sur l’accueil dès qu’un programme publié n’est pas terminé.', add: 'Ajouter un programme', edit: 'Modifier le programme', empty: 'Aucun programme.',
+  common: [
+    { key: 'startsOn', label: 'Début du programme', type: 'date', optional: true, help: 'Sans les deux dates, la page affiche « Ouverture bientôt » et personne ne peut candidater.' },
+    { key: 'endsOn', label: 'Fin du programme', type: 'date', optional: true, help: 'Les candidatures se ferment seules à la fin de ce jour.' },
+    { key: 'price', label: 'Prix payé par le client, en FCFA', type: 'number', optional: true, help: 'Par mois si vous indiquez un nombre de mois, sinon en une fois. Vide : aucun prix affiché.' },
+    { key: 'months', label: 'Nombre de mois', type: 'number', min: 1, optional: true },
+    { key: 'places', label: 'Nombre de places', type: 'number', min: 1, optional: true, help: 'Une candidature acceptée prend une place. Vide : pas de limite.' },
+    { key: 'closed', label: 'Fermer le programme maintenant', type: 'check' },
+    { ...cover, label: 'Image principale' }, { key: 'image2Url', label: 'Deuxième image', type: 'image' }, { key: 'image3Url', label: 'Troisième image', type: 'image' },
+  ],
+  translated: [title, excerpt, { key: 'included', label: 'Ce que le client reçoit', type: 'long', rows: 5, max: 3000, help: LINES }, { key: 'commitments', label: 'Ce que le client fait en échange', type: 'long', rows: 5, max: 3000, help: LINES }, { ...body, label: 'Présentation et conditions' }],
+  headline: titled, publicPath: '/programmes/',
+  detail: (r) => [r.closed ? 'Fermé' : r.startsOn && r.endsOn ? `Du ${ymd(r.startsOn)} au ${ymd(r.endsOn)}` : 'Dates à choisir', typeof r.price === 'number' && `${fcfa(r.price)}${r.months ? ` par mois pendant ${r.months} mois` : ''}`, r.places && `${r.places} places`].filter(Boolean).join('. '),
+};
+
 export const EXPERIENCES = {
   cases: {
     path: 'cases', title: 'Réalisations', text: '', add: 'Ajouter une réalisation', edit: 'Modifier la réalisation', empty: 'Aucune réalisation. Ajoutez un projet mené pour un client : la page Réalisations s’ouvrira dans le menu du site.',

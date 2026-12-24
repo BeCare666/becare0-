@@ -11,7 +11,7 @@ export const fr = {
   cta: {
     book: 'Prendre rendez-\u2060vous', diagnostic: 'Faire le diagnostic gratuit', bar: 'Diagnostic digital gratuit', all: 'Voir toutes les solutions',
     needTool: 'J’ai besoin d’un outil web ou mobile', needAuto: 'Je veux automatiser mes tâches', quick: 'Faire le diagnostic gratuit (3 min)',
-    whatsapp: 'Écrire sur WhatsApp', invoice: 'Diagnostic facture électronique gratuit (15 min)', pricing: 'Voir les tarifs',
+    program: 'Programme BeCare', whatsapp: 'Écrire sur WhatsApp', invoice: 'Diagnostic facture électronique gratuit (15 min)', pricing: 'Voir les tarifs',
   },
   nav: {
     links: { home: 'Accueil', work: 'Réalisations', pricing: 'Tarifs', resources: 'Ressources' },

@@ -63,33 +63,34 @@ enum LeadStatus {
 }
 
 model Lead {
-  id              String           @id @default(cuid())
-  name            String           @db.VarChar(120)
-  email           String
-  phone           String?          @db.VarChar(40)
-  company         String?          @db.VarChar(160)
-  sector          String?          @db.VarChar(80)
-  source          String           @db.VarChar(30) // DIAGNOSTIC | DIAGNOSTIC_APPROFONDI | RENDEZ_VOUS | CONTACT | MANUEL | PROSPECTION
-  locale          String           @default("fr") @db.VarChar(5)
-  status          LeadStatus       @default(NEW)
-  notes           String?          @db.Text
-  ownerId         String?
-  owner           User?            @relation(fields: [ownerId], references: [id], onDelete: SetNull)
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
+  id                  String               @id @default(cuid())
+  name                String               @db.VarChar(120)
+  email               String
+  phone               String?              @db.VarChar(40)
+  company             String?              @db.VarChar(160)
+  sector              String?              @db.VarChar(80)
+  source              String               @db.VarChar(30) // DIAGNOSTIC | DIAGNOSTIC_APPROFONDI | RENDEZ_VOUS | CONTACT | MANUEL | PROSPECTION
+  locale              String               @default("fr") @db.VarChar(5)
+  status              LeadStatus           @default(NEW)
+  notes               String?              @db.Text
+  ownerId             String?
+  owner               User?                @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
   /// Publicité d'origine (utm_source, utm_medium, utm_campaign…), si le visiteur en vient.
-  campaign        Json?
-  diagnostics     Diagnostic[]
-  appointments    Appointment[]
-  messages        ContactMessage[]
-  events          LeadEvent[]
-  tasks           LeadTask[]
-  quotes          Quote[]
-  deepDiagnostics DeepDiagnostic[]
-  payments        Payment[]
-  projects        Project[]
+  campaign            Json?
+  diagnostics         Diagnostic[]
+  appointments        Appointment[]
+  messages            ContactMessage[]
+  events              LeadEvent[]
+  tasks               LeadTask[]
+  quotes              Quote[]
+  deepDiagnostics     DeepDiagnostic[]
+  payments            Payment[]
+  projects            Project[]
+  programApplications ProgramApplication[]
   /// Entreprise prospectée dont est issu ce prospect (source PROSPECTION).
-  prospectCompany Company?
+  prospectCompany     Company?
 
   @@index([email])
   @@index([status, createdAt])
@@ -210,6 +211,8 @@ model Quote {
   lines            Json
   /// Diagnostic approfondi déjà payé, déduit sous forme de ligne visible.
   deduction        Int             @default(0)
+  /// Part du prix prise en charge par BeCare (programmes), sur une ligne visible.
+  support          Int             @default(0)
   deepDiagnosticId String?         @unique
   deepDiagnostic   DeepDiagnostic? @relation(fields: [deepDiagnosticId], references: [id], onDelete: SetNull)
   total            Int
@@ -437,6 +440,65 @@ model Landing {
 }
 
 /// Version précédente d'un contenu, gardée à chaque modification.
+/// Programme BeCare : une aide proposée pendant une période, avec candidature.
+model Program {
+  id            String               @id @default(cuid())
+  slug          String               @unique
+  titleFr       String
+  titleEn       String
+  excerptFr     String               @db.Text
+  excerptEn     String               @db.Text
+  bodyFr        String               @db.LongText
+  bodyEn        String               @db.LongText
+  /// Une ligne par élément.
+  includedFr    String               @db.Text
+  includedEn    String               @db.Text
+  commitmentsFr String               @db.Text
+  commitmentsEn String               @db.Text
+  /// En FCFA. Par mois si `months` est rempli, sinon en une fois.
+  price         Int?
+  months        Int?
+  /// Jours au format 2026-01-31, fin comprise. Sans les deux dates, les candidatures restent fermées.
+  startsOn      String?              @db.VarChar(10)
+  endsOn        String?              @db.VarChar(10)
+  places        Int?
+  /// Fermeture à la main, avant la date de fin.
+  closed        Boolean              @default(false)
+  coverUrl      String?              @db.VarChar(500)
+  image2Url     String?              @db.VarChar(500)
+  image3Url     String?              @db.VarChar(500)
+  published     Boolean              @default(false)
+  order         Int                  @default(0)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  applications  ProgramApplication[]
+
+  @@index([published, order])
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REFUSED
+}
+
+model ProgramApplication {
+  id           String            @id @default(cuid())
+  programId    String?
+  program      Program?          @relation(fields: [programId], references: [id], onDelete: SetNull)
+  /// Gardé si le programme est supprimé.
+  programTitle String            @db.VarChar(180)
+  leadId       String
+  lead         Lead              @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  message      String            @db.Text
+  status       ApplicationStatus @default(PENDING)
+  createdAt    DateTime          @default(now())
+
+  @@index([programId, status])
+  @@index([leadId])
+  @@index([status, createdAt])
+}
+
 model Revision {
   id         String   @id @default(cuid())
   entityId   String

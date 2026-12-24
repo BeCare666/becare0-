@@ -44,7 +44,7 @@ export class QuotesController {
       return { id: i.id, label: i.label, amount: i.amount, dueAt: i.dueAt, remaining: Math.max(0, i.amount - paid) };
     });
     return {
-      number: q.number, title: q.title, lines: q.lines, deduction: q.deduction, total: q.total, notes: q.notes, validUntil: q.validUntil,
+      number: q.number, title: q.title, lines: q.lines, deduction: q.deduction, support: q.support, total: q.total, notes: q.notes, validUntil: q.validUntil,
       status: q.status, sentAt: q.sentAt, acceptedAt: q.acceptedAt, expired: this.expired(q.validUntil),
       client: { name: q.lead.name, company: q.lead.company },
       installments,

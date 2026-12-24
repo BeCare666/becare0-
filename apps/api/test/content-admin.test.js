@@ -42,7 +42,7 @@ after(async () => {
 });
 
 test('accès réservé à l’équipe, suppression aux administrateurs', { skip }, async () => {
-  for (const p of ['figures', 'cases', 'testimonials', 'solutions', 'sectors', 'trainings', 'landings', 'articles', 'faq', 'members']) {
+  for (const p of ['figures', 'cases', 'testimonials', 'solutions', 'sectors', 'trainings', 'landings', 'programs', 'articles', 'faq', 'members']) {
     assert.equal((await call('GET', `/admin/${p}`, undefined, null))[0], 401);
     assert.equal((await call('POST', `/admin/${p}`, {}, null))[0], 401);
     assert.equal((await call('PUT', `/admin/${p}/x`, {}, null))[0], 401);

@@ -1,7 +1,9 @@
 /** Vocabulaire et formats de l'administration. */
 export const STATUSES = { NEW: 'Nouveau', CONTACTED: 'Contacté', QUALIFIED: 'Qualifié', PROPOSAL: 'Devis envoyé', WON: 'Gagné', LOST: 'Perdu' } as const;
 export type Status = keyof typeof STATUSES;
-export const SOURCES: Record<string, string> = { DIAGNOSTIC: 'Diagnostic', DIAGNOSTIC_APPROFONDI: 'Diagnostic approfondi', RENDEZ_VOUS: 'Rendez-vous', CONTACT: 'Contact', MANUEL: 'Ajout manuel', PROSPECTION: 'Prospection' };
+export const SOURCES: Record<string, string> = { DIAGNOSTIC: 'Diagnostic', DIAGNOSTIC_APPROFONDI: 'Diagnostic approfondi', RENDEZ_VOUS: 'Rendez-vous', CONTACT: 'Contact', MANUEL: 'Ajout manuel', PROSPECTION: 'Prospection', PROGRAMME: 'Programme BeCare' };
+export const APPLICATIONS = { PENDING: 'À étudier', ACCEPTED: 'Acceptée', REFUSED: 'Refusée' } as const;
+export type ApplicationStatus = keyof typeof APPLICATIONS;
 export const APPOINTMENTS = { REQUESTED: 'À confirmer', CONFIRMED: 'Confirmé', DONE: 'Terminé', CANCELLED: 'Annulé' } as const;
 export type AppointmentStatus = keyof typeof APPOINTMENTS;
 

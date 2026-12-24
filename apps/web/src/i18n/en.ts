@@ -11,7 +11,7 @@ export const en: Dict = {
   cta: {
     book: 'Book a meeting', diagnostic: 'Take the free assessment', bar: 'Free digital assessment', all: 'See all solutions',
     needTool: 'I need a web or mobile tool', needAuto: 'I want to automate my tasks', quick: 'Take the free assessment (3 min)',
-    whatsapp: 'Message us on WhatsApp', invoice: 'Free e-invoicing check (15 min)', pricing: 'See prices',
+    program: 'BeCare Programme', whatsapp: 'Message us on WhatsApp', invoice: 'Free e-invoicing check (15 min)', pricing: 'See prices',
   },
   nav: {
     links: { home: 'Home', work: 'Our work', pricing: 'Prices', resources: 'Resources' },

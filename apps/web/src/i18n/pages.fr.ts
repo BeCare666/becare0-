@@ -59,6 +59,19 @@ export const pagesFr = {
     team: 'L’équipe',
   },
   trainings: { title: 'Formations', text: 'Des formations courtes et pratiques, pour avancer par vous-même.', empty: 'Aucune formation n’est ouverte pour le moment.', others: 'Les autres formations', join: 'Demander une place', joinText: 'Laissez vos coordonnées. Nous vous répondons avec les dates et les modalités.' },
+  programs: {
+    title: 'Programmes BeCare', text: 'Des aides de BeCare pour les entreprises qui veulent avancer, même avec un budget limité.', empty: 'Aucun programme n’est ouvert pour le moment.', others: 'Les autres programmes',
+    status: { soon: 'Ouverture bientôt', open: 'Candidatures ouvertes', full: 'Complet', closed: 'Terminé' },
+    price: 'Votre participation', month: 'par mois', during: 'Pendant {n} mois, soit {total} au total', once: 'En une seule fois', about: 'environ {eur}',
+    dates: 'Dates du programme', datesText: 'Du {from} au {to}', datesSoon: 'Annoncées bientôt', places: 'Places', placesText: '{left} sur {n} disponibles',
+    included: 'Ce que vous recevez', commitments: 'Ce que vous faites en échange',
+    join: 'Participer au programme', joinText: 'Présentez votre entreprise et votre besoin. Nous étudions chaque candidature avant de vous répondre. Vous ne payez rien aujourd’hui.',
+    message: 'Votre entreprise et votre besoin', hint: 'Par exemple : votre activité, votre ville, ce que vous voulez mettre en place et pourquoi.',
+    terms: 'J’ai lu les conditions du programme et j’accepte les engagements demandés.', send: 'Envoyer ma candidature', conflict: 'Les candidatures viennent de fermer.',
+    sentTitle: 'Candidature envoyée', sentText: 'Merci. Nous étudions votre demande et nous vous répondrons à l’adresse indiquée.',
+    notOpen: { soon: 'Les candidatures ne sont pas encore ouvertes. Écrivez-nous pour être prévenu.', full: 'Toutes les places sont prises. Écrivez-nous pour être prévenu du prochain programme.', closed: 'Ce programme est terminé. Écrivez-nous pour connaître le prochain.' },
+    write: 'Nous écrire', share: 'Partager ce programme', shareText: 'BeCare aide les entreprises à financer leur projet numérique :',
+  },
   price: { label: 'Prix', from: 'À partir de', quote: 'Sur devis', duration: 'Durée' },
   landing: { diagnostic: 'Faire le diagnostic gratuit', booking: 'Prendre rendez-vous', contact: 'Nous écrire' },
   work: {
@@ -108,7 +121,7 @@ export const pagesFr = {
   quote: {
     meta: 'Votre devis', title: 'Devis', for: 'Pour', sent: 'Envoyé le', valid: 'Valable jusqu’au',
     expired: 'Ce devis n’est plus valable. Contactez-nous pour le mettre à jour.', cancelled: 'Ce devis a été annulé. Contactez-nous si vous avez une question.',
-    item: 'Désignation', amount: 'Montant', deduction: 'Diagnostic approfondi déjà réglé', total: 'Total', notes: 'Conditions',
+    item: 'Désignation', amount: 'Montant', deduction: 'Diagnostic approfondi déjà réglé', support: 'Part prise en charge par BeCare', total: 'Total', notes: 'Conditions',
     plan: 'Échéancier', onAccept: 'À l’acceptation', due: 'Avant le', paid: 'Réglé', left: 'Reste à régler',
     acceptTitle: 'Votre accord', accept: 'J’ai lu ce devis et j’en accepte le contenu et les conditions.', acceptButton: 'Accepter le devis', accepted: 'Devis accepté le',
     payTitle: 'Régler', online: 'Payer {amount} en ligne', onlineNote: 'Mobile Money ou carte bancaire, avec FeexPay. Le paiement est vérifié auprès de FeexPay avant d’être enregistré.',
@@ -164,12 +177,12 @@ export const pagesFr = {
     rightsText: 'Les textes, le logo et les éléments graphiques de ce site appartiennent à BeCare, sauf mention contraire. Toute reproduction demande un accord écrit.',
   },
   privacy: {
-    title: 'Confidentialité', metaText: 'Les informations que BeCare reçoit par ce site, leur usage, leur durée de conservation et vos droits.', updated: 'Version du 21 décembre 2026',
+    title: 'Confidentialité', metaText: 'Les informations que BeCare reçoit par ce site, leur usage, leur durée de conservation et vos droits.', updated: 'Version du 24 décembre 2026',
     body: `
 Cette page explique quelles informations nous recevons par ce site, pourquoi, et ce que vous pouvez demander.
 
 ## Ce que nous recevons
-Quand vous nous écrivez, demandez un rendez-vous ou faites le diagnostic : votre nom, votre email, votre message et, si vous les donnez, votre téléphone et votre entreprise. Nous gardons aussi la preuve de votre accord : date, adresse IP et navigateur utilisé.
+Quand vous nous écrivez, demandez un rendez-vous, faites le diagnostic ou candidatez à un programme : votre nom, votre email, votre message et, si vous les donnez, votre téléphone et votre entreprise. Nous gardons aussi la preuve de votre accord : date, adresse IP et navigateur utilisé.
 
 Selon le formulaire, nous recevons aussi le créneau choisi, ou vos réponses au diagnostic, votre secteur et le résultat calculé. Si vous arrivez depuis une de nos publicités, nous notons laquelle.
 

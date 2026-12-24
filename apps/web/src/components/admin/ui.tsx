@@ -39,7 +39,7 @@ const TONES: Record<Status | AppointmentStatus, string> = {
 export const Badge = ({ status }: { status: Status | AppointmentStatus }) => <span className={cn('inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-[13px] font-semibold', TONES[status])}>{{ ...STATUSES, ...APPOINTMENTS }[status]}</span>;
 
 const PILL: Record<string, string> = {
-  DRAFT: 'bg-fog text-night', SENT: 'bg-flame text-night', ACCEPTED: 'bg-night text-mist', PAID: 'bg-[#1F6B4A] text-white', CANCELLED: 'bg-white text-steel ring-1 ring-inset ring-line',
+  DRAFT: 'bg-fog text-night', SENT: 'bg-flame text-night', ACCEPTED: 'bg-night text-mist', REFUSED: 'bg-white text-steel ring-1 ring-inset ring-line', PAID: 'bg-[#1F6B4A] text-white', CANCELLED: 'bg-white text-steel ring-1 ring-inset ring-line',
   PENDING: 'bg-fog text-night', SUCCEEDED: 'bg-[#1F6B4A] text-white', FAILED: 'bg-white text-steel ring-1 ring-inset ring-line',
   PENDING_PAYMENT: 'bg-fog text-night', DONE: 'bg-[#1F6B4A] text-white',
   VALID: 'bg-[#1F6B4A] text-white', INVALID: 'bg-white text-ember ring-1 ring-inset ring-ember', NO_MX: 'bg-white text-ember ring-1 ring-inset ring-ember', UNKNOWN: 'bg-fog text-night', UNCHECKED: 'bg-fog text-night',

@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsIn, IsInt, IsOptional, IsString, IsUrl, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsISO8601, IsOptional, IsString, IsUrl, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 import { Trim } from '../common/leads.service';
 import { contentController } from './content-crud';
 
@@ -12,6 +12,14 @@ const Image = () => (target: object, key: string) => {
 const Price = () => (target: object, key: string) => {
   Max(100_000_000)(target, key); Min(0)(target, key); IsInt({ message: 'Le prix doit être un nombre entier' })(target, key);
   Transform(({ value }) => (value === '' || value === null || value === undefined ? null : Number(value)))(target, key); IsOptional()(target, key);
+};
+
+const Count = (max: number) => (target: object, key: string) => {
+  Max(max)(target, key); Min(1)(target, key); IsInt({ message: 'Nombre entier attendu' })(target, key);
+  Transform(({ value }) => (value === '' || value === null || value === undefined ? null : Number(value)))(target, key); IsOptional()(target, key);
+};
+const Day = () => (target: object, key: string) => {
+  IsISO8601({ strict: true }, { message: 'Date non valable' })(target, key); Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'Date non valable' })(target, key); EmptyToNull()(target, key); IsOptional()(target, key);
 };
 
 class PublishedDto { @IsBoolean() published: boolean }
@@ -44,6 +52,20 @@ class TrainingDto extends PageDto {
   @IsBoolean() priceVisible: boolean;
 }
 class LandingDto extends PageDto { @IsIn(['diagnostic', 'booking', 'whatsapp', 'contact']) action: string }
+class ProgramDto extends PageDto {
+  @Trim() @IsString() @MaxLength(3000) includedFr: string;
+  @Trim() @IsString() @MaxLength(3000) includedEn: string;
+  @Trim() @IsString() @MaxLength(3000) commitmentsFr: string;
+  @Trim() @IsString() @MaxLength(3000) commitmentsEn: string;
+  @Price() price: number | null;
+  @Count(36) months: number | null;
+  @Day() startsOn: string | null;
+  @Day() endsOn: string | null;
+  @Count(10_000) places: number | null;
+  @IsBoolean() closed: boolean;
+  @Image() image2Url: string | null;
+  @Image() image3Url: string | null;
+}
 class CaseDto extends PageDto {
   @Trim() @IsString() @MinLength(1) @MaxLength(160) client: string;
   @IsOptional() @EmptyToNull() @IsUrl({ protocols: ['https'], require_protocol: true }, { message: 'Le lien doit commencer par https://' }) @MaxLength(500) url: string | null;
@@ -80,6 +102,10 @@ export const CONTENT_CONTROLLERS = [
   contentController({ path: 'sectors', entity: 'secteur', model: 'sector', dto: SectorDto, needs: [...PAGE_NEEDS, 'shortFr', 'shortEn'], slug: true }),
   contentController({ path: 'trainings', entity: 'formation', model: 'training', dto: TrainingDto, needs: PAGE_NEEDS, slug: true }),
   contentController({ path: 'landings', entity: 'page de campagne', model: 'landing', dto: LandingDto, needs: PAGE_NEEDS, slug: true }),
+  contentController({
+    path: 'programs', entity: 'programme', model: 'program', dto: ProgramDto, needs: [...PAGE_NEEDS, 'includedFr', 'includedEn', 'commitmentsFr', 'commitmentsEn'], slug: true,
+    verify: (p) => (p.startsOn && p.endsOn && String(p.endsOn) < String(p.startsOn) ? 'La date de fin doit suivre la date de début' : undefined),
+  }),
   contentController({ path: 'cases', entity: 'réalisation', model: 'caseStudy', dto: CaseDto, needs: PAGE_NEEDS, slug: true }),
   contentController({ path: 'articles', entity: 'article', model: 'article', dto: PageDto, needs: PAGE_NEEDS, slug: true, dated: true }),
   contentController({ path: 'faq', entity: 'question', model: 'faqItem', dto: FaqDto, needs: ['questionEn', 'answerFr', 'answerEn'] }),

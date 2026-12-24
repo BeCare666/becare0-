@@ -14,7 +14,7 @@ import { WorkGrid } from '@/components/site/work';
 import { ButtonLink } from '@/components/ui/button';
 import { getDict } from '@/i18n';
 import { isLang, lp } from '@/i18n/config';
-import { getList, type Figure, type Question, type Quote } from '@/lib/content';
+import { getList, type Figure, type Program, type Question, type Quote } from '@/lib/content';
 import { arrange, HOME_BLOCKS } from '@/lib/layout';
 import { getSiteData } from '@/lib/site-data';
 
@@ -38,12 +38,15 @@ export default async function HomePage({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = await getDict(lang);
-  const [site, offers, faq, figures, cases, quotes] = await Promise.all([
-    getSiteData(lang), getList(lang, 'solutions'), getList<Question>(lang, 'faq'), getList<Figure>(lang, 'figures'), getList(lang, 'cases'), getList<Quote>(lang, 'testimonials'),
+  const [site, offers, faq, figures, cases, quotes, programs] = await Promise.all([
+    getSiteData(lang), getList(lang, 'solutions'), getList<Question>(lang, 'faq'), getList<Figure>(lang, 'figures'), getList(lang, 'cases'), getList<Quote>(lang, 'testimonials'), getList<Program>(lang, 'programs'),
   ]);
   const L = (p: string) => lp(lang, p);
   /** Solution retirée du site : le lien mène à la liste plutôt qu'à une page introuvable. */
   const solution = (slug: string) => L(site.menu.solutions.some((s) => s.slug === slug) ? `/solutions/${slug}` : '/solutions');
+
+  /** Le bouton disparaît quand tous les programmes sont terminés. Un seul programme : il y mène directement. */
+  const current = programs?.filter((p) => p.status !== 'closed') ?? [];
 
   /** Ordre et affichage : Admin › Pages. Un bloc sans contenu publié ne s'affiche pas. */
   const blocks: Record<(typeof HOME_BLOCKS)[number], React.ReactNode> = {
@@ -232,6 +235,7 @@ export default async function HomePage({ params }: Props) {
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 <ButtonLink href={L('/solutions/plateformes')} className="w-full">{d.cta.needTool} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
                 <ButtonLink href={L('/solutions/automatisation-ia')} className="w-full">{d.cta.needAuto} <ArrowRight size={17} className="shrink-0" /></ButtonLink>
+                {current.length > 0 && <ButtonLink href={L(current.length === 1 ? `/programmes/${current[0].slug}` : '/programmes')} variant="outlineInverse" className="w-full sm:col-span-2 lg:col-span-1">{d.cta.program} <ArrowRight size={17} className="shrink-0" /></ButtonLink>}
               </div>
               <Link href={L('/diagnostic')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold underline decoration-flame decoration-2 underline-offset-8 hover:text-flame-2">{d.cta.quick}</Link>
             </div>

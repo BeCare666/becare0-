@@ -23,6 +23,8 @@ class QuoteDto {
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(60) @ValidateNested({ each: true }) @Type(() => LineDto) lines: LineDto[];
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(24) @ValidateNested({ each: true }) @Type(() => InstallmentDto) installments: InstallmentDto[];
   @IsOptional() @Trim() @IsString() @MaxLength(5000) notes?: string;
+  /** Part prise en charge par BeCare. */
+  @IsOptional() @IsInt() @Min(0) @Max(MAX) support?: number;
   @ValidateIf((_, v) => v !== null && v !== undefined && v !== '') @IsDateString() validUntil?: string | null;
 }
 class CreateQuoteDto extends QuoteDto { @IsString() @MaxLength(40) leadId: string }
@@ -74,17 +76,17 @@ export class QuotesAdminController {
     return { ...q, link: `${this.mail.web}${publicPath(q.locale, `/devis/${q.token}`)}` };
   }
 
-  /** Total = lignes − déduction ; les échéances (acompte en premier) doivent tomber juste. */
+  /** Total = lignes − déduction − part BeCare ; les échéances (acompte en premier) doivent tomber juste. */
   private check(dto: QuoteDto, deduction: number) {
-    const total = dto.lines.reduce((s, l) => s + l.amount, 0) - deduction;
-    if (total <= 0) throw new BadRequestException('Le total doit être supérieur à la déduction du diagnostic approfondi');
+    const total = dto.lines.reduce((s, l) => s + l.amount, 0) - deduction - (dto.support ?? 0);
+    if (total <= 0) throw new BadRequestException('Le total doit rester supérieur à zéro après la déduction et la part BeCare');
     const planned = dto.installments.reduce((s, i) => s + i.amount, 0);
     if (planned !== total) throw new BadRequestException(`L’acompte et les échéances font ${fcfa(planned)} : ils doivent faire exactement le total, ${fcfa(total)}`);
     return total;
   }
   private fields(dto: QuoteDto) {
     return {
-      title: dto.title, lines: dto.lines.map((l) => ({ label: l.label, amount: l.amount })), notes: dto.notes || null,
+      title: dto.title, lines: dto.lines.map((l) => ({ label: l.label, amount: l.amount })), notes: dto.notes || null, support: dto.support ?? 0,
       validUntil: dto.validUntil ? new Date(dto.validUntil) : null,
     };
   }

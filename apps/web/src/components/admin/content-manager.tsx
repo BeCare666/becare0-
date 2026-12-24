@@ -12,8 +12,8 @@ import { ImageField } from './image-field';
 import { Dialog, field, Panel, small, State, useAction, useToast } from './ui';
 
 export interface Field {
-  key: string; label: string; max?: number; optional?: boolean; help?: string;
-  type?: 'text' | 'url' | 'long' | 'page' | 'number' | 'check' | 'select' | 'image';
+  key: string; label: string; max?: number; optional?: boolean; help?: string; min?: number;
+  type?: 'text' | 'url' | 'long' | 'page' | 'number' | 'date' | 'check' | 'select' | 'image';
   rows?: number; options?: [string, string][];
 }
 export interface ContentConfig {
@@ -54,7 +54,7 @@ function FieldInput({ f, name, value, set }: { f: Field; name: string; value: st
         <label className="block text-[15px] font-medium">{label}
           {long ? <textarea rows={f.rows ?? (f.type === 'page' ? 12 : 3)} {...props} onChange={(e) => set(e.target.value)} />
             : f.type === 'select' ? <select value={v} onChange={(e) => set(e.target.value)} className={props.className}>{f.options?.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
-              : <input type={f.type ?? 'text'} {...(f.type === 'number' ? { min: 0, step: 1 } : {})} {...props} onChange={(e) => set(e.target.value)} />}
+              : <input type={f.type ?? 'text'} {...(f.type === 'number' ? { min: f.min ?? 0, step: 1 } : {})} {...props} onChange={(e) => set(e.target.value)} />}
         </label>
       )}
       {f.type === 'page' && <button type="button" onClick={() => setPreview(!preview)} className="mt-1 min-h-10 text-[14.5px] font-semibold text-ember">{preview ? 'Revenir au texte' : 'Aperçu'}</button>}

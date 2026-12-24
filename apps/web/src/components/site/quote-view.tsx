@@ -13,7 +13,7 @@ import { useSite } from '@/lib/site-context';
 
 export interface Receipt { receiptNo: string; amount: number; paidAt: string; token: string }
 interface Quote {
-  number: string; title: string; lines: { label: string; amount: number }[]; deduction: number; total: number; notes: string | null; validUntil: string | null;
+  number: string; title: string; lines: { label: string; amount: number }[]; deduction: number; support?: number; total: number; notes: string | null; validUntil: string | null;
   status: 'SENT' | 'ACCEPTED' | 'PAID' | 'CANCELLED'; sentAt: string | null; acceptedAt: string | null; expired: boolean;
   client: { name: string; company: string | null };
   installments: { id: string; label: string; amount: number; dueAt: string | null; remaining: number }[];
@@ -120,6 +120,7 @@ export function QuoteView({ token, t }: { token: string; t: T }) {
           <tbody className="divide-y divide-line">
             {q.lines.map((l, i) => <tr key={i}><td className="py-3.5 pr-6">{l.label}</td><td className="whitespace-nowrap py-3.5 text-right tabular-nums">{money(l.amount)}</td></tr>)}
             {q.deduction > 0 && <tr><td className="py-3.5 pr-6">{t.deduction}</td><td className="whitespace-nowrap py-3.5 text-right tabular-nums">− {money(q.deduction)}</td></tr>}
+            {!!q.support && <tr><td className="py-3.5 pr-6">{t.support}</td><td className="whitespace-nowrap py-3.5 text-right tabular-nums">− {money(q.support)}</td></tr>}
           </tbody>
           <tfoot><tr className="border-t-2 border-night text-[19px] font-bold"><td className="pt-4">{t.total}</td><td className="whitespace-nowrap pt-4 text-right tabular-nums">{money(q.total)}</td></tr></tfoot>
         </table>
